@@ -995,7 +995,7 @@ deployment_history (
       </section>
 
       <!-- SLIDE 14: PHASED ROADMAP -->
-      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="Phases 1 and 2 are complete and verified green in Backend CI (runs 52345268640 and 52349615174, 21/21 tests passing). Next up is Phase 3: worker-agentic (Spring AI 2.1.1 + MCP + HITL modes) and release-manager (GitOps PR, .wfp.zip, ServiceNow stub).">
+      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="Phases 1, 2, and 3 are complete and verified green in Backend CI (runs 52345268640, 52349615174, and 52351706649 — 29/29 tests passing). Next up is Phase 4: Micro-Frontend portals (shell, mfe-studio, mfe-workspace, mfe-alm).">
         <div class="slide-inner">
           <div class="rounded-3xl p-6 md:p-8 bg-[var(--card)] border border-[var(--border)] space-y-6">
             <div class="space-y-1">
@@ -1014,15 +1014,15 @@ deployment_history (
                 <div class="md:col-span-7 text-[var(--muted-foreground)]">Flyway V5–V7 · <code class="font-mono text-[var(--code-foreground)]">cases</code>, <code class="font-mono text-[var(--code-foreground)]">entity_records</code>, <code class="font-mono text-[var(--code-foreground)]">work_items</code> · Temporal <code class="font-mono text-[var(--code-foreground)]">DynamicWorkflow</code> · <code class="font-mono text-[var(--code-foreground)]">worker-auto</code> · <code class="font-mono text-[var(--code-foreground)]">notification-engine</code> · <code class="font-mono text-[var(--code-foreground)]">archival-engine</code> (<code class="font-mono text-[var(--code-foreground)]">arch_*</code>)</div>
                 <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52349615174)</div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-primary">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
                 <div class="md:col-span-3 font-bold text-sm">Phase 3 · AI &amp; GitOps ALM</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">worker-agentic</code> (Spring AI 2.1, MCP, budgets, HITL) · <code class="font-mono text-[var(--code-foreground)]">release-manager</code> (GitHub PR incl. <code class="font-mono text-[var(--code-foreground)]">archival/</code>, <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code>, GH OIDC, SNOW stub)</div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--primary)]">NEXT UP</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]">Flyway V8 · <code class="font-mono text-[var(--code-foreground)]">worker-agentic</code> (MCP allowlist, budgets, 3 HITL modes) · <code class="font-mono text-[var(--code-foreground)]">release-manager</code> (Ed25519 <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code>, diff guard, SNOW mock stub, auto-rollback)</div>
+                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52351706649)</div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-primary">
                 <div class="md:col-span-3 font-bold text-sm">Phase 4 · MFE Portals</div>
                 <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">shell</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-studio</code> (Data, React Flow, Screens, Access, Archival, Dashboards) + <code class="font-mono text-[var(--code-foreground)]">mfe-workspace</code> (Inbox, Case 360°, Archived) + <code class="font-mono text-[var(--code-foreground)]">mfe-alm</code></div>
-                <div class="md:col-span-2 md:text-right font-mono text-[var(--muted-foreground)]">UX / UI</div>
+                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--primary)]">NEXT UP</div>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
                 <div class="md:col-span-3 font-bold text-sm">Phase 5 · Hardening</div>
@@ -1033,7 +1033,7 @@ deployment_history (
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs">
               <div class="font-mono text-[var(--muted-foreground)]">Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong> · Blueprint: <strong class="text-[var(--foreground)]">docs/architecture-blueprint.md</strong></div>
-              <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Next: Phase 3 — AI &amp; GitOps ALM</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Next: Phase 4 — MFE Portals</span>
             </div>
           </div>
         </div>
