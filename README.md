@@ -1,2 +1,8 @@
-# verveops-docs
-Public GitHub Pages documentation portal for VerveOps
+# VerveOps Documentation
+
+Public static documentation portal for **VerveOps** — a multi-tenant, metadata-driven case & agentic workflow platform.
+
+- **Live Docs:** https://bhushandorage.github.io/verveops-docs/
+- **Contents:** Architecture Blueprint (v5), Metadata Specification (v1), Implementation Plan, Branch Protection & CI/CD guide, and interactive HTML presentation decks.
+
+> Published from the private `bhushandorage/verveops` repository via `site/build.py`.

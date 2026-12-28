@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metadata Specification (v1) · VerveOps Docs</title>
+  <meta name="description" content="VerveOps — Multi-tenant metadata-driven case & agentic workflow platform documentation." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-base="./">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Toggle Menu">Menu</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">V</span>
+        <span>VerveOps</span>
+      </a>
+      <span class="version-pill">Docs v5</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="search-open" class="icon-btn search-trigger" type="button" aria-label="Search docs">
+        <span class="search-label">Search docs...</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">Dark</button>
+      <a class="icon-btn" href="https://github.com/bhushandorage/verveops-docs" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="layout ">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div class="nav-group"><div class="nav-group-title">Home</div><a class="nav-link" href="index.html"><span>Overview</span></a></div><div class="nav-group"><div class="nav-group-title">Core Docs</div><a class="nav-link" href="architecture-blueprint.html"><span>Architecture Blueprint (v5)</span></a><a class="nav-link active" href="metadata-spec.html"><span>Metadata Specification (v1)</span></a></div><div class="nav-group"><div class="nav-group-title">Delivery</div><a class="nav-link" href="implementation-plan.html"><span>Implementation Plan</span></a><a class="nav-link" href="branch-protection.html"><span>Branch Protection &amp; CI/CD</span></a></div><div class="nav-group"><div class="nav-group-title">Presentations</div><a class="nav-link" href="presentations/verveops_product_user_deck.html" target="_blank" rel="noopener"><span>Product &amp; End-User Deck</span><span class="nav-ext">↗</span></a><a class="nav-link" href="presentations/verveops_architect_deck.html" target="_blank" rel="noopener"><span>Architects &amp; Engineering Deck</span><span class="nav-ext">↗</span></a></div>
+    </nav>
+
+    <main class="content">
+      <article class="prose"><h1 id="verveops-canonical-metadata-specification-v1">VerveOps — Canonical Metadata Specification (<code>v1</code>)</h1><p>Every VerveOps application is defined by <strong>portable, versioned JSON metadata</strong> stored in the tenant&#x27;s GitOps repository and packaged into signed <code>.wfp.zip</code> release bundles.</p><blockquote><p><strong>Golden Rule:</strong> Never embed database UUIDs, plaintext secrets, or environment-specific URLs in metadata. Reference everything by immutable <strong><code>logical_key</code></strong> and externalize secrets/endpoints via <strong><code>env_bindings</code></strong>.</p></blockquote><hr /><h2 id="1-immutable-logicalkey-grammar">1. Immutable <code>logical_key</code> Grammar</h2><p>Pattern: <code>&lt;artifact_type&gt;:&lt;slug&gt;[.&lt;child_slug&gt;]</code> Regex: <code>^[a-z][a-z0-9_]*:[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)?$</code></p><div class="table-wrap"><table><thead><tr><th>Artifact Type</th><th>Example <code>logical_key</code></th><th>Notes</th></tr></thead><tbody><tr><td>App</td><td><code>app:loan_origination</code></td><td>Top-level application key</td></tr><tr><td>Entity</td><td><code>entity:loan_app</code></td><td>Business entity schema</td></tr><tr><td>Field</td><td><code>field:loan_app.requested_amount</code></td><td>Scoped to owning entity</td></tr><tr><td>Process</td><td><code>process:loan_approval</code></td><td>Workflow DAG definition</td></tr><tr><td>Screen</td><td><code>screen:checker_review</code></td><td>Form/view layout</td></tr><tr><td>Dashboard</td><td><code>dashboard:checker_home</code></td><td>Landing page widget grid</td></tr><tr><td>App User Type</td><td><code>role:checker</code></td><td>Custom role mapped to IdP group</td></tr><tr><td>Notification Rule</td><td><code>notif:checker_assigned</code></td><td>Lifecycle alert trigger</td></tr><tr><td>Archival Policy</td><td><code>archival:loan_app_closed</code></td><td>Hot → <code>arch_*</code> retention rule</td></tr><tr><td>External Alias</td><td><code>conn:core_banking_api</code> / <code>llm:credit_model</code> / <code>mcp:kyc_server</code> / <code>teams:credit_approvals</code></td><td>Resolved per env via <code>env_bindings</code></td></tr></tbody></table></div><hr /><h2 id="2-package-directory-layout-per-tenant-gitops-repo">2. Package Directory Layout (Per-Tenant GitOps Repo)</h2><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-text">apps/&lt;app_key&gt;/
+├── manifest.json         # App identity, semver, checksums, package_type (FULL | PATCH)
+├── entities/             # One JSON file per entity definition
+├── processes/            # One JSON file per workflow DSL graph
+├── screens/              # One JSON file per screen/form layout
+├── dashboards/           # One JSON file per landing dashboard
+├── security/             # user-types.json, record-access.json, field-access.json, sod-rules.json
+├── notifications/        # One JSON file per notification rule
+├── archival/             # One JSON file per archival policy
+├── dependencies.json     # Required external env_bindings aliases (zero secrets!)
+└── migrations/           # Optional rename / type-conversion hints across versions</code></pre></div><hr /><h2 id="3-package-manifest-manifestjson">3. Package Manifest (<code>manifest.json</code>)</h2><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;specVersion&quot;: &quot;1.0&quot;,
+  &quot;appKey&quot;: &quot;app:loan_origination&quot;,
+  &quot;displayName&quot;: &quot;SME Loan Origination&quot;,
+  &quot;semver&quot;: &quot;1.0.0&quot;,
+  &quot;packageType&quot;: &quot;FULL&quot;,
+  &quot;minPlatformVersion&quot;: &quot;1.0.0&quot;,
+  &quot;sourceEnv&quot;: &quot;dev&quot;,
+  &quot;createdBy&quot;: &quot;designer@tenant.example&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-28T10:00:00Z&quot;,
+  &quot;artifacts&quot;: [
+    { &quot;path&quot;: &quot;entities/loan_app.json&quot;, &quot;logicalKey&quot;: &quot;entity:loan_app&quot;, &quot;sha256&quot;: &quot;...&quot; },
+    { &quot;path&quot;: &quot;processes/loan_approval.json&quot;, &quot;logicalKey&quot;: &quot;process:loan_approval&quot;, &quot;sha256&quot;: &quot;...&quot; },
+    { &quot;path&quot;: &quot;archival/loan_app_closed.json&quot;, &quot;logicalKey&quot;: &quot;archival:loan_app_closed&quot;, &quot;sha256&quot;: &quot;...&quot; }
+  ],
+  &quot;signature&quot;: {
+    &quot;algorithm&quot;: &quot;Ed25519&quot;,
+    &quot;keyId&quot;: &quot;verveops-release-key-1&quot;,
+    &quot;value&quot;: &quot;&lt;base64-signature-populated-by-ci&gt;&quot;
+  }
+}</code></pre></div><hr /><h2 id="4-entity-field-schema-entitiesjson">4. Entity &amp; Field Schema (<code>entities/&lt;key&gt;.json</code>)</h2><p>Supported field <code>dataType</code> values: <code>STRING</code>, <code>TEXT</code>, <code>INTEGER</code>, <code>DECIMAL</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>ENUM</code>, <code>UUID</code>, <code>MONEY</code>, <code>JSON</code>, <code>LOOKUP</code>, <code>ATTACHMENT_REF</code>.</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;logicalKey&quot;: &quot;entity:loan_app&quot;,
+  &quot;label&quot;: &quot;Loan Application&quot;,
+  &quot;storageMode&quot;: &quot;JSONB_RLS&quot;,
+  &quot;schemaVersion&quot;: 1,
+  &quot;terminalStates&quot;: [&quot;APPROVED&quot;, &quot;REJECTED&quot;, &quot;CANCELLED&quot;, &quot;CLOSED&quot;],
+  &quot;fields&quot;: [
+    {
+      &quot;logicalKey&quot;: &quot;field:loan_app.applicant_name&quot;,
+      &quot;label&quot;: &quot;Applicant Name&quot;,
+      &quot;dataType&quot;: &quot;STRING&quot;,
+      &quot;required&quot;: true,
+      &quot;indexed&quot;: false,
+      &quot;pii&quot;: false,
+      &quot;constraints&quot;: { &quot;minLength&quot;: 2, &quot;maxLength&quot;: 200 }
+    },
+    {
+      &quot;logicalKey&quot;: &quot;field:loan_app.requested_amount&quot;,
+      &quot;label&quot;: &quot;Requested Amount&quot;,
+      &quot;dataType&quot;: &quot;MONEY&quot;,
+      &quot;required&quot;: true,
+      &quot;indexed&quot;: true,
+      &quot;pii&quot;: false,
+      &quot;constraints&quot;: { &quot;min&quot;: 10000, &quot;max&quot;: 50000000, &quot;currency&quot;: &quot;INR&quot; }
+    },
+    {
+      &quot;logicalKey&quot;: &quot;field:loan_app.tax_pan_number&quot;,
+      &quot;label&quot;: &quot;PAN Number&quot;,
+      &quot;dataType&quot;: &quot;STRING&quot;,
+      &quot;required&quot;: true,
+      &quot;indexed&quot;: false,
+      &quot;pii&quot;: true,
+      &quot;maskPattern&quot;: &quot;XXXX-{{last4}}&quot;,
+      &quot;constraints&quot;: { &quot;pattern&quot;: &quot;^[A-Z]{5}[0-9]{4}[A-Z]{1}$&quot; }
+    },
+    {
+      &quot;logicalKey&quot;: &quot;field:loan_app.ai_risk_score&quot;,
+      &quot;label&quot;: &quot;AI Risk Score&quot;,
+      &quot;dataType&quot;: &quot;DECIMAL&quot;,
+      &quot;required&quot;: false,
+      &quot;indexed&quot;: true,
+      &quot;pii&quot;: false,
+      &quot;constraints&quot;: { &quot;min&quot;: 0, &quot;max&quot;: 100 }
+    }
+  ]
+}</code></pre></div><blockquote><p><strong>Schema Evolution Rule:</strong> Adding optional fields or widening constraints is <code>ADDITIVE</code>. Changing <code>dataType</code>, dropping fields, or removing <code>ENUM</code> values is <code>BREAKING</code> and blocked by CI (<code>validate-app.yml</code>) unless accompanied by a file in <code>migrations/</code>.</p></blockquote><hr /><h2 id="5-screen-form-schema-screensjson">5. Screen / Form Schema (<code>screens/&lt;key&gt;.json</code>)</h2><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;logicalKey&quot;: &quot;screen:checker_review&quot;,
+  &quot;entityKey&quot;: &quot;entity:loan_app&quot;,
+  &quot;title&quot;: &quot;Loan Verification &amp; Approval&quot;,
+  &quot;tabs&quot;: [
+    {
+      &quot;key&quot;: &quot;details&quot;,
+      &quot;label&quot;: &quot;Applicant Info&quot;,
+      &quot;sections&quot;: [
+        {
+          &quot;key&quot;: &quot;summary&quot;,
+          &quot;title&quot;: &quot;Core Details&quot;,
+          &quot;columns&quot;: 2,
+          &quot;items&quot;: [
+            { &quot;type&quot;: &quot;FIELD&quot;, &quot;fieldKey&quot;: &quot;field:loan_app.applicant_name&quot;, &quot;colSpan&quot;: 1 },
+            { &quot;type&quot;: &quot;FIELD&quot;, &quot;fieldKey&quot;: &quot;field:loan_app.requested_amount&quot;, &quot;colSpan&quot;: 1 },
+            { &quot;type&quot;: &quot;FIELD&quot;, &quot;fieldKey&quot;: &quot;field:loan_app.tax_pan_number&quot;, &quot;colSpan&quot;: 1 },
+            {
+              &quot;type&quot;: &quot;FIELD&quot;,
+              &quot;fieldKey&quot;: &quot;field:loan_app.ai_risk_score&quot;,
+              &quot;colSpan&quot;: 1,
+              &quot;visibleWhen&quot;: { &quot;field&quot;: &quot;field:loan_app.ai_risk_score&quot;, &quot;op&quot;: &quot;IS_NOT_NULL&quot; }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      &quot;key&quot;: &quot;ai_review&quot;,
+      &quot;label&quot;: &quot;AI Proposal&quot;,
+      &quot;sections&quot;: [
+        { &quot;key&quot;: &quot;proposal&quot;, &quot;items&quot;: [{ &quot;type&quot;: &quot;AI_PROPOSAL_CARD&quot;, &quot;sourceNodeId&quot;: &quot;ai_credit_check&quot; }] }
+      ]
+    }
+  ]
+}</code></pre></div><hr /><h2 id="6-dashboard-schema-dashboardsjson">6. Dashboard Schema (<code>dashboards/&lt;key&gt;.json</code>)</h2><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;logicalKey&quot;: &quot;dashboard:checker_home&quot;,
+  &quot;title&quot;: &quot;Checker Command Center&quot;,
+  &quot;assignedUserTypes&quot;: [&quot;role:checker&quot;],
+  &quot;gridColumns&quot;: 12,
+  &quot;widgets&quot;: [
+    { &quot;key&quot;: &quot;open_tasks&quot;, &quot;type&quot;: &quot;KPI_METRIC&quot;, &quot;colSpan&quot;: 3, &quot;query&quot;: &quot;MY_OPEN_TASKS&quot;, &quot;title&quot;: &quot;My Open Tasks&quot; },
+    { &quot;key&quot;: &quot;ai_queue&quot;, &quot;type&quot;: &quot;KPI_METRIC&quot;, &quot;colSpan&quot;: 3, &quot;query&quot;: &quot;AI_REVIEW_QUEUE&quot;, &quot;title&quot;: &quot;AI Review Queue&quot; },
+    { &quot;key&quot;: &quot;sla_rate&quot;, &quot;type&quot;: &quot;KPI_METRIC&quot;, &quot;colSpan&quot;: 3, &quot;query&quot;: &quot;SLA_COMPLIANCE_30D&quot;, &quot;title&quot;: &quot;SLA Compliance&quot; },
+    { &quot;key&quot;: &quot;by_stage&quot;, &quot;type&quot;: &quot;BAR_CHART&quot;, &quot;colSpan&quot;: 6, &quot;query&quot;: &quot;CASES_BY_STAGE&quot;, &quot;title&quot;: &quot;Cases by Stage&quot; },
+    { &quot;key&quot;: &quot;inbox&quot;, &quot;type&quot;: &quot;WORK_QUEUE_TABLE&quot;, &quot;colSpan&quot;: 6, &quot;query&quot;: &quot;TEAM_QUEUE&quot;, &quot;title&quot;: &quot;Pending Approvals&quot; }
+  ]
+}</code></pre></div><p><em>All dashboard queries execute strictly through <code>PolicyEngine</code> (RLS + Record ABAC).</em></p><hr /><h2 id="7-process-workflow-dsl-schema-processesjson">7. Process / Workflow DSL Schema (<code>processes/&lt;key&gt;.json</code>)</h2><p>Supported node types: <code>TRIGGER</code>, <code>AUTOMATIC</code>, <code>HUMAN</code>, <code>AGENTIC</code>, <code>BRANCH</code>, <code>PARALLEL</code>, <code>WAIT</code>, <code>END</code>.</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;logicalKey&quot;: &quot;process:loan_approval&quot;,
+  &quot;entityKey&quot;: &quot;entity:loan_app&quot;,
+  &quot;version&quot;: 1,
+  &quot;startNodeId&quot;: &quot;intake&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;intake&quot;,
+      &quot;type&quot;: &quot;TRIGGER&quot;,
+      &quot;triggerMode&quot;: &quot;MANUAL_FORM&quot;,
+      &quot;screenKey&quot;: &quot;screen:loan_intake&quot;,
+      &quot;next&quot;: &quot;bureau_check&quot;
+    },
+    {
+      &quot;id&quot;: &quot;bureau_check&quot;,
+      &quot;type&quot;: &quot;AUTOMATIC&quot;,
+      &quot;connectorAlias&quot;: &quot;conn:credit_bureau_api&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;path&quot;: &quot;/v1/score&quot;,
+      &quot;timeoutSec&quot;: 15,
+      &quot;retry&quot;: { &quot;maxAttempts&quot;: 3, &quot;backoffCoeff&quot;: 2.0 },
+      &quot;next&quot;: &quot;ai_credit_check&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ai_credit_check&quot;,
+      &quot;type&quot;: &quot;AGENTIC&quot;,
+      &quot;llmAlias&quot;: &quot;llm:credit_model&quot;,
+      &quot;promptTemplateKey&quot;: &quot;prompt:sme_credit_v1&quot;,
+      &quot;mcpToolAllowlist&quot;: [&quot;mcp:doc_verifier&quot;, &quot;mcp:case_reader&quot;],
+      &quot;hitlMode&quot;: &quot;CONFIDENCE_GATED&quot;,
+      &quot;confidenceThreshold&quot;: 0.90,
+      &quot;budgets&quot;: { &quot;maxSteps&quot;: 8, &quot;maxTokens&quot;: 12000, &quot;maxCostUsd&quot;: 0.25, &quot;timeoutSec&quot;: 60 },
+      &quot;next&quot;: &quot;maker_verify&quot;
+    },
+    {
+      &quot;id&quot;: &quot;maker_verify&quot;,
+      &quot;type&quot;: &quot;HUMAN&quot;,
+      &quot;stageKey&quot;: &quot;MAKER_REVIEW&quot;,
+      &quot;screenKey&quot;: &quot;screen:maker_review&quot;,
+      &quot;candidateRoles&quot;: [&quot;role:maker&quot;],
+      &quot;sla&quot;: { &quot;duration&quot;: &quot;24h&quot;, &quot;warnAtPct&quot;: 80, &quot;escalateToRoles&quot;: [&quot;role:manager&quot;] },
+      &quot;next&quot;: &quot;checker_approve&quot;
+    },
+    {
+      &quot;id&quot;: &quot;checker_approve&quot;,
+      &quot;type&quot;: &quot;HUMAN&quot;,
+      &quot;stageKey&quot;: &quot;CHECKER_APPROVAL&quot;,
+      &quot;screenKey&quot;: &quot;screen:checker_review&quot;,
+      &quot;candidateRoles&quot;: [&quot;role:checker&quot;],
+      &quot;sodCannotMatchNodes&quot;: [&quot;maker_verify&quot;],
+      &quot;sla&quot;: { &quot;duration&quot;: &quot;12h&quot;, &quot;warnAtPct&quot;: 80, &quot;escalateToRoles&quot;: [&quot;role:manager&quot;] },
+      &quot;next&quot;: &quot;close_approved&quot;
+    },
+    {
+      &quot;id&quot;: &quot;close_approved&quot;,
+      &quot;type&quot;: &quot;END&quot;,
+      &quot;terminalStatus&quot;: &quot;APPROVED&quot;
+    }
+  ]
+}</code></pre></div><p>Supported <code>hitlMode</code> values on <code>AGENTIC</code> nodes:</p><ul><li><code>COPILOT_DRAFT</code> — always pauses in <code>work_items</code> for human review.</li><li><code>CONFIDENCE_GATED</code> — auto-proceeds only if <code>confidence &gt;= confidenceThreshold</code> and low risk; otherwise pauses for review.</li><li><code>TOOL_APPROVAL_GATE</code> — durably pauses via Temporal Signal/Update before invoking side-effecting MCP tools.</li></ul><hr /><h2 id="8-security-policy-schemas-security">8. Security &amp; Policy Schemas (<code>security/</code>)</h2><h3 id="securityuser-typesjson"><code>security/user-types.json</code></h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;userTypes&quot;: [
+    { &quot;logicalKey&quot;: &quot;role:requestor&quot;, &quot;name&quot;: &quot;Requestor&quot;, &quot;idpGroupAlias&quot;: &quot;idp:requestors&quot; },
+    { &quot;logicalKey&quot;: &quot;role:maker&quot;, &quot;name&quot;: &quot;Maker&quot;, &quot;idpGroupAlias&quot;: &quot;idp:makers&quot; },
+    { &quot;logicalKey&quot;: &quot;role:checker&quot;, &quot;name&quot;: &quot;Checker&quot;, &quot;idpGroupAlias&quot;: &quot;idp:checkers&quot; },
+    { &quot;logicalKey&quot;: &quot;role:auditor&quot;, &quot;name&quot;: &quot;Auditor&quot;, &quot;idpGroupAlias&quot;: &quot;idp:auditors&quot; }
+  ]
+}</code></pre></div><h3 id="securityrecord-accessjson"><code>security/record-access.json</code></h3><p>Supported <code>scopeType</code>: <code>SELF_OWNED</code>, <code>ORG_UNIT</code>, <code>QUEUE_MEMBER</code>, <code>ATTRIBUTE_RULE</code>, <code>TENANT_ALL_READ_ONLY</code>.</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;rules&quot;: [
+    {
+      &quot;entityKey&quot;: &quot;entity:loan_app&quot;,
+      &quot;userTypeKey&quot;: &quot;role:requestor&quot;,
+      &quot;operations&quot;: [&quot;CREATE&quot;, &quot;READ&quot;],
+      &quot;scopeType&quot;: &quot;SELF_OWNED&quot;
+    },
+    {
+      &quot;entityKey&quot;: &quot;entity:loan_app&quot;,
+      &quot;userTypeKey&quot;: &quot;role:checker&quot;,
+      &quot;operations&quot;: [&quot;READ&quot;, &quot;UPDATE&quot;],
+      &quot;scopeType&quot;: &quot;ATTRIBUTE_RULE&quot;,
+      &quot;predicate&quot;: { &quot;field&quot;: &quot;field:loan_app.requested_amount&quot;, &quot;op&quot;: &quot;LTE&quot;, &quot;value&quot;: 5000000 }
+    }
+  ]
+}</code></pre></div><h3 id="securityfield-accessjson"><code>security/field-access.json</code></h3><p>Supported <code>permission</code>: <code>HIDDEN</code> | <code>READ_ONLY</code> | <code>EDITABLE</code> | <code>MASKED</code>.</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;rules&quot;: [
+    { &quot;screenKey&quot;: &quot;screen:checker_review&quot;, &quot;stageKey&quot;: &quot;CHECKER_APPROVAL&quot;, &quot;userTypeKey&quot;: &quot;role:checker&quot;, &quot;fieldKey&quot;: &quot;field:loan_app.requested_amount&quot;, &quot;permission&quot;: &quot;READ_ONLY&quot; },
+    { &quot;screenKey&quot;: &quot;screen:checker_review&quot;, &quot;stageKey&quot;: &quot;CHECKER_APPROVAL&quot;, &quot;userTypeKey&quot;: &quot;role:checker&quot;, &quot;fieldKey&quot;: &quot;field:loan_app.tax_pan_number&quot;, &quot;permission&quot;: &quot;MASKED&quot; },
+    { &quot;screenKey&quot;: &quot;screen:maker_review&quot;, &quot;stageKey&quot;: &quot;MAKER_REVIEW&quot;, &quot;userTypeKey&quot;: &quot;role:maker&quot;, &quot;fieldKey&quot;: &quot;field:loan_app.ai_risk_score&quot;, &quot;permission&quot;: &quot;READ_ONLY&quot; }
+  ]
+}</code></pre></div><h3 id="securitysod-rulesjson"><code>security/sod-rules.json</code></h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;rules&quot;: [
+    {
+      &quot;logicalKey&quot;: &quot;sod:loan_maker_checker&quot;,
+      &quot;processKey&quot;: &quot;process:loan_approval&quot;,
+      &quot;targetNodeId&quot;: &quot;checker_approve&quot;,
+      &quot;cannotBeSameUserAs&quot;: [&quot;maker_verify&quot;],
+      &quot;enforcement&quot;: &quot;HARD_BLOCK&quot;
+    }
+  ]
+}</code></pre></div><hr /><h2 id="9-notification-rule-schema-notificationsjson">9. Notification Rule Schema (<code>notifications/&lt;key&gt;.json</code>)</h2><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;logicalKey&quot;: &quot;notif:checker_assigned&quot;,
+  &quot;appKey&quot;: &quot;app:loan_origination&quot;,
+  &quot;eventType&quot;: &quot;TASK_ASSIGNED&quot;,
+  &quot;condition&quot;: { &quot;stageKey&quot;: &quot;CHECKER_APPROVAL&quot; },
+  &quot;channels&quot;: [
+    { &quot;type&quot;: &quot;EMAIL&quot;, &quot;templateKey&quot;: &quot;email_checker_assigned&quot;, &quot;senderAlias&quot;: &quot;email:default_sender&quot; },
+    { &quot;type&quot;: &quot;MS_TEAMS&quot;, &quot;templateKey&quot;: &quot;teams_checker_card&quot;, &quot;channelAlias&quot;: &quot;teams:credit_approvals&quot; }
+  ],
+  &quot;recipients&quot;: [{ &quot;resolver&quot;: &quot;CANDIDATE_ROLE&quot;, &quot;roleKey&quot;: &quot;role:checker&quot; }],
+  &quot;maskRestrictedFields&quot;: true
+}</code></pre></div><hr /><h2 id="10-archival-policy-schema-archivaljson">10. Archival Policy Schema (<code>archival/&lt;key&gt;.json</code>)</h2><blockquote><p><strong>Validation Rules (enforced by Studio &amp; CI):</strong> - Every state in <code>eligibleStates</code> <strong>must</strong> exist in the entity&#x27;s <code>terminalStates</code> (active states are rejected). - <code>retentionAfterDays</code> must be <code>&gt;= 0</code> (can be overridden per env via <code>env_bindings</code>, e.g., <code>DEV=1</code>, <code>PROD=90</code>). - <code>coldArchiveAfterDays</code>, if set, must be <code>&gt;= retentionAfterDays</code>.</p></blockquote><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;logicalKey&quot;: &quot;archival:loan_app_closed&quot;,
+  &quot;entityKey&quot;: &quot;entity:loan_app&quot;,
+  &quot;enabled&quot;: true,
+  &quot;eligibleStates&quot;: [&quot;APPROVED&quot;, &quot;REJECTED&quot;, &quot;CANCELLED&quot;, &quot;CLOSED&quot;],
+  &quot;retentionAfterDays&quot;: 90,
+  &quot;includeRelated&quot;: {
+    &quot;workItems&quot;: true,
+    &quot;entityRecords&quot;: true,
+    &quot;caseComments&quot;: true,
+    &quot;attachments&quot;: true,
+    &quot;notificationLogs&quot;: true
+  },
+  &quot;respectLegalHold&quot;: true,
+  &quot;scheduleCron&quot;: &quot;0 30 2 * * ?&quot;,
+  &quot;batchSize&quot;: 250,
+  &quot;maxRuntimeSeconds&quot;: 900,
+  &quot;coldArchive&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;afterDays&quot;: 730,
+    &quot;format&quot;: &quot;PARQUET&quot;,
+    &quot;targetAlias&quot;: &quot;storage:cold_archive&quot;
+  }
+}</code></pre></div><hr /><h2 id="11-external-dependencies-dependenciesjson">11. External Dependencies (<code>dependencies.json</code>)</h2><p>Declares every environment-specific binding required before deployment (<code>promote-app.yml</code> verifies every alias exists in target <code>env_bindings</code> without ever storing secret values in Git):</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;bindings&quot;: [
+    { &quot;aliasKey&quot;: &quot;conn:credit_bureau_api&quot;, &quot;type&quot;: &quot;CONNECTOR_HTTP&quot;, &quot;required&quot;: true },
+    { &quot;aliasKey&quot;: &quot;llm:credit_model&quot;, &quot;type&quot;: &quot;LLM_PROFILE&quot;, &quot;required&quot;: true },
+    { &quot;aliasKey&quot;: &quot;mcp:doc_verifier&quot;, &quot;type&quot;: &quot;MCP_SERVER&quot;, &quot;required&quot;: true },
+    { &quot;aliasKey&quot;: &quot;email:default_sender&quot;, &quot;type&quot;: &quot;EMAIL_SENDER&quot;, &quot;required&quot;: true },
+    { &quot;aliasKey&quot;: &quot;teams:credit_approvals&quot;, &quot;type&quot;: &quot;MS_TEAMS_CHANNEL&quot;, &quot;required&quot;: false },
+    { &quot;aliasKey&quot;: &quot;storage:cold_archive&quot;, &quot;type&quot;: &quot;OBJECT_STORAGE&quot;, &quot;required&quot;: false },
+    { &quot;aliasKey&quot;: &quot;idp:checkers&quot;, &quot;type&quot;: &quot;IDP_GROUP&quot;, &quot;required&quot;: true }
+  ]
+}</code></pre></div></article>
+      <div class="pager"><a href="architecture-blueprint.html"><div class="pager-label">← Previous</div><div class="pager-title">Architecture Blueprint (v5)</div></a><a class="next" href="implementation-plan.html"><div class="pager-label">Next →</div><div class="pager-title">Implementation Plan</div></a></div>
+    </main>
+
+    <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a class="" href="#1-immutable-logicalkey-grammar">1. Immutable logical_key Grammar</a><a class="" href="#2-package-directory-layout-per-tenant-gitops-repo">2. Package Directory Layout (Per-Tenant GitOps Repo)</a><a class="" href="#3-package-manifest-manifestjson">3. Package Manifest (manifest.json)</a><a class="" href="#4-entity-field-schema-entitiesjson">4. Entity &amp; Field Schema (entities/&lt;key&gt;.json)</a><a class="" href="#5-screen-form-schema-screensjson">5. Screen / Form Schema (screens/&lt;key&gt;.json)</a><a class="" href="#6-dashboard-schema-dashboardsjson">6. Dashboard Schema (dashboards/&lt;key&gt;.json)</a><a class="" href="#7-process-workflow-dsl-schema-processesjson">7. Process / Workflow DSL Schema (processes/&lt;key&gt;.json)</a><a class="" href="#8-security-policy-schemas-security">8. Security &amp; Policy Schemas (security/)</a><a class="toc-h3" href="#securityuser-typesjson">security/user-types.json</a><a class="toc-h3" href="#securityrecord-accessjson">security/record-access.json</a><a class="toc-h3" href="#securityfield-accessjson">security/field-access.json</a><a class="toc-h3" href="#securitysod-rulesjson">security/sod-rules.json</a><a class="" href="#9-notification-rule-schema-notificationsjson">9. Notification Rule Schema (notifications/&lt;key&gt;.json)</a><a class="" href="#10-archival-policy-schema-archivaljson">10. Archival Policy Schema (archival/&lt;key&gt;.json)</a><a class="" href="#11-external-dependencies-dependenciesjson">11. External Dependencies (dependencies.json)</a></aside>
+  </div>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <input id="search-input" class="search-input" type="search" placeholder="Search architecture, metadata, archival, policies, roadmap..." />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  
+</body>
+</html>

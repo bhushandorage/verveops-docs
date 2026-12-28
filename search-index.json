@@ -1,0 +1,320 @@
+[
+  {
+    "title": "VerveOps Docs Home",
+    "section": "Home",
+    "url": "index.html",
+    "snippet": "Overview, status, quick links, presentations, and locked tech stack."
+  },
+  {
+    "title": "1. High-Level Platform Architecture",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#1-high-level-platform-architecture",
+    "snippet": "flowchart TD"
+  },
+  {
+    "title": "2. Two-Portal Experience & Unified Metadata Bundle",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#2-two-portal-experience-unified-metadata-bundle",
+    "snippet": "Every app published by a designer is stored as an immutable, versioned App Release Bundle (app_releases). Publ"
+  },
+  {
+    "title": "A. Designer & Admin Studio",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#a-designer-admin-studio",
+    "snippet": "- Data Modeler: Define tenant business entities (e.g., Loan Application, Purchase Request, Vendor Onboarding),"
+  },
+  {
+    "title": "B. End-User Workspace (Metadata-Driven Runtime)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#b-end-user-workspace-metadata-driven-runtime",
+    "snippet": "- Dynamic Landing Dashboard: Renders the published dashboard assigned to the user's App User Type; every metri"
+  },
+  {
+    "title": "3. Solving \"Generated DB Schema per Tenant\" Scalably",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#3-solving-generated-db-schema-per-tenant-scalably",
+    "snippet": "> [!WARNING]"
+  },
+  {
+    "title": "4. Access Control: App User Types, Record-Level, Field-Level & SoD",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#4-access-control-app-user-types-record-level-field-level-sod",
+    "snippet": "A single server-side PolicyEngine evaluates every API request, dashboard query, export, and AI agent tool call"
+  },
+  {
+    "title": "Policy Dimensions",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#policy-dimensions",
+    "snippet": "1. App User Types (Per Tenant / App): Custom roles defined in Studio (Requestor, Maker, Checker, Approver, Aud"
+  },
+  {
+    "title": "Core Security & Metadata Tables",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#core-security-metadata-tables",
+    "snippet": "-- Metadata catalog (per tenant / versioned)"
+  },
+  {
+    "title": "5. Human-in-the-Loop (HITL) AI Agent Tasks",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#5-human-in-the-loop-hitl-ai-agent-tasks",
+    "snippet": "AI agents are treated as first-class governed workers, never uncontrolled black boxes:"
+  },
+  {
+    "title": "6. Lifecycle Notification Engine (Email & Microsoft Teams)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#6-lifecycle-notification-engine-email-microsoft-teams",
+    "snippet": "Triggered asynchronously from the Transactional Outbox (never blocking user requests or Temporal replay):"
+  },
+  {
+    "title": "7. DIY Audit Framework (Design-Time + Runtime + Release + Archival + AI)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#7-diy-audit-framework-design-time-runtime-release-archival-ai",
+    "snippet": "Single append-only, monthly-partitioned, RLS-enforced audit_events table covering:"
+  },
+  {
+    "title": "8. Configurable Case & Task Data Archival (arch_* Tables)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#8-configurable-case-task-data-archival-arch-tables",
+    "snippet": "Keep hot OLTP tables (cases, work_items, entity_records) lean for fast daily Inbox, Queue, and Dashboard queri"
+  },
+  {
+    "title": "A. Studio Policy Configuration (archival_policies \u2014 Portable in GitOps)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#a-studio-policy-configuration-archivalpolicies-portable-in-gitops",
+    "snippet": "Every archival policy carries an immutable logical_key (e.g., archival:loan_app_closed) and ships inside the a"
+  },
+  {
+    "title": "B. Mirror arch_* Tables (RLS-Enforced & Monthly Partitioned)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#b-mirror-arch-tables-rls-enforced-monthly-partitioned",
+    "snippet": "Architecture Blueprint (v5)"
+  },
+  {
+    "title": "C. Safety Guarantees & Transparent Read Access",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#c-safety-guarantees-transparent-read-access",
+    "snippet": "- 5 Preconditions before moving a case: (1) status IN eligible_states, (2) NOW() - closed_at >= retention_afte"
+  },
+  {
+    "title": "9. GitHub GitOps Packaging, CI/CD Promotion & ITSM Change Management",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#9-github-gitops-packaging-cicd-promotion-itsm-change-management",
+    "snippet": "Build once in Studio (DEV), commit portable metadata to GitHub, publish a signed .wfp.zip release artifact, an"
+  },
+  {
+    "title": "A. Golden Rule: Immutable Logical Keys (Never DB UUIDs)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#a-golden-rule-immutable-logical-keys-never-db-uuids",
+    "snippet": "Every metadata artifact carries a stable, human-readable logical_key (e.g., entity:loan_app, field:loan_app.am"
+  },
+  {
+    "title": "B. Dual Artifact Strategy in GitHub (Readable Diffs + Signed Bundle)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#b-dual-artifact-strategy-in-github-readable-diffs-signed-bundle",
+    "snippet": "- In Git (PR-reviewable canonical JSON/YAML): One repo per tenant (or tenants/<tenant_key>/apps/<app_key>/ in "
+  },
+  {
+    "title": "C. Environment Bindings (env_bindings \u2014 Externalized Secrets & Config)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#c-environment-bindings-envbindings-externalized-secrets-config",
+    "snippet": "Each target environment stores its own bindings so the exact same signed package promotes unmodified:"
+  },
+  {
+    "title": "D. GitHub Actions CI/CD & ITSM Change Management (ServiceNow)",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#d-github-actions-cicd-itsm-change-management-servicenow",
+    "snippet": "- CI Validation Pipeline (.github/workflows/validate-app.yml): Runs on every PR \u2014 validates JSON schemas, work"
+  },
+  {
+    "title": "E. ALM & Change Management Tables",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#e-alm-change-management-tables",
+    "snippet": "environments          (id, tenant_id, key, name, tier, github_env_name, change_policy, require_sod, promotion_"
+  },
+  {
+    "title": "10. Monorepo Module Structure",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#10-monorepo-module-structure",
+    "snippet": "verveops/"
+  },
+  {
+    "title": "11. Phased Delivery Roadmap",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#11-phased-delivery-roadmap",
+    "snippet": "1. Phase 1 \u2014 Core Foundation, Metadata & Security"
+  },
+  {
+    "title": "Locked Implementation Decisions",
+    "section": "Architecture Blueprint (v5)",
+    "url": "architecture-blueprint.html#locked-implementation-decisions",
+    "snippet": "- Platform & Repository: VerveOps \u2014 private GitHub repo at bhushandorage/verveops"
+  },
+  {
+    "title": "1. Immutable logical_key Grammar",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#1-immutable-logicalkey-grammar",
+    "snippet": "Pattern: <artifact_type>:<slug>[.<child_slug>]"
+  },
+  {
+    "title": "2. Package Directory Layout (Per-Tenant GitOps Repo)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#2-package-directory-layout-per-tenant-gitops-repo",
+    "snippet": "apps/<app_key>/"
+  },
+  {
+    "title": "3. Package Manifest (manifest.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#3-package-manifest-manifestjson",
+    "snippet": "{"
+  },
+  {
+    "title": "4. Entity & Field Schema (entities/<key>.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#4-entity-field-schema-entitiesjson",
+    "snippet": "Supported field dataType values: STRING, TEXT, INTEGER, DECIMAL, BOOLEAN, DATE, TIMESTAMP, ENUM, UUID, MONEY, "
+  },
+  {
+    "title": "5. Screen / Form Schema (screens/<key>.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#5-screen-form-schema-screensjson",
+    "snippet": "{"
+  },
+  {
+    "title": "6. Dashboard Schema (dashboards/<key>.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#6-dashboard-schema-dashboardsjson",
+    "snippet": "{"
+  },
+  {
+    "title": "7. Process / Workflow DSL Schema (processes/<key>.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#7-process-workflow-dsl-schema-processesjson",
+    "snippet": "Supported node types: TRIGGER, AUTOMATIC, HUMAN, AGENTIC, BRANCH, PARALLEL, WAIT, END."
+  },
+  {
+    "title": "8. Security & Policy Schemas (security/)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#8-security-policy-schemas-security",
+    "snippet": "Metadata Specification (v1)"
+  },
+  {
+    "title": "security/user-types.json",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#securityuser-typesjson",
+    "snippet": "{"
+  },
+  {
+    "title": "security/record-access.json",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#securityrecord-accessjson",
+    "snippet": "Supported scopeType: SELF_OWNED, ORG_UNIT, QUEUE_MEMBER, ATTRIBUTE_RULE, TENANT_ALL_READ_ONLY."
+  },
+  {
+    "title": "security/field-access.json",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#securityfield-accessjson",
+    "snippet": "Supported permission: HIDDEN | READ_ONLY | EDITABLE | MASKED."
+  },
+  {
+    "title": "security/sod-rules.json",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#securitysod-rulesjson",
+    "snippet": "{"
+  },
+  {
+    "title": "9. Notification Rule Schema (notifications/<key>.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#9-notification-rule-schema-notificationsjson",
+    "snippet": "{"
+  },
+  {
+    "title": "10. Archival Policy Schema (archival/<key>.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#10-archival-policy-schema-archivaljson",
+    "snippet": "> Validation Rules (enforced by Studio & CI):"
+  },
+  {
+    "title": "11. External Dependencies (dependencies.json)",
+    "section": "Metadata Specification (v1)",
+    "url": "metadata-spec.html#11-external-dependencies-dependenciesjson",
+    "snippet": "Declares every environment-specific binding required before deployment (promote-app.yml verifies every alias e"
+  },
+  {
+    "title": "Phase 0 \u2014 Environment & Toolchain Readiness",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#phase-0-environment-toolchain-readiness",
+    "snippet": "- [x] 0.1 Install & configure JDK 25: Installed openjdk-25-jdk-headless (25.0.5.1), set JAVA_HOME=/usr/lib/jvm"
+  },
+  {
+    "title": "Phase 1 \u2014 Core Foundation, Metadata, Policy & Audit Core",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#phase-1-core-foundation-metadata-policy-audit-core",
+    "snippet": "Goal: Runnable local stack, multi-module Maven Spring Boot 4 backend, strict tenant isolation via PostgreSQL R"
+  },
+  {
+    "title": "Phase 2 \u2014 Case Runtime, Queue/Inbox, Temporal Engine, Notifications & arch_* Archival",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#phase-2-case-runtime-queueinbox-temporal-engine-notifications-arch-archival",
+    "snippet": "Goal: End-to-end executable cases combining AUTOMATIC, HUMAN, BRANCH, PARALLEL, and WAIT/SLA steps, full Queue"
+  },
+  {
+    "title": "Phase 3 \u2014 Agentic HITL Lane & GitOps / ServiceNow ALM",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#phase-3-agentic-hitl-lane-gitops-servicenow-alm",
+    "snippet": "Goal: Governed AI agent execution using Spring AI 2.0 + MCP tools with human-in-the-loop controls, plus full o"
+  },
+  {
+    "title": "Phase 4 \u2014 Micro-Frontend Portals (shell + mfe-studio + mfe-workspace + mfe-alm)",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#phase-4-micro-frontend-portals-shell-mfe-studio-mfe-workspace-mfe-alm",
+    "snippet": "Goal: Deliver both end-user and designer experiences plus Release Governance as independently deployable Vite "
+  },
+  {
+    "title": "Phase 5 \u2014 Enterprise Scale, Live Integrations & Production Hardening",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#phase-5-enterprise-scale-live-integrations-production-hardening",
+    "snippet": "Goal: Production-ready multi-region/enterprise posture, swapping mock adapters for live enterprise integration"
+  },
+  {
+    "title": "Cross-Cutting Quality Gates (Applied Every Phase)",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#cross-cutting-quality-gates-applied-every-phase",
+    "snippet": "Implementation Plan"
+  },
+  {
+    "title": "Phase Progress Tracker",
+    "section": "Implementation Plan",
+    "url": "implementation-plan.html#phase-progress-tracker",
+    "snippet": "Implementation Plan"
+  },
+  {
+    "title": "1. Platform Repository (bhushandorage/verveops)",
+    "section": "Branch Protection & CI/CD",
+    "url": "branch-protection.html#1-platform-repository-bhushandorageverveops",
+    "snippet": "Recommended ruleset on main:"
+  },
+  {
+    "title": "2. Per-Tenant GitOps Repositories (ALM Promotion)",
+    "section": "Branch Protection & CI/CD",
+    "url": "branch-protection.html#2-per-tenant-gitops-repositories-alm-promotion",
+    "snippet": "Recommended ruleset on main (source of truth for promoted apps):"
+  },
+  {
+    "title": "GitHub Environments (CD Promotion in promote-app.yml)",
+    "section": "Branch Protection & CI/CD",
+    "url": "branch-protection.html#github-environments-cd-promotion-in-promote-appyml",
+    "snippet": "Branch Protection & CI/CD"
+  },
+  {
+    "title": "Product & End-User Deck",
+    "section": "Presentations",
+    "url": "presentations/verveops_product_user_deck.html",
+    "snippet": "Interactive HTML slide deck"
+  },
+  {
+    "title": "Architects & Engineering Deck",
+    "section": "Presentations",
+    "url": "presentations/verveops_architect_deck.html",
+    "snippet": "Interactive HTML slide deck"
+  }
+]

@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerveOps — Reference Architecture &amp; Technical Blueprint</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+    }
+    .slide-viewport {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      min-height: 100%;
+      padding: 1.5rem 1.25rem;
+      box-sizing: border-box;
+      animation: slideIn 0.25s ease-out;
+    }
+    @media (min-width: 768px) {
+      .slide { padding: 1.85rem 2.75rem; }
+    }
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 12%, transparent); border-color: color-mix(in srgb, var(--primary) 32%, var(--border)); }
+    .tint-success { background: color-mix(in srgb, var(--success) 12%, transparent); border-color: color-mix(in srgb, var(--success) 32%, var(--border)); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 14%, transparent); border-color: color-mix(in srgb, var(--warning) 35%, var(--border)); }
+    .tint-error   { background: color-mix(in srgb, var(--error) 12%, transparent); border-color: color-mix(in srgb, var(--error) 32%, var(--border)); }
+    .tint-chart1  { background: color-mix(in srgb, var(--chart-1) 13%, transparent); border-color: color-mix(in srgb, var(--chart-1) 32%, var(--border)); }
+    .tint-chart2  { background: color-mix(in srgb, var(--chart-2) 13%, transparent); border-color: color-mix(in srgb, var(--chart-2) 32%, var(--border)); }
+    .tint-chart3  { background: color-mix(in srgb, var(--chart-3) 13%, transparent); border-color: color-mix(in srgb, var(--chart-3) 32%, var(--border)); }
+    .tint-chart4  { background: color-mix(in srgb, var(--chart-4) 13%, transparent); border-color: color-mix(in srgb, var(--chart-4) 32%, var(--border)); }
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .arch-node:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .arch-node.selected { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent); }
+    .notes-drawer { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+    .notes-drawer.open { max-height: 150px; overflow-y: auto; }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .slide-inner { width: 100%; max-width: 1240px; margin: 0 auto; }
+    pre.code-box {
+      background: var(--content);
+      color: var(--code-foreground);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1rem;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin: 0;
+    }
+    @media print {
+      html, body { height: auto; overflow: visible; background: var(--background); }
+      .deck-header, .deck-footer, .notes-drawer, #overview-modal { display: none !important; }
+      .slide-viewport { overflow: visible; }
+      .slide {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        page-break-after: always;
+        break-after: page;
+        min-height: 92vh;
+        animation: none !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="deck-shell">
+    <!-- Top Chrome -->
+    <header class="deck-header flex items-center justify-between gap-3 px-4 md:px-6 h-14 border-b border-[var(--border)] bg-[var(--card)] shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold text-xs">VO</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-sm tracking-tight truncate">VerveOps Architecture</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium border tint-chart1">v4 · Architects</span>
+          </div>
+          <p id="header-slide-title" class="text-xs text-[var(--muted-foreground)] truncate">Reference Architecture</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-notes" type="button" title="Speaker Notes (N)" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">Notes</button>
+        <button id="btn-overview" type="button" title="Slide Grid (O)" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">Overview</button>
+        <button id="btn-fullscreen" type="button" title="Fullscreen (F)" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">Fullscreen</button>
+        <button id="btn-print" type="button" title="Print / Save PDF" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">PDF</button>
+      </div>
+    </header>
+
+    <div class="h-1 w-full bg-[var(--content)] shrink-0">
+      <div id="progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 7.7%;"></div>
+    </div>
+
+    <main class="slide-viewport" id="viewport">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active hero-grid" data-title="Reference Architecture" data-notes="Frame this deck for enterprise/solution architects: VerveOps separates Control Plane, Metadata/Policy, Durable Execution (Temporal), Agentic HITL (Spring AI 2.0), DIY Audit, and GitOps/ServiceNow ALM.">
+        <div class="slide-inner">
+          <div class="rounded-3xl p-8 md:p-12 bg-[var(--card)] border border-[var(--border)] space-y-7">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-full border tint-primary font-semibold">BLUEPRINT v5</span>
+              <span class="px-2.5 py-1 rounded-full border bg-[var(--content)] border-[var(--border)]">bhushandorage/verveops (private)</span>
+              <span class="px-2.5 py-1 rounded-full border tint-success">Zero Commercial Engine Licenses</span>
+            </div>
+
+            <div class="space-y-3 max-w-4xl">
+              <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight">VerveOps<br/><span class="text-[var(--primary)]">Reference Architecture</span></h1>
+              <p class="text-base sm:text-lg text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+                A horizontally scalable, multi-tenant, metadata-driven case &amp; agentic workflow platform engineered for strict tenant isolation, server-enforced FLS/ABAC/SoD, replay-safe compliance auditing, and GitOps CI/CD promotion gated by ServiceNow.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-mono">
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Runtime &amp; Build</div>
+                <div class="font-bold text-sm mt-1">Java 25 · Maven · Boot 4</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Orchestration &amp; AI</div>
+                <div class="font-bold text-sm mt-1">Temporal · Spring AI 2.0</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Data &amp; Identity</div>
+                <div class="font-bold text-sm mt-1">Postgres 17 RLS · Keycloak</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">UI &amp; ALM</div>
+                <div class="font-bold text-sm mt-1">React MFEs · GitOps + SNOW</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: ARCHITECTURAL DECISIONS (ADRs) -->
+      <section class="slide" data-title="Key Design Decisions (ADRs)" data-notes="Walk through why we rejected Flowable+Vert.x and raw DDL-per-tenant, and why Temporal + DIY Audit + Hybrid JSONB + Logical Keys produce a cleaner, more scalable architecture.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">ADR Summary</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Six decisions that shape the platform</h2>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[var(--content)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-3 px-4 font-semibold">Decision Area</th>
+                  <th class="py-3 px-4 font-semibold">Chosen Option</th>
+                  <th class="py-3 px-4 font-semibold">Alternative Rejected</th>
+                  <th class="py-3 px-4 font-semibold">Rationale &amp; Tradeoff Accepted</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Backend Core</td>
+                  <td class="py-3 px-4 font-mono text-xs text-[var(--primary)]">Spring Boot 4 + Java 25</td>
+                  <td class="py-3 px-4 text-[var(--muted-foreground)]">Vert.x + Flowable</td>
+                  <td class="py-3 px-4 text-xs text-[var(--muted-foreground)]">Avoids blocking JDBC on Vert.x event loops; native Virtual Threads, Spring AI 2.0, Jackson 3, Jakarta EE 11.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Workflow Engine</td>
+                  <td class="py-3 px-4 font-mono text-xs text-[var(--primary)]">Temporal (MIT) + DynamicWorkflow</td>
+                  <td class="py-3 px-4 text-[var(--muted-foreground)]">Flowable OSS 8 / Camunda 8</td>
+                  <td class="py-3 px-4 text-xs text-[var(--muted-foreground)]">Superior durability for AI agent loops &amp; JSON DAGs; zero BPMN XML translation; no Camunda 8 license fee. Tradeoff: DIY inbox &amp; audit projection.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Process Auditing</td>
+                  <td class="py-3 px-4 font-mono text-xs text-[var(--primary)]">Partitioned audit_events (PG)</td>
+                  <td class="py-3 px-4 text-[var(--muted-foreground)]">Rely on Temporal History</td>
+                  <td class="py-3 px-4 text-xs text-[var(--muted-foreground)]">Temporal history expires via TTL &amp; isn't SQL-joinable. Unified table covers Design, Runtime, Release, Security &amp; AI traces.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Tenant Data Schema</td>
+                  <td class="py-3 px-4 font-mono text-xs text-[var(--primary)]">Hybrid JSONB + RLS (+Views)</td>
+                  <td class="py-3 px-4 text-[var(--muted-foreground)]">Raw ALTER TABLE per tenant</td>
+                  <td class="py-3 px-4 text-xs text-[var(--muted-foreground)]">Avoids PG catalog bloat &amp; DDL lock storms past ~1k tenants; enterprise tier can still materialize physical schemas/DBs.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">Frontend Topology</td>
+                  <td class="py-3 px-4 font-mono text-xs text-[var(--primary)]">React Vite MFEs</td>
+                  <td class="py-3 px-4 text-[var(--muted-foreground)]">Single Monolith SPA / Angular</td>
+                  <td class="py-3 px-4 text-xs text-[var(--muted-foreground)]">Independent deploys for Studio, Workspace &amp; ALM; <code class="font-mono text-[var(--code-foreground)]">@xyflow/react</code> leads visual node-graph UX.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold">ALM &amp; Promotion</td>
+                  <td class="py-3 px-4 font-mono text-xs text-[var(--primary)]">GitHub (1 repo/tenant) + SNOW</td>
+                  <td class="py-3 px-4 text-[var(--muted-foreground)]">Opaque DB-to-DB copy</td>
+                  <td class="py-3 px-4 text-xs text-[var(--muted-foreground)]">Immutable logical keys, readable PR diffs, signed <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code> releases, OIDC deploy, ServiceNow CHG window gate.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-xl p-3.5 bg-[var(--card)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">Note on Messaging Queue:</strong>
+              <span class="text-[var(--muted-foreground)]"> Temporal replaces RabbitMQ/Kafka for internal task retries &amp; DLQs. Add Kafka/Redpanda in Phase 5 only if external event fan-out/metering demands it.</span>
+            </div>
+            <div class="rounded-xl p-3.5 bg-[var(--card)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">Note on Local Dev Stubs:</strong>
+              <span class="text-[var(--muted-foreground)]"> ServiceNow &amp; MS Teams start behind clean adapter interfaces (mock stubs first); SMTP uses Mailpit locally.</span>
+            </div>
+            <div class="rounded-xl p-3.5 bg-[var(--card)] border border-[var(--border)]">
+              <strong class="text-[var(--foreground)]">Note on Tool Versions:</strong>
+              <span class="text-[var(--muted-foreground)]"> VM has Maven 3.9.15, Node 22, pnpm 12, Docker 29, OpenJDK 21 — install <strong>JDK 25</strong> before Phase 1 builds.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: INTERACTIVE LAYERED ARCHITECTURE -->
+      <section class="slide" data-title="System Architecture (Interactive)" data-notes="Click any box in the layered architecture diagram to inspect protocol, multi-tenancy boundary, scaling axis, and blast-radius isolation.">
+        <div class="slide-inner space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Interactive Topology · Control Plane vs Data Plane</div>
+              <h2 class="text-3xl font-bold tracking-tight">Layered Platform Architecture</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">Click any component to inspect contract &amp; scaling</span>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-4 items-stretch">
+            <div class="lg:col-span-2 rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+              <!-- Layer 1: Edge / MFEs -->
+              <div class="space-y-1.5">
+                <div class="font-mono text-[var(--muted-foreground)] uppercase">1 · Presentation (Micro-Frontends) &amp; Identity</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button data-comp="mfe" class="arch-node selected rounded-lg p-2.5 text-left border tint-primary">
+                    <div class="font-bold">MFE Shell</div><div class="text-[var(--muted-foreground)]">Host + Auth</div>
+                  </button>
+                  <button data-comp="studio" class="arch-node rounded-lg p-2.5 text-left border bg-[var(--content)] border-[var(--border)]">
+                    <div class="font-bold">mfe-studio</div><div class="text-[var(--muted-foreground)]">Designers/BAs</div>
+                  </button>
+                  <button data-comp="workspace" class="arch-node rounded-lg p-2.5 text-left border bg-[var(--content)] border-[var(--border)]">
+                    <div class="font-bold">mfe-workspace</div><div class="text-[var(--muted-foreground)]">Inbox/Case 360</div>
+                  </button>
+                  <button data-comp="keycloak" class="arch-node rounded-lg p-2.5 text-left border tint-success">
+                    <div class="font-bold">Keycloak</div><div class="text-[var(--muted-foreground)]">OIDC / SAML</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Layer 2: Control Plane -->
+              <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+                <div class="font-mono text-[var(--muted-foreground)] uppercase">2 · Control Plane (Spring Boot 4 · Java 25)</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button data-comp="api" class="arch-node rounded-lg p-2.5 text-left border tint-chart1">
+                    <div class="font-bold">platform-api</div><div class="text-[var(--muted-foreground)]">REST / SSE / OIDC</div>
+                  </button>
+                  <button data-comp="policy" class="arch-node rounded-lg p-2.5 text-left border tint-warning">
+                    <div class="font-bold">policy-engine</div><div class="text-[var(--muted-foreground)]">ABAC / FLS / SoD</div>
+                  </button>
+                  <button data-comp="metadata" class="arch-node rounded-lg p-2.5 text-left border bg-[var(--content)] border-[var(--border)]">
+                    <div class="font-bold">metadata-engine</div><div class="text-[var(--muted-foreground)]">Release Bundles</div>
+                  </button>
+                  <button data-comp="release" class="arch-node rounded-lg p-2.5 text-left border tint-chart3">
+                    <div class="font-bold">release-manager</div><div class="text-[var(--muted-foreground)]">GitOps + SNOW</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Layer 3: Orchestration & Data Plane -->
+              <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+                <div class="font-mono text-[var(--muted-foreground)] uppercase">3 · Durable Orchestration &amp; Isolated Worker Pools</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button data-comp="temporal" class="arch-node rounded-lg p-2.5 text-left border tint-chart2">
+                    <div class="font-bold">Temporal Cluster</div><div class="text-[var(--muted-foreground)]">Go · gRPC · MIT</div>
+                  </button>
+                  <button data-comp="wauto" class="arch-node rounded-lg p-2.5 text-left border bg-[var(--content)] border-[var(--border)]">
+                    <div class="font-bold">worker-auto</div><div class="text-[var(--muted-foreground)]">HTTP / Transforms</div>
+                  </button>
+                  <button data-comp="wagent" class="arch-node rounded-lg p-2.5 text-left border tint-chart4">
+                    <div class="font-bold">worker-agentic</div><div class="text-[var(--muted-foreground)]">Spring AI + MCP</div>
+                  </button>
+                  <button data-comp="notif" class="arch-node rounded-lg p-2.5 text-left border bg-[var(--content)] border-[var(--border)]">
+                    <div class="font-bold">notification-eng</div><div class="text-[var(--muted-foreground)]">Email / Teams</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Layer 4: Persistence & Audit -->
+              <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+                <div class="font-mono text-[var(--muted-foreground)] uppercase">4 · Persistence, Audit &amp; External</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button data-comp="postgres" class="arch-node rounded-lg p-2.5 text-left border tint-primary">
+                    <div class="font-bold">PostgreSQL 17+</div><div class="text-[var(--muted-foreground)]">RLS + JSONB</div>
+                  </button>
+                  <button data-comp="audit" class="arch-node rounded-lg p-2.5 text-left border tint-error">
+                    <div class="font-bold">audit_events</div><div class="text-[var(--muted-foreground)]">Partitioned + Hash</div>
+                  </button>
+                  <button data-comp="obj" class="arch-node rounded-lg p-2.5 text-left border bg-[var(--content)] border-[var(--border)]">
+                    <div class="font-bold">S3 / GCS / MinIO</div><div class="text-[var(--muted-foreground)]">Blobs &amp; Archive</div>
+                  </button>
+                  <button data-comp="ext" class="arch-node rounded-lg p-2.5 text-left border bg-[var(--content)] border-[var(--border)]">
+                    <div class="font-bold">GitHub &amp; SNOW</div><div class="text-[var(--muted-foreground)]">PR / CI / CHG</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Component Inspector -->
+            <div id="arch-inspector" class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: REPO & MFE TOPOLOGY -->
+      <section class="slide" data-title="Monorepo & MFE Topology" data-notes="Highlight strict dependency hygiene: platform-common holds contracts; metadata, policy, audit, and notification stay clean reusable modules; workers deploy as separate containers.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Codebase Topology</div>
+            <h2 class="text-3xl font-bold tracking-tight">Maven Multi-Module Backend + Vite MFE Frontend</h2>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-5">
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold font-mono">backend/ (Maven · Java 25 · Spring Boot 4)</h3>
+                <span class="text-xs px-2 py-0.5 rounded tint-primary border">10 Modules</span>
+              </div>
+              <pre class="code-box">backend/
+├── platform-common/      # TenantContext, logical_key, DTOs, codec
+├── metadata-engine/      # Entity/Screen/Dashboard validator &amp; bundler
+├── policy-engine/        # UserTypes, ABAC SQL, FLS masker, SoD
+├── audit-framework/      # audit_events, idempotency, hash, interceptors
+├── notification-engine/  # Outbox matcher, Mailpit/SMTP, MS Teams stub
+├── workflow-engine/      # Temporal DynamicWorkflow &amp; SLA timers
+├── release-manager/      # Git PR, .wfp.zip signer, diff, SNOW stub
+├── platform-api/         # Control Plane REST/SSE + OIDC deploy API
+├── worker-auto/          # Deployable: HTTP/webhook/transform workers
+└── worker-agentic/       # Deployable: Spring AI 2.0 + MCP + budgets</pre>
+            </div>
+
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold font-mono">frontend/ (pnpm · Vite Module Federation)</h3>
+                <span class="text-xs px-2 py-0.5 rounded tint-chart2 border">4 Apps + 2 Pkgs</span>
+              </div>
+
+              <!-- Clean MFE Diagram -->
+              <svg viewBox="0 0 460 220" class="w-full h-auto" role="img" aria-label="Micro-frontend module federation diagram">
+                <rect x="115" y="10" width="230" height="44" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="2"></rect>
+                <text x="230" y="30" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">shell (Host App)</text>
+                <text x="230" y="45" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Keycloak · Tenant Switch · Nav</text>
+
+                <line x1="170" y1="54" x2="75" y2="88" stroke="var(--border)" stroke-width="2"></line>
+                <line x1="230" y1="54" x2="230" y2="88" stroke="var(--border)" stroke-width="2"></line>
+                <line x1="290" y1="54" x2="385" y2="88" stroke="var(--border)" stroke-width="2"></line>
+
+                <rect x="10" y="88" width="130" height="52" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5"></rect>
+                <text x="75" y="110" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">mfe-studio</text>
+                <text x="75" y="128" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">React Flow · Forms</text>
+
+                <rect x="165" y="88" width="130" height="52" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"></rect>
+                <text x="230" y="110" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">mfe-workspace</text>
+                <text x="230" y="128" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Inbox · Case 360°</text>
+
+                <rect x="320" y="88" width="130" height="52" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.5"></rect>
+                <text x="385" y="110" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">mfe-alm</text>
+                <text x="385" y="128" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Git PR · SNOW CHG</text>
+
+                <line x1="75" y1="140" x2="155" y2="168" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                <line x1="230" y1="140" x2="230" y2="168" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                <line x1="385" y1="140" x2="305" y2="168" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+
+                <rect x="35" y="168" width="185" height="42" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="127" y="193" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">packages/renderer (FLS)</text>
+
+                <rect x="240" y="168" width="185" height="42" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"></rect>
+                <text x="332" y="193" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">packages/design-system</text>
+              </svg>
+
+              <p class="text-xs text-[var(--muted-foreground)]">Versioned remote manifests allow independent CI/CD rollouts of Studio, Workspace, and ALM without forcing full-portal rebuilds.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: HYBRID MULTI-TENANT DATA LAYER -->
+      <section class="slide" data-title="Hybrid Multi-Tenant Data Layer" data-notes="Key scalability insight: raw DDL per tenant breaks PG catalog performance and migrations past ~1k tenants. Default to shared JSONB + real indexed system columns + RLS, and offer generated SQL views or dedicated enterprise schemas asynchronously.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">PostgreSQL 17+ Scaling Strategy</div>
+            <h2 class="text-3xl font-bold tracking-tight">Solving “DB schema per tenant” without DDL lock storms</h2>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="rounded-2xl p-5 bg-[var(--card)] border tint-primary space-y-2">
+              <div class="flex justify-between items-center"><span class="text-xs font-bold font-mono text-[var(--primary)]">TIER 1 · DEFAULT</span><span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">95%+ Tenants</span></div>
+              <h3 class="text-lg font-bold">Canonical JSONB + RLS</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Shared <code class="font-mono text-[var(--code-foreground)]">entity_records</code> table validated against <code class="font-mono text-[var(--code-foreground)]">field_definitions</code>. Zero <code class="font-mono text-[var(--code-foreground)]">ALTER TABLE</code> during publish; GIN + expression indexes created concurrently in background.</p>
+              <div class="text-xs font-mono text-[var(--success)] pt-1">Scales to 100k+ tenants cleanly</div>
+            </div>
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div class="flex justify-between items-center"><span class="text-xs font-bold font-mono text-[var(--chart-2)]">TIER 2 · ANALYTICS</span><span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">BI Add-on</span></div>
+              <h3 class="text-lg font-bold">Generated SQL Views</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Metadata compiler emits typed read-only views (or synced reporting tables) per entity for Metabase, PowerBI, or ad-hoc SQL analysts.</p>
+              <div class="text-xs font-mono text-[var(--muted-foreground)] pt-1">Decoupled from OLTP hot path</div>
+            </div>
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div class="flex justify-between items-center"><span class="text-xs font-bold font-mono text-[var(--warning)]">TIER 3 · ENTERPRISE</span><span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Regulated</span></div>
+              <h3 class="text-lg font-bold">Dedicated Schema / DB</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Async DDL generator materializes physical tables from the exact same metadata spec inside an isolated schema or DB for strict residency/compliance.</p>
+              <div class="text-xs font-mono text-[var(--muted-foreground)] pt-1">Strict noisy-neighbor isolation</div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-5 gap-4">
+            <div class="lg:col-span-3">
+              <pre class="code-box">CREATE TABLE entity_records (
+  id             UUID PRIMARY KEY,
+  tenant_id      UUID NOT NULL,
+  entity_id      UUID NOT NULL,
+  schema_version INT  NOT NULL,
+  -- Real indexed SQL columns keep ABAC, Inbox &amp; Dashboard queries fast:
+  status         TEXT NOT NULL,
+  owner_id       UUID,
+  org_unit_id    UUID,
+  created_by     UUID NOT NULL,
+  -- Dynamic BA-defined fields live here (validated vs field_definitions):
+  data           JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE entity_records ENABLE ROW LEVEL SECURITY;
+CREATE POLICY rls_tenant ON entity_records
+  USING (tenant_id = current_setting('app.tenant_id', true)::uuid);
+-- PgBouncer transaction-pool rule: always run SET LOCAL app.tenant_id = '...';</pre>
+            </div>
+            <div class="lg:col-span-2 rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+              <div class="font-bold text-sm">Pool &amp; Index Guardrails</div>
+              <ul class="space-y-2 text-[var(--muted-foreground)]">
+                <li>• <strong class="text-[var(--foreground)]">PgBouncer Safety:</strong> Spring transaction interceptor sets <code class="font-mono text-[var(--code-foreground)]">SET LOCAL app.tenant_id</code> inside every DB transaction—zero bleed across pooled connections.</li>
+                <li>• <strong class="text-[var(--foreground)]">Hot Queries:</strong> B-tree composite indexes on <code class="font-mono">(tenant_id, entity_id, status, org_unit_id)</code> power Queue/Inbox &amp; KPI widgets without scanning JSONB.</li>
+                <li>• <strong class="text-[var(--foreground)]">App Release Isolation:</strong> <code class="font-mono">schema_version</code> stays pinned per record/case for backward-compatible evolution.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: TEMPORAL ORCHESTRATION -->
+      <section class="slide" data-title="Temporal DynamicWorkflow" data-notes="Explain how one deterministic DynamicWorkflow interpreter walks the tenant JSON DAG, pinning release versions on start, and how Temporal Fairness vs Namespace-per-tenant handles noisy neighbors.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--chart-2)]">Orchestration Layer · Temporal (MIT)</div>
+            <h2 class="text-3xl font-bold tracking-tight">DynamicWorkflow Execution &amp; Sequence Flow</h2>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] overflow-x-auto">
+            <svg viewBox="0 0 920 265" class="w-full min-w-[680px] h-auto" role="img" aria-label="Temporal DynamicWorkflow sequence diagram">
+              <!-- Lifelines headers -->
+              <rect x="20" y="10" width="130" height="34" rx="6" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="85" y="31" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">platform-api</text>
+              <rect x="205" y="10" width="140" height="34" rx="6" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"></rect>
+              <text x="275" y="31" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Temporal Server</text>
+              <rect x="395" y="10" width="130" height="34" rx="6" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5"></rect>
+              <text x="460" y="31" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">worker-auto</text>
+              <rect x="575" y="10" width="140" height="34" rx="6" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.5"></rect>
+              <text x="645" y="31" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">worker-agentic</text>
+              <rect x="765" y="10" width="135" height="34" rx="6" fill="var(--content)" stroke="var(--warning)" stroke-width="1.5"></rect>
+              <text x="832" y="31" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Postgres / Audit</text>
+
+              <!-- Vertical lines -->
+              <line x1="85" y1="44" x2="85" y2="255" stroke="var(--border)" stroke-dasharray="4 4"></line>
+              <line x1="275" y1="44" x2="275" y2="255" stroke="var(--border)" stroke-dasharray="4 4"></line>
+              <line x1="460" y1="44" x2="460" y2="255" stroke="var(--border)" stroke-dasharray="4 4"></line>
+              <line x1="645" y1="44" x2="645" y2="255" stroke="var(--border)" stroke-dasharray="4 4"></line>
+              <line x1="832" y1="44" x2="832" y2="255" stroke="var(--border)" stroke-dasharray="4 4"></line>
+
+              <!-- Step 1 -->
+              <line x1="85" y1="74" x2="270" y2="74" stroke="var(--primary)" stroke-width="2"></line>
+              <text x="178" y="68" text-anchor="middle" fill="currentColor" font-size="12">1. Start (pinned release_id, correlation_id)</text>
+
+              <!-- Step 2 -->
+              <line x1="275" y1="108" x2="455" y2="108" stroke="var(--chart-1)" stroke-width="2"></line>
+              <text x="368" y="102" text-anchor="middle" fill="currentColor" font-size="12">2. AUTOMATIC Activity</text>
+              <line x1="460" y1="120" x2="827" y2="120" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="5 3"></line>
+              <text x="645" y="114" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">emit AuditEvent (idempotency_key)</text>
+
+              <!-- Step 3 -->
+              <line x1="275" y1="154" x2="640" y2="154" stroke="var(--chart-4)" stroke-width="2"></line>
+              <text x="458" y="148" text-anchor="middle" fill="currentColor" font-size="12">3. AGENTIC Activity (Spring AI + MCP)</text>
+              <line x1="645" y1="166" x2="827" y2="166" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="5 3"></line>
+              <text x="736" y="160" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">tokens/cost/tool trace</text>
+
+              <!-- Step 4 -->
+              <line x1="275" y1="202" x2="827" y2="202" stroke="var(--warning)" stroke-width="2"></line>
+              <text x="550" y="196" text-anchor="middle" fill="currentColor" font-size="12">4. Create work_item + Workflow.await(signal | SLA timer)</text>
+
+              <!-- Step 5 -->
+              <line x1="85" y1="238" x2="270" y2="238" stroke="var(--success)" stroke-width="2"></line>
+              <text x="178" y="232" text-anchor="middle" fill="currentColor" font-size="12">5. Signal/Update (RBAC + SoD checked)</text>
+            </svg>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 text-xs">
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-sm">Determinism &amp; Versioning</div>
+              <p class="text-[var(--muted-foreground)]">Zero I/O or wall-clock calls inside <code class="font-mono text-[var(--code-foreground)]">DynamicWorkflow</code>. Evolve the interpreter via <code class="font-mono text-[var(--code-foreground)]">Workflow.getVersion()</code> / Worker Versioning. In-flight cases stay pinned to start <code class="font-mono text-[var(--code-foreground)]">app_release_id</code>.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-sm">Payload &amp; History Limits</div>
+              <p class="text-[var(--muted-foreground)]">Store attachments/large LLM docs in S3/GCS; pass URI refs only. Very long loops invoke <code class="font-mono text-[var(--code-foreground)]">continueAsNew()</code> while preserving <code class="font-mono text-[var(--code-foreground)]">correlation_id</code>.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-sm">Multi-Tenant Isolation</div>
+              <p class="text-[var(--muted-foreground)]"><strong>Standard:</strong> Shared Namespace + Task Queue Fairness keyed by <code class="font-mono text-[var(--code-foreground)]">tenant_id</code>. <strong>Enterprise:</strong> Dedicated Namespace (<code class="font-mono text-[var(--code-foreground)]">tenants.temporal_namespace</code>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: POLICY ENGINE -->
+      <section class="slide" data-title="PolicyEngine (ABAC / FLS / SoD)" data-notes="Stress that PolicyEngine is the single enforcement point for human API calls, dashboards, exports, notification templates, AND AI agent MCP tool calls.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--warning)]">Authorization Layer · Server-Enforced</div>
+            <h2 class="text-3xl font-bold tracking-tight">PolicyEngine: RBAC + Record ABAC + Field FLS + SoD</h2>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] overflow-x-auto">
+            <svg viewBox="0 0 900 92" class="w-full min-w-[680px] h-auto" role="img" aria-label="PolicyEngine request pipeline">
+              <rect x="10" y="18" width="150" height="56" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"></rect>
+              <text x="85" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">JWT / Agent Call</text>
+              <text x="85" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">sub, tenant, groups</text>
+              <text x="172" y="51" fill="var(--muted-foreground)" font-size="16">→</text>
+              <rect x="190" y="18" width="155" height="56" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="267" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">1. UserType + RLS</text>
+              <text x="267" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">SET LOCAL tenant_id</text>
+              <text x="357" y="51" fill="var(--muted-foreground)" font-size="16">→</text>
+              <rect x="375" y="18" width="155" height="56" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"></rect>
+              <text x="452" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">2. Record ABAC</text>
+              <text x="452" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Parameterized WHERE</text>
+              <text x="542" y="51" fill="var(--muted-foreground)" font-size="16">→</text>
+              <rect x="560" y="18" width="155" height="56" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.5"></rect>
+              <text x="637" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">3. Field FLS</text>
+              <text x="637" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Strip/Mask/Reject</text>
+              <text x="727" y="51" fill="var(--muted-foreground)" font-size="16">→</text>
+              <rect x="745" y="18" width="145" height="56" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.5"></rect>
+              <text x="817" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">4. SoD Check</text>
+              <text x="817" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">maker ≠ checker</text>
+            </svg>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-4">
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+              <div class="font-bold text-sm">Record-Level Scopes (<code class="font-mono text-[var(--code-foreground)]">record_access_rules</code>)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold">SELF_OWNED</div><div class="text-[var(--muted-foreground)] mt-0.5">owner_id / created_by = :sub</div></div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold">ORG_UNIT</div><div class="text-[var(--muted-foreground)] mt-0.5">org_unit_id IN (:units)</div></div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold">QUEUE_MEMBER</div><div class="text-[var(--muted-foreground)] mt-0.5">group_id IN (:groups)</div></div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="font-mono font-bold">ATTRIBUTE_RULE</div><div class="text-[var(--muted-foreground)] mt-0.5">e.g. amount &lt;= 500000</div></div>
+              </div>
+              <p class="text-[var(--muted-foreground)]">Denied reads, unauthorized field writes, and SoD collisions emit <code class="font-mono text-[var(--error)]">SECURITY</code> events to <code class="font-mono text-[var(--code-foreground)]">audit_events</code>.</p>
+            </div>
+
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-3 text-xs">
+              <div class="font-bold text-sm">Core Policy &amp; Metadata Tables</div>
+              <pre class="code-box">app_user_types      (id, tenant_id, app_id, key, name)
+record_access_rules (tenant_id, entity_id, user_type_id,
+                     operation, scope_type, predicate_json)
+field_access_rules  (tenant_id, screen_id, field_key,
+                     user_type_id, stage_key, permission)
+-- permission ∈ { HIDDEN, READ_ONLY, EDITABLE, MASKED }
+-- Evaluated on: REST reads/writes, dashboard SQL,
+--   CSV exports, notification templates, MCP tool calls</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: AGENTIC HITL RUNTIME -->
+      <section class="slide" data-title="Agentic Runtime (Spring AI 2.0)" data-notes="Emphasize failure isolation: slow or rate-limited LLM calls run strictly in worker-agentic pods with hard token/cost budgets and PolicyEngine-wrapped MCP tools.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--chart-4)]">AI Execution Lane · worker-agentic</div>
+            <h2 class="text-3xl font-bold tracking-tight">Governed Agentic Tasks with Spring AI 2.0 &amp; MCP</h2>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div class="text-xs font-mono text-[var(--chart-4)] font-bold">ISOLATION &amp; BUDGETS</div>
+              <h3 class="text-base font-bold">Bounded Worker Pool</h3>
+              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5">
+                <li>• Separate Temporal task queue (<code class="font-mono text-[var(--code-foreground)]">agentic-tq</code>) so slow LLM latencies never starve <code class="font-mono text-[var(--code-foreground)]">worker-auto</code>.</li>
+                <li>• Per-node limits: <code class="font-mono text-[var(--code-foreground)]">max_steps</code>, <code class="font-mono text-[var(--code-foreground)]">max_tokens</code>, <code class="font-mono text-[var(--code-foreground)]">max_cost_usd</code>, wall-clock timeout.</li>
+                <li>• Provider-agnostic LLM routing via Spring AI 2.0 (<code class="font-mono text-[var(--code-foreground)]">env_bindings</code> holds tenant keys).</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div class="text-xs font-mono text-[var(--primary)] font-bold">MCP TOOL GOVERNANCE</div>
+              <h3 class="text-base font-bold">Policy-Checked Tools</h3>
+              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5">
+                <li>• Explicit per-tenant, per-node MCP tool allowlist.</li>
+                <li>• Case read/write tools route through the <strong>same <code class="font-mono text-[var(--code-foreground)]">PolicyEngine</code></strong> as humans (no PII leaks).</li>
+                <li>• Structured JSON output validated against schema before persisting <code class="font-mono text-[var(--code-foreground)]">ai_proposal_json</code>.</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl p-5 bg-[var(--card)] border tint-warning space-y-2">
+              <div class="text-xs font-mono text-[var(--warning)] font-bold">3 HITL MODES</div>
+              <h3 class="text-base font-bold">Configurable Autonomy</h3>
+              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5">
+                <li>• <strong>Co-pilot Draft:</strong> Always routes proposal to <code class="font-mono text-[var(--code-foreground)]">work_items</code> inbox.</li>
+                <li>• <strong>Confidence-Gated:</strong> Auto-proceeds iff <code class="font-mono text-[var(--code-foreground)]">score &gt;= threshold</code> &amp; low-risk.</li>
+                <li>• <strong>Tool-Approval Gate:</strong> Pauses via <code class="font-mono text-[var(--code-foreground)]">Workflow.await</code> before side-effecting MCP calls.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] text-xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <strong class="text-[var(--foreground)]">AI Telemetry Logged to <code class="font-mono text-[var(--code-foreground)]">audit_events</code> (<code class="font-mono text-[var(--code-foreground)]">category = 'AGENT'</code>):</strong>
+              <span class="text-[var(--muted-foreground)]"> model · prompt_version/hash · token_in/out · est_cost · mcp_tool_calls · confidence · guardrail_status · human_override_diff</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full tint-success border font-mono">Zero double-billed retries on crash</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: DIY AUDIT FRAMEWORK -->
+      <section class="slide" data-title="DIY Replay-Safe Audit Framework" data-notes="Highlight the #1 Temporal audit trap: emitting inside DynamicWorkflow without replay protection creates duplicates. Emit from Activity Interceptors + transactional API Outbox with deterministic idempotency_key.">
+        <div class="slide-inner space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--error)]">Compliance &amp; Observability</div>
+              <h2 class="text-3xl font-bold tracking-tight">Replay-Safe <code class="font-mono text-[var(--code-foreground)]">audit_events</code> Projection</h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full tint-error border">Design · Runtime · Release · Archival · AI</span>
+          </div>
+
+          <div class="grid lg:grid-cols-5 gap-4 items-start">
+            <div class="lg:col-span-3">
+              <pre class="code-box">CREATE TABLE audit_events (
+  id              UUID        NOT NULL,
+  occurred_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  tenant_id       UUID        NOT NULL,
+  correlation_id  UUID        NOT NULL, -- stable across continueAsNew()
+  temporal_wf_id  TEXT, temporal_run_id TEXT, node_id TEXT, attempt INT,
+  category        TEXT NOT NULL, -- DESIGN|CASE|TASK|HUMAN|AGENT|SECURITY|RELEASE|ARCHIVAL
+  event_type      TEXT NOT NULL, -- APPROVED|OVERRIDDEN|DEPLOYED|ARCHIVED|DENIED...
+  actor_type      TEXT NOT NULL, -- SYSTEM|USER|AGENT|API_KEY
+  actor_id        TEXT NOT NULL, actor_role TEXT, source_ip INET,
+  details         JSONB NOT NULL DEFAULT '{}'::jsonb,
+  payload_ref     TEXT,          -- S3/GCS URI for large/encrypted blobs
+  idempotency_key TEXT NOT NULL, -- tenant:corr:node:attempt:event
+  prev_hash       TEXT, event_hash TEXT, -- optional SHA-256 chain
+  PRIMARY KEY (id, occurred_at),
+  UNIQUE (tenant_id, idempotency_key, occurred_at)
+) PARTITION BY RANGE (occurred_at);
+ALTER TABLE audit_events ENABLE ROW LEVEL SECURITY;</pre>
+            </div>
+
+            <div class="lg:col-span-2 space-y-3 text-xs">
+              <div class="rounded-xl p-4 bg-[var(--card)] border tint-warning space-y-1.5">
+                <div class="font-bold text-sm">Replay-Safety Rule</div>
+                <p class="text-[var(--muted-foreground)]">Never write audit rows blindly from <code class="font-mono text-[var(--code-foreground)]">DynamicWorkflow</code>. Emit from:</p>
+                <ol class="list-decimal pl-4 space-y-1 text-[var(--foreground)]">
+                  <li><strong>Activity Interceptors</strong> (auto &amp; agentic steps)</li>
+                  <li><strong>Control Plane Outbox</strong> (start, human, admin, release)</li>
+                  <li><strong><code class="font-mono text-[var(--code-foreground)]">!Workflow.isReplaying()</code></strong> guard only if required</li>
+                </ol>
+              </div>
+              <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+                <div class="font-bold text-sm">Hot → Cold Lifecycle &amp; GDPR</div>
+                <ul class="space-y-1 text-[var(--muted-foreground)]">
+                  <li>• <strong>Hot (PG):</strong> 90d–1y monthly partitions for instant UI filters.</li>
+                  <li>• <strong>Cold (S3/GCS):</strong> Parquet/JSONL w/ Object Lock (1–7y).</li>
+                  <li>• <strong>Crypto-Shredding:</strong> Per-tenant DEK in Payload Codec lets GDPR delete PII without breaking non-PII audit rows.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CASE & TASK DATA ARCHIVAL -->
+      <section class="slide" data-title="Case & Task Archival (arch_*)" data-notes="Highlight the five safety preconditions before moving a row, atomic CTE batching with FOR UPDATE SKIP LOCKED, RLS parity on arch_* tables, transparent PolicyEngine reads, and GitOps portability via archival/ plus env_bindings duration overrides.">
+        <div class="slide-inner space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--chart-2)]">Lifecycle Retention · archival-engine</div>
+              <h2 class="text-3xl font-bold tracking-tight">Configurable Archival to <code class="font-mono text-[var(--code-foreground)]">arch_*</code> Tables</h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full tint-chart2 border">Studio Policy · Partitioned · RLS · Legal Hold</span>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] overflow-x-auto">
+            <svg viewBox="0 0 940 108" class="w-full min-w-[740px] h-auto" role="img" aria-label="Case and task archival flow diagram">
+              <rect x="8" y="20" width="142" height="66" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="79" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Studio Policy</text>
+              <text x="79" y="66" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">State + Duration</text>
+              <text x="157" y="58" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="174" y="20" width="136" height="66" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"></rect>
+              <text x="242" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Temporal Cron</text>
+              <text x="242" y="66" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Off-Peak Batch</text>
+              <text x="317" y="58" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="334" y="20" width="150" height="66" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.5"></rect>
+              <text x="409" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">5 Safety Checks</text>
+              <text x="409" y="66" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Closed / No Hold</text>
+              <text x="491" y="58" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="508" y="20" width="150" height="66" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5"></rect>
+              <text x="583" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Atomic CTE Move</text>
+              <text x="583" y="66" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">SKIP LOCKED</text>
+              <text x="665" y="58" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="682" y="20" width="132" height="66" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.5"></rect>
+              <text x="748" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">arch_* Tables</text>
+              <text x="748" y="66" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Part. + RLS</text>
+              <text x="820" y="58" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="836" y="20" width="96" height="66" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"></rect>
+              <text x="884" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">S3 Cold</text>
+              <text x="884" y="66" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">or Restore</text>
+            </svg>
+          </div>
+
+          <div class="grid lg:grid-cols-5 gap-4">
+            <div class="lg:col-span-3">
+              <pre class="code-box">-- Portable Studio Policy (GitOps: archival/&lt;key&gt;.json)
+archival_policies (
+  id, tenant_id, app_id, logical_key, entity_key, enabled,
+  eligible_states_json,     -- ["CLOSED","APPROVED","REJECTED","CANCELLED"]
+  retention_after_days,     -- e.g. 90 (override via env_bindings: DEV=1)
+  include_related_json,     -- work_items, entity_records, comments, files, notif
+  cold_archive_after_days,  -- optional Tier-2 S3/GCS Parquet + drop partition
+  schedule_cron, batch_size -- default 250; noisy-neighbor runtime cap
+)
+-- Mirror tables: arch_cases, arch_work_items, arch_entity_records,
+--   arch_case_comments, arch_attachments, arch_notification_logs
+-- Envelope cols: archived_at, archived_by, archive_policy_key,
+--   archive_batch_id, original_release_id  (PARTITION BY RANGE archived_at)</pre>
+            </div>
+            <div class="lg:col-span-2 rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-2.5 text-xs">
+              <div class="font-bold text-sm">5 Preconditions &amp; Access Parity</div>
+              <ol class="list-decimal pl-4 space-y-1 text-[var(--muted-foreground)]">
+                <li><code class="font-mono text-[var(--code-foreground)]">status IN eligible_states</code> (terminal only)</li>
+                <li><code class="font-mono text-[var(--code-foreground)]">NOW() - closed_at &gt;= retention_after_days</code></li>
+                <li>Zero open / pending <code class="font-mono text-[var(--code-foreground)]">work_items</code></li>
+                <li>Linked Temporal execution confirmed <code class="font-mono text-[var(--code-foreground)]">CLOSED</code></li>
+                <li><code class="font-mono text-[var(--code-foreground)]">legal_hold = false</code> on the case</li>
+              </ol>
+              <div class="pt-2 border-t border-[var(--border)] text-[var(--muted-foreground)]">
+                Read-only <strong>Archived</strong> tab &amp; admin rehydrate/restore run through the exact same <code class="font-mono text-[var(--code-foreground)]">PolicyEngine</code> (RLS + ABAC + FLS) and <code class="font-mono text-[var(--code-foreground)]">original_release_id</code> screen schema.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: NOTIFICATION ENGINE -->
+      <section class="slide" data-title="Notification Engine" data-notes="Explain how the Transactional Outbox decouples notifications from user requests and Temporal replay, and how FLS masking prevents accidental PII leaks into email or Teams channels.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Event-Driven Comms · notification-engine</div>
+            <h2 class="text-3xl font-bold tracking-tight">Transactional Outbox → Email &amp; MS Teams Adapters</h2>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] overflow-x-auto">
+            <svg viewBox="0 0 920 155" class="w-full min-w-[700px] h-auto" role="img" aria-label="Notification engine pipeline diagram">
+              <rect x="10" y="48" width="130" height="58" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="75" y="73" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">outbox_events</text>
+              <text x="75" y="91" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Same PG Tx</text>
+              <text x="150" y="82" fill="var(--muted-foreground)" font-size="16">→</text>
+
+              <rect x="170" y="48" width="135" height="58" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"></rect>
+              <text x="237" y="73" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Rule Matcher</text>
+              <text x="237" y="91" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">event + cond</text>
+              <text x="315" y="82" fill="var(--muted-foreground)" font-size="16">→</text>
+
+              <rect x="335" y="48" width="145" height="58" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"></rect>
+              <text x="407" y="73" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Recipient Resolver</text>
+              <text x="407" y="91" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Owner/Queue/Mgr</text>
+              <text x="490" y="82" fill="var(--muted-foreground)" font-size="16">→</text>
+
+              <rect x="510" y="48" width="150" height="58" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="1.5"></rect>
+              <text x="585" y="73" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Template + FLS</text>
+              <text x="585" y="91" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Mask PII fields</text>
+
+              <line x1="660" y1="68" x2="700" y2="42" stroke="var(--success)" stroke-width="2"></line>
+              <line x1="660" y1="86" x2="700" y2="112" stroke="var(--chart-1)" stroke-width="2"></line>
+
+              <rect x="702" y="12" width="205" height="56" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="1.5"></rect>
+              <text x="804" y="36" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Email Adapter</text>
+              <text x="804" y="54" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Mailpit (dev) → SMTP / SES</text>
+
+              <rect x="702" y="86" width="205" height="56" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5"></rect>
+              <text x="804" y="110" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">MS Teams Adapter</text>
+              <text x="804" y="128" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Mock Stub → Webhook / Graph</text>
+            </svg>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 text-xs">
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <strong class="block text-sm mb-1">Clean Adapter Boundary</strong>
+              <p class="text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">NotificationChannelAdapter</code> SPI lets local dev run Mailpit + mock MS Teams card logger without Azure AD setup, then swap live Graph/Webhooks via config.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <strong class="block text-sm mb-1">Zero PII Leakage</strong>
+              <p class="text-[var(--muted-foreground)]">Templates render through <code class="font-mono text-[var(--code-foreground)]">PolicyEngine</code> masking rules so fields like PAN/SSN never leak into shared Teams channels or external email bodies.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <strong class="block text-sm mb-1">Delivery Guarantee</strong>
+              <p class="text-[var(--muted-foreground)]">At-least-once relay with exponential backoff, per-notification idempotency key, and full trace written to <code class="font-mono text-[var(--code-foreground)]">notification_logs</code> + <code class="font-mono text-[var(--code-foreground)]">audit_events</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: GITOPS & SERVICENOW CI/CD -->
+      <section class="slide" data-title="GitOps CI/CD & ServiceNow" data-notes="Emphasize the Dual Artifact strategy (readable JSON in Git for PR review + signed .wfp.zip in GitHub Releases), immutable logical_key resolution, env_bindings externalization, and pluggable ChangeManagementProvider with ServiceNow CHG window gating.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--chart-3)]">ALM &amp; Promotion · release-manager</div>
+            <h2 class="text-3xl font-bold tracking-tight">GitHub GitOps (1 Repo/Tenant) + ServiceNow CHG Gate</h2>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] overflow-x-auto">
+            <svg viewBox="0 0 940 120" class="w-full min-w-[740px] h-auto" role="img" aria-label="GitOps CI/CD and ServiceNow promotion pipeline">
+              <rect x="8" y="25" width="118" height="68" rx="10" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="67" y="54" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">DEV Studio</text>
+              <text x="67" y="72" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Open PR (JSON)</text>
+              <text x="132" y="64" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="148" y="25" width="130" height="68" rx="10" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5"></rect>
+              <text x="213" y="54" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">CI validate-app</text>
+              <text x="213" y="72" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Diff / FLS / Schema</text>
+              <text x="284" y="64" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="300" y="25" width="132" height="68" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5"></rect>
+              <text x="366" y="54" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">GH Release</text>
+              <text x="366" y="72" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Signed .wfp.zip</text>
+              <text x="438" y="64" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="454" y="25" width="110" height="68" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5"></rect>
+              <text x="509" y="54" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">QA → UAT</text>
+              <text x="509" y="72" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Std CHG / Env</text>
+              <text x="570" y="64" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="586" y="25" width="150" height="68" rx="10" fill="var(--content)" stroke="var(--warning)" stroke-width="2"></rect>
+              <text x="661" y="54" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">ServiceNow CHG</text>
+              <text x="661" y="72" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">CAB + Window Gate</text>
+              <text x="742" y="64" fill="var(--muted-foreground)" font-size="14">→</text>
+
+              <rect x="758" y="25" width="174" height="68" rx="10" fill="var(--content)" stroke="var(--success)" stroke-width="2"></rect>
+              <text x="845" y="50" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">PROD OIDC Deploy</text>
+              <text x="845" y="68" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Atomic flip + Close CHG</text>
+              <text x="845" y="84" text-anchor="middle" fill="var(--error)" font-size="12">(auto-rollback on fail)</text>
+            </svg>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Logical Keys Only</div>
+              <p class="text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">entity:loan_app</code>, <code class="font-mono text-[var(--code-foreground)]">field:loan_app.amount</code>, <code class="font-mono text-[var(--code-foreground)]">role:checker</code>. Zero DB UUIDs exported—clean Git diffs &amp; idempotent imports.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Dual Artifacts</div>
+              <p class="text-[var(--muted-foreground)]">Unpacked canonical JSON in Git for human PR review; immutable SHA-256 signed <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code> in GitHub Releases for deploy.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Externalized <code class="font-mono text-[var(--code-foreground)]">env_bindings</code></div>
+              <p class="text-[var(--muted-foreground)]">Zero secrets in Git. Target env binds connector URLs, Vault/KMS refs, LLM keys, MCP URLs, Teams aliases &amp; IdP groups.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">Pluggable ITSM SPI</div>
+              <p class="text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">ChangeManagementProvider</code> (ServiceNow mock stub first; Jira SM / ADO later). Supports Standard, Normal &amp; Emergency CHG.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: ALM TABLES & RISK MITIGATIONS -->
+      <section class="slide" data-title="ALM Model & Risk Matrix" data-notes="Architects appreciate candor. Call out the exact failure modes (noisy neighbors, replay nondeterminism, breaking schemas, secret leaks, agent cost loops, history bloat) and how each is structurally mitigated.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Governance &amp; Resilience</div>
+            <h2 class="text-3xl font-bold tracking-tight">ALM Data Model &amp; Key Risk Mitigations</h2>
+          </div>
+
+          <div class="grid lg:grid-cols-5 gap-4">
+            <div class="lg:col-span-2">
+              <pre class="code-box">-- ALM &amp; ITSM Traceability Tables
+environments (
+  id, tenant_id, key, tier,
+  github_env_name, change_policy, require_sod
+)
+env_bindings (
+  id, tenant_id, environment_id, app_id,
+  binding_type, alias_key, config_json, secret_ref
+)
+git_repositories (
+  id, tenant_id, app_id, repo_url, default_branch
+)
+app_packages (
+  id, tenant_id, app_id, semver, package_type,
+  git_commit_sha, git_pr_url, release_url, sha256
+)
+promotion_requests (
+  id, tenant_id, package_id, target_env_id,
+  gh_run_id, diff_report_json, impact_level,
+  external_change_id, change_type,
+  window_start, window_end, status
+)
+deployment_history (
+  id, tenant_id, app_id, environment_id,
+  release_id, previous_release_id, action, actor_id
+)</pre>
+            </div>
+
+            <div class="lg:col-span-3 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[var(--content)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-2.5 px-3 font-semibold">Risk / Failure Mode</th>
+                    <th class="py-2.5 px-3 font-semibold">Structural Mitigation</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">Noisy tenant floods webhooks</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Per-tenant API rate limits + Temporal Task Queue Fairness (<code class="font-mono text-[var(--code-foreground)]">tenant_id</code> key) + Enterprise dedicated Namespace tier.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">DynamicWorkflow replay breakage</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">No I/O in workflow code; <code class="font-mono text-[var(--code-foreground)]">Workflow.getVersion()</code> + CI replay test suite + pinned <code class="font-mono text-[var(--code-foreground)]">app_release_id</code> per run.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">Duplicate audit rows on retry</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Unique <code class="font-mono text-[var(--code-foreground)]">(tenant_id, idempotency_key, occurred_at)</code> + Activity Interceptor / API Outbox emission only.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">Breaking metadata schema change</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">CI <code class="font-mono text-[var(--code-foreground)]">validate-app.yml</code> blocks destructive changes without explicit migration hints; elevates SNOW risk score.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">AI agent runaway cost / unsafe tool</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Hard <code class="font-mono text-[var(--code-foreground)]">max_steps</code> / token / USD caps, strict MCP allowlist, <code class="font-mono text-[var(--code-foreground)]">PolicyEngine</code> checks, HITL approval gate before writes.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">PII / secret leakage in Git or Teams</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Zero secrets in <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code> / Git (externalized <code class="font-mono text-[var(--code-foreground)]">env_bindings</code>); FLS masking inside notification renderer.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">PgBouncer RLS context bleed</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">Strictly transaction-scoped <code class="font-mono text-[var(--code-foreground)]">SET LOCAL app.tenant_id</code>; automated cross-tenant isolation integration tests.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold">Premature archival / held case loss</td>
+                    <td class="py-2.5 px-3 text-[var(--muted-foreground)]">5 preconditions (terminal state, duration, zero open tasks, WF closed, <code class="font-mono text-[var(--code-foreground)]">legal_hold=false</code>) + atomic <code class="font-mono text-[var(--code-foreground)]">arch_*</code> CTE move.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: PHASED ROADMAP -->
+      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="Conclude with the immediate Phase 1 scaffolding plan: install JDK 25, spin up docker-compose (Postgres 17, Temporal, Keycloak, Mailpit, MinIO), build the Maven multi-module skeleton with Flyway RLS + audit_events + metadata-engine + policy-engine.">
+        <div class="slide-inner">
+          <div class="rounded-3xl p-6 md:p-8 bg-[var(--card)] border border-[var(--border)] space-y-6">
+            <div class="space-y-1">
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Execution Plan</div>
+              <h2 class="text-3xl font-bold tracking-tight">5-Phase Engineering Roadmap</h2>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-primary">
+                <div class="md:col-span-3 font-bold text-sm">Phase 1 · Foundation</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]">docker-compose (PG 17, Temporal+UI, Keycloak, Mailpit, MinIO) · Maven + Java 25 + Boot 4 · Flyway RLS · <code class="font-mono text-[var(--code-foreground)]">metadata-engine</code>, <code class="font-mono text-[var(--code-foreground)]">policy-engine</code>, <code class="font-mono text-[var(--code-foreground)]">audit-framework</code></div>
+                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--primary)]">NEXT UP</div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
+                <div class="md:col-span-3 font-bold text-sm">Phase 2 · Case, Engine &amp; Archive</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">cases</code>, <code class="font-mono text-[var(--code-foreground)]">entity_records</code>, <code class="font-mono text-[var(--code-foreground)]">work_items</code> · Temporal <code class="font-mono text-[var(--code-foreground)]">DynamicWorkflow</code> · <code class="font-mono text-[var(--code-foreground)]">worker-auto</code> · <code class="font-mono text-[var(--code-foreground)]">notification-engine</code> · <code class="font-mono text-[var(--code-foreground)]">archival-engine</code> (<code class="font-mono text-[var(--code-foreground)]">arch_*</code>)</div>
+                <div class="md:col-span-2 md:text-right font-mono text-[var(--muted-foreground)]">Runtime</div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
+                <div class="md:col-span-3 font-bold text-sm">Phase 3 · AI &amp; GitOps ALM</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">worker-agentic</code> (Spring AI 2.0, MCP, budgets, HITL) · <code class="font-mono text-[var(--code-foreground)]">release-manager</code> (GitHub PR incl. <code class="font-mono text-[var(--code-foreground)]">archival/</code>, <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code>, GH OIDC, SNOW stub)</div>
+                <div class="md:col-span-2 md:text-right font-mono text-[var(--muted-foreground)]">Governance</div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
+                <div class="md:col-span-3 font-bold text-sm">Phase 4 · MFE Portals</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">shell</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-studio</code> (Data, React Flow, Screens, Access, Archival, Dashboards) + <code class="font-mono text-[var(--code-foreground)]">mfe-workspace</code> (Inbox, Case 360°, Archived) + <code class="font-mono text-[var(--code-foreground)]">mfe-alm</code></div>
+                <div class="md:col-span-2 md:text-right font-mono text-[var(--muted-foreground)]">UX / UI</div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
+                <div class="md:col-span-3 font-bold text-sm">Phase 5 · Hardening</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]">Live ServiceNow &amp; MS Teams Graph · Temporal Fairness / Namespaces · SQL Views / Enterprise Schema · Tier-2 S3 Parquet cold archive (<code class="font-mono text-[var(--code-foreground)]">arch_*</code> + <code class="font-mono text-[var(--code-foreground)]">audit_events</code>) · KMS</div>
+                <div class="md:col-span-2 md:text-right font-mono text-[var(--muted-foreground)]">Prod Scale</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs">
+              <div class="font-mono text-[var(--muted-foreground)]">Repo: <strong class="text-[var(--foreground)]">bhushandorage/verveops</strong> · Blueprint: <strong class="text-[var(--foreground)]">docs/architecture-blueprint.md</strong></div>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Ready to Scaffold Phase 1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Notes Drawer -->
+    <div id="notes-drawer" class="notes-drawer border-t border-[var(--border)] bg-[var(--content)] px-4 md:px-6 shrink-0">
+      <div class="py-2.5 flex items-start gap-3 text-xs">
+        <span class="font-bold font-mono text-[var(--primary)] uppercase tracking-wider shrink-0 mt-0.5">Speaker Notes</span>
+        <p id="notes-text" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Footer Controls -->
+    <footer class="deck-footer flex items-center justify-between gap-3 px-4 md:px-6 h-14 border-t border-[var(--border)] bg-[var(--card)] shrink-0">
+      <button id="btn-prev" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">← Previous</button>
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="slide-counter" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">1 / 14</span>
+        <div id="slide-dots" class="hidden md:flex items-center gap-1.5"></div>
+      </div>
+      <button id="btn-next" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Next →</button>
+    </footer>
+  </div>
+
+  <!-- Overview Modal -->
+  <div id="overview-modal" class="hidden fixed inset-0 z-50 bg-[var(--background)] p-6 overflow-y-auto">
+    <div class="max-w-5xl mx-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <div>
+          <h2 class="text-lg font-bold">VerveOps — Architecture Slides</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Click any slide to jump right to it (Esc to close)</p>
+        </div>
+        <button id="btn-close-overview" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] cursor-pointer">Close</button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let idx = 0;
+
+      const counterEl = document.getElementById('slide-counter');
+      const titleEl = document.getElementById('header-slide-title');
+      const progressEl = document.getElementById('progress-bar');
+      const notesEl = document.getElementById('notes-text');
+      const notesDrawer = document.getElementById('notes-drawer');
+      const dotsEl = document.getElementById('slide-dots');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const viewport = document.getElementById('viewport');
+
+      slides.forEach((s, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = `${i + 1}. ${s.dataset.title}`;
+        dot.className = 'w-2 h-2 rounded-full transition-all cursor-pointer';
+        dot.addEventListener('click', () => go(i));
+        dotsEl.appendChild(dot);
+      });
+
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewGrid = document.getElementById('overview-grid');
+      slides.forEach((s, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'text-left rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1';
+        card.innerHTML = `<div class="text-xs font-mono text-[var(--primary)]">Slide ${i + 1}</div><div class="text-sm font-bold">${s.dataset.title}</div><div class="text-xs text-[var(--muted-foreground)] line-clamp-2">${s.dataset.notes || ''}</div>`;
+        card.addEventListener('click', () => { go(i); overviewModal.classList.add('hidden'); });
+        overviewGrid.appendChild(card);
+      });
+
+      function go(n) {
+        idx = Math.max(0, Math.min(total - 1, n));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counterEl.textContent = `${idx + 1} / ${total}`;
+        titleEl.textContent = slides[idx].dataset.title || '';
+        notesEl.textContent = slides[idx].dataset.notes || 'No notes for this slide.';
+        progressEl.style.width = `${((idx + 1) / total) * 100}%`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === total - 1;
+        viewport.scrollTop = 0;
+
+        Array.from(dotsEl.children).forEach((d, i) => {
+          d.style.background = i === idx ? 'var(--primary)' : 'var(--border)';
+          d.style.width = i === idx ? '18px' : '8px';
+        });
+      }
+
+      prevBtn.addEventListener('click', () => go(idx - 1));
+      nextBtn.addEventListener('click', () => go(idx + 1));
+      document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+      document.getElementById('btn-overview').addEventListener('click', () => overviewModal.classList.toggle('hidden'));
+      document.getElementById('btn-close-overview').addEventListener('click', () => overviewModal.classList.add('hidden'));
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+        else if (e.key === 'Home') { go(0); }
+        else if (e.key === 'End') { go(total - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+        else if (e.key.toLowerCase() === 'o') { overviewModal.classList.toggle('hidden'); }
+        else if (e.key === 'Escape') { overviewModal.classList.add('hidden'); }
+        else if (e.key.toLowerCase() === 'f') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      let touchStartX = 0;
+      viewport.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 65) go(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      // Slide 3: Interactive Component Inspector
+      const compInfo = {
+        mfe: { name: 'MFE Shell (Host)', layer: 'Presentation', proto: 'HTTPS · Module Federation', scale: 'Static CDN / Edge', iso: 'Tenant context & auth bootstrap; zero business logic.', notes: 'Loads mfe-studio, mfe-workspace, and mfe-alm dynamically via versioned remoteEntry manifests.' },
+        studio: { name: 'mfe-studio', layer: 'Presentation', proto: 'REST + JSON Schemas', scale: 'Independent CDN deploy', iso: 'Admin/Designer RBAC only; never bundled into end-user path.', notes: 'Contains Data Modeler, React Flow Process Builder, Screen Builder, Access Matrix, Notifications & Dashboard Designer.' },
+        workspace: { name: 'mfe-workspace', layer: 'Presentation', proto: 'REST + SSE live updates', scale: 'Independent CDN deploy', iso: 'Uses shared packages/renderer; server enforces all FLS/ABAC.', notes: 'Renders role-specific landing dashboards, My Tasks/Team/AI Review queues, and Case 360° views.' },
+        keycloak: { name: 'Keycloak (IdP)', layer: 'Identity', proto: 'OIDC / OAuth2 / SAML', scale: 'HA cluster (PG backed)', iso: 'Realm/org mapping per tenant; MFA & SSO federation.', notes: 'Issues short-lived JWTs carrying sub, tenant_id, and IdP groups mapped to app_user_types.' },
+        api: { name: 'platform-api', layer: 'Control Plane', proto: 'REST / SSE / OIDC deploy', scale: 'Stateless horizontal pods', iso: 'Isolated from slow LLM calls & webhook connector spikes.', notes: 'Hosts Studio APIs, Workspace Inbox/Case APIs, ALM Deploy API (GH OIDC), and ITSM webhook callback endpoint.' },
+        policy: { name: 'policy-engine', layer: 'Security Core', proto: 'In-process Java library', scale: 'Scales w/ API & workers', iso: 'Single enforcement point for UI, exports, notifications & AI.', notes: 'Compiles ABAC WHERE clauses, strips/masks FLS fields, rejects unauthorized writes, enforces Maker ≠ Checker SoD.' },
+        metadata: { name: 'metadata-engine', layer: 'Control Plane', proto: 'In-process + PG JSONB', scale: 'Cached immutable releases', iso: 'Draft mutations never touch active published app_releases.', notes: 'Validates entities/fields/screens/dashboards using immutable logical_key references and emits app_releases.' },
+        release: { name: 'release-manager', layer: 'ALM / GitOps', proto: 'GitHub API + SNOW SPI', scale: 'Triggered per release', iso: 'Zero secrets in bundles; OIDC tokens for target env deploy.', notes: 'Exports canonical JSON PRs, builds signed .wfp.zip, runs diff/impact guards, gates PROD on ServiceNow CHG window.' },
+        temporal: { name: 'Temporal Cluster (Go)', layer: 'Orchestration', proto: 'gRPC (mTLS optional)', scale: 'Sharded history/matching', iso: 'Task Queue Fairness (std) or Namespace-per-tenant (ent).', notes: 'Persists durable event history, SLA timers, retries & human await states. MIT licensed.' },
+        wauto: { name: 'worker-auto', layer: 'Data Plane', proto: 'Temporal Poll + HTTP', scale: 'HPA on queue backlog', iso: 'Deterministic HTTP/webhook/transform pool; retry w/ backoff.', notes: 'Executes AUTOMATIC Activities and emits idempotent audit events via Activity Interceptor.' },
+        wagent: { name: 'worker-agentic', layer: 'Data Plane (AI)', proto: 'Temporal Poll + MCP/LLM', scale: 'Isolated GPU/API pool', iso: 'Hard token/cost/step budgets; PolicyEngine wraps MCP tools.', notes: 'Runs Spring AI 2.0 agentic steps and pauses for HITL review via Temporal Signals/Updates.' },
+        notif: { name: 'notification-engine', layer: 'Event Comms', proto: 'Outbox Relay + Adapters', scale: 'Stateless worker pods', iso: 'Async off hot path; FLS masks PII before sending externally.', notes: 'Local dev uses Mailpit SMTP + MS Teams Adaptive Card mock stub; swap live Graph/Webhooks in Phase 5.' },
+        postgres: { name: 'PostgreSQL 17+', layer: 'Persistence', proto: 'JDBC + PgBouncer', scale: 'Read replicas / partitions', iso: 'Mandatory RLS (SET LOCAL app.tenant_id) + real SQL keys.', notes: 'Stores metadata, entity_records JSONB, cases, work_items, outbox_events, and Temporal persistence (small scale).' },
+        audit: { name: 'audit_events (PG)', layer: 'Compliance', proto: 'Append-only SQL + S3', scale: 'Monthly range partitions', iso: 'RLS-isolated + unique idempotency_key + optional hash chain.', notes: 'Unifies DESIGN, CASE, TASK, HUMAN, AGENT, SECURITY & RELEASE events. Cold archive Parquet/JSONL to S3/GCS.' },
+        obj: { name: 'S3 / GCS / MinIO', layer: 'Storage', proto: 'S3 API (Object Lock)', scale: 'Elastic cloud storage', iso: 'Per-tenant key prefix + SSE/KMS encryption.', notes: 'Holds case attachments, large LLM docs (URI refs only in Temporal), signed .wfp.zip, and cold audit archives.' },
+        ext: { name: 'GitHub & ServiceNow', layer: 'External ALM', proto: 'HTTPS / Webhooks / OIDC', scale: 'SaaS / Tenant-owned', iso: '1 GitOps repo per tenant; ServiceNow mock stub first.', notes: 'Full audit link from git_commit_sha → PR → GH Actions Run → CHG number → deployment_history.' }
+      };
+
+      const insp = document.getElementById('arch-inspector');
+      function renderComp(key) {
+        const c = compInfo[key];
+        insp.innerHTML = `
+          <div class="space-y-3">
+            <div>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full tint-primary border">${c.layer}</span>
+              <h3 class="text-xl font-bold mt-2">${c.name}</h3>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Protocol / Interface</div><div class="font-mono font-semibold mt-0.5">${c.proto}</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Scaling Model</div><div class="font-semibold mt-0.5">${c.scale}</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Tenancy &amp; Blast Radius</div><div class="mt-0.5">${c.iso}</div></div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] pt-3 border-t border-[var(--border)] leading-relaxed">${c.notes}</p>
+        `;
+        document.querySelectorAll('.arch-node').forEach(n => n.classList.toggle('selected', n.dataset.comp === key));
+      }
+      document.querySelectorAll('.arch-node').forEach(n => n.addEventListener('click', () => renderComp(n.dataset.comp)));
+      renderComp('api');
+
+      go(0);
+    })();
+  </script>
+</body>
+</html>

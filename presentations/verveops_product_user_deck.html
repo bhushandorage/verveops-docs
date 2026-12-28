@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerveOps — Product &amp; End-User Presentation</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+    }
+    .slide-viewport {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      min-height: 100%;
+      padding: 1.5rem 1.25rem;
+      box-sizing: border-box;
+      animation: slideIn 0.28s ease-out;
+    }
+    @media (min-width: 768px) {
+      .slide { padding: 2rem 3rem; }
+    }
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tint-primary { background: color-mix(in srgb, var(--primary) 12%, transparent); border-color: color-mix(in srgb, var(--primary) 30%, var(--border)); }
+    .tint-success { background: color-mix(in srgb, var(--success) 12%, transparent); border-color: color-mix(in srgb, var(--success) 30%, var(--border)); }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 14%, transparent); border-color: color-mix(in srgb, var(--warning) 35%, var(--border)); }
+    .tint-error   { background: color-mix(in srgb, var(--error) 12%, transparent); border-color: color-mix(in srgb, var(--error) 30%, var(--border)); }
+    .tint-accent  { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); }
+    .tint-chart1  { background: color-mix(in srgb, var(--chart-1) 13%, transparent); border-color: color-mix(in srgb, var(--chart-1) 30%, var(--border)); }
+    .tint-chart2  { background: color-mix(in srgb, var(--chart-2) 13%, transparent); border-color: color-mix(in srgb, var(--chart-2) 30%, var(--border)); }
+    .tint-chart3  { background: color-mix(in srgb, var(--chart-3) 13%, transparent); border-color: color-mix(in srgb, var(--chart-3) 30%, var(--border)); }
+    .tint-chart4  { background: color-mix(in srgb, var(--chart-4) 13%, transparent); border-color: color-mix(in srgb, var(--chart-4) 30%, var(--border)); }
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 65% 50% at 80% 15%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 85%, color-mix(in srgb, var(--chart-2) 14%, transparent), transparent 70%);
+    }
+    .notes-drawer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+    .notes-drawer.open {
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .slide-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media print {
+      html, body { height: auto; overflow: visible; background: var(--background); }
+      .deck-header, .deck-footer, .notes-drawer, #overview-modal, #toast { display: none !important; }
+      .slide-viewport { overflow: visible; }
+      .slide {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        page-break-after: always;
+        break-after: page;
+        min-height: 92vh;
+        animation: none !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="deck-shell">
+    <!-- Top Chrome -->
+    <header class="deck-header flex items-center justify-between gap-3 px-4 md:px-6 h-14 border-b border-[var(--border)] bg-[var(--card)] shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm">V</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-sm tracking-tight truncate">VerveOps</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border tint-primary text-[var(--foreground)]">Product &amp; End Users</span>
+          </div>
+          <p id="header-slide-title" class="text-xs text-[var(--muted-foreground)] truncate">Welcome</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-notes" type="button" title="Speaker Notes (N)" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+          Notes
+        </button>
+        <button id="btn-overview" type="button" title="Slide Grid (O)" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+          Overview
+        </button>
+        <button id="btn-fullscreen" type="button" title="Fullscreen (F)" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+          Fullscreen
+        </button>
+        <button id="btn-print" type="button" title="Print / Save PDF" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+          PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Thin Progress Bar -->
+    <div class="h-1 w-full bg-[var(--content)] shrink-0">
+      <div id="progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 9%;"></div>
+    </div>
+
+    <!-- Slides Viewport -->
+    <main class="slide-viewport" id="viewport">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active hero-glow" data-title="Overview" data-notes="Open by framing VerveOps as a single platform where business teams design workflows visually and employees run day-to-day cases with transparent AI assistance and built-in controls.">
+        <div class="slide-inner space-y-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border tint-primary text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>
+            Multi-Tenant No-Code Case &amp; AI Workflow Platform
+          </div>
+
+          <div class="space-y-4 max-w-4xl">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight">
+              VerveOps
+            </h1>
+            <p class="text-xl sm:text-2xl md:text-3xl font-medium text-[var(--foreground)] leading-snug">
+              Design business processes visually. Run every case with humans, automation, and governed AI.
+            </p>
+            <p class="text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+              Built for <strong class="text-[var(--foreground)]">Product Owners</strong>, <strong class="text-[var(--foreground)]">Business Analysts</strong>, and <strong class="text-[var(--foreground)]">Operations Teams</strong>—from request intake and AI-assisted reviews to Maker–Checker approvals and audit-ready releases.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs font-medium text-[var(--primary)] mb-1">No-Code Studio</div>
+              <div class="text-sm font-semibold">Build in Days, Not Quarters</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Forms, data, rules, flows &amp; dashboards—all visual.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs font-medium text-[var(--chart-2)] mb-1">Human-in-the-Loop AI</div>
+              <div class="text-sm font-semibold">AI Assists, People Decide</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Every AI proposal shows confidence, sources &amp; override.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs font-medium text-[var(--success)] mb-1">Fine-Grained Access</div>
+              <div class="text-sm font-semibold">Field &amp; Record Security</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Requestor, Maker, Checker &amp; Auditor see only what they should.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs font-medium text-[var(--warning)] mb-1">Enterprise Governance</div>
+              <div class="text-sm font-semibold">Safe Changes &amp; Full Audit</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">DEV → UAT → PROD promotions with change approvals.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-2">
+            <span>Use <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">←</kbd> <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">→</kbd> or <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Space</kbd> to navigate</span>
+            <span>·</span>
+            <span>Press <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">O</kbd> for Slide Overview</span>
+            <span>·</span>
+            <span>Press <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">N</kbd> for Speaker Notes</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WHY VERVEOPS -->
+      <section class="slide" data-title="Why VerveOps" data-notes="Highlight the four pain points business owners complain about most: spreadsheet chaos, IT queues, black-box AI risk, and scary production releases.">
+        <div class="slide-inner space-y-6">
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">The Challenge</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Why teams outgrow emails, tickets &amp; custom apps</h2>
+            <p class="text-sm md:text-base text-[var(--muted-foreground)] max-w-3xl">Modern operations need speed <em>and</em> strict control—without waiting months for every form change or worrying about what an AI agent just did.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="rounded-2xl p-6 bg-[var(--card)] border border-[var(--border)] space-y-4">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border tint-error text-xs font-semibold">Today — Fragmented Operations</div>
+              <ul class="space-y-3 text-sm">
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-error border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✕</span>
+                  <div><strong class="block">Slow IT bottlenecks</strong><span class="text-xs text-[var(--muted-foreground)]">Even a new approval field or screen tweak takes weeks of engineering sprints.</span></div>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-error border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✕</span>
+                  <div><strong class="block">Approvals buried in email &amp; chat</strong><span class="text-xs text-[var(--muted-foreground)]">No SLA countdowns, missed escalations, and painful audit prep every quarter.</span></div>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-error border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✕</span>
+                  <div><strong class="block">Over-exposed sensitive data</strong><span class="text-xs text-[var(--muted-foreground)]">Same screen shown to everyone—hard to mask PII or enforce Maker ≠ Checker.</span></div>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-error border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✕</span>
+                  <div><strong class="block">Unchecked AI experiments</strong><span class="text-xs text-[var(--muted-foreground)]">Chatbots without accountability, approval gates, or traceable reasoning.</span></div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl p-6 bg-[var(--card)] border tint-success space-y-4">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border tint-success text-xs font-semibold">With VerveOps — Governed Speed</div>
+              <ul class="space-y-3 text-sm">
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-success border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</span>
+                  <div><strong class="block">Business-led visual Studio</strong><span class="text-xs text-[var(--muted-foreground)]">BAs &amp; Product Owners configure fields, screens, rules &amp; dashboards directly.</span></div>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-success border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</span>
+                  <div><strong class="block">Smart Queues &amp; proactive alerts</strong><span class="text-xs text-[var(--muted-foreground)]">Every case has an owner, SLA timer, escalation path &amp; Email / Teams alerts.</span></div>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-success border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</span>
+                  <div><strong class="block">Built-in compliance by default</strong><span class="text-xs text-[var(--muted-foreground)]">Field masking, record visibility, Maker–Checker separation &amp; searchable audit trail.</span></div>
+                </li>
+                <li class="flex gap-3 items-start">
+                  <span class="w-5 h-5 rounded-full tint-success border flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</span>
+                  <div><strong class="block">AI co-pilots under human control</strong><span class="text-xs text-[var(--muted-foreground)]">Agents draft, verify, and summarize—humans approve high-impact decisions.</span></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: TWO PORTALS -->
+      <section class="slide" data-title="Two Portals, One Platform" data-notes="Make the separation crystal clear: Designers build once in Studio, End Users get a clean uncluttered Workspace, and Release Governance keeps production changes safe.">
+        <div class="slide-inner space-y-6">
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Product Experience</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">One platform, purpose-built for each audience</h2>
+            <p class="text-sm md:text-base text-[var(--muted-foreground)] max-w-3xl">Designers get complete creative power without touching code. End users see only their tailored dashboard, queues, and case screens.</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="rounded-2xl p-6 bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl tint-primary border flex items-center justify-center">
+                    <svg class="w-5 h-5 text-[var(--primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4V5zm10 0h6v6h-6V5zM4 15h6v4H4v-4zm10 0h6v4h-6v-4z"/></svg>
+                  </div>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full tint-primary border">For Builders</span>
+                </div>
+                <h3 class="text-xl font-bold">VerveOps Studio</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Business Analysts, Process Designers &amp; Tenant Admins</p>
+                <ul class="space-y-2 text-xs text-[var(--foreground)] pt-2 border-t border-[var(--border)]">
+                  <li>• Model business data &amp; validations</li>
+                  <li>• Draw automated, human &amp; AI flows</li>
+                  <li>• Design screens &amp; conditional forms</li>
+                  <li>• Configure roles, field masking &amp; SoD</li>
+                  <li>• Set Email &amp; MS Teams alert rules</li>
+                  <li>• Design landing page dashboards</li>
+                </ul>
+              </div>
+              <div class="text-xs font-medium text-[var(--primary)]">Output: Versioned App Blueprint</div>
+            </div>
+
+            <div class="rounded-2xl p-6 bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl tint-chart2 border flex items-center justify-center">
+                    <svg class="w-5 h-5 text-[var(--chart-2)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                  </div>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full tint-chart2 border">For Teams</span>
+                </div>
+                <h3 class="text-xl font-bold">VerveOps Workspace</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Requestors, Makers, Checkers, Managers &amp; Auditors</p>
+                <ul class="space-y-2 text-xs text-[var(--foreground)] pt-2 border-t border-[var(--border)]">
+                  <li>• Role-tailored landing dashboard</li>
+                  <li>• Raise new requests with guided forms</li>
+                  <li>• My Tasks &amp; Team Queue inbox</li>
+                  <li>• Dedicated AI Review (HITL) queue</li>
+                  <li>• Case 360° with comments &amp; files</li>
+                  <li>• Complete timeline &amp; audit trail</li>
+                </ul>
+              </div>
+              <div class="text-xs font-medium text-[var(--chart-2)]">Output: Fast, Compliant Decisions</div>
+            </div>
+
+            <div class="rounded-2xl p-6 bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl tint-warning border flex items-center justify-center">
+                    <svg class="w-5 h-5 text-[var(--warning)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  </div>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-full tint-warning border">For Governance</span>
+                </div>
+                <h3 class="text-xl font-bold">Release &amp; Governance</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Product Owners, Release Managers &amp; Risk Teams</p>
+                <ul class="space-y-2 text-xs text-[var(--foreground)] pt-2 border-t border-[var(--border)]">
+                  <li>• Package apps cleanly for promotion</li>
+                  <li>• Review readable before/after changes</li>
+                  <li>• Automatic risk &amp; security checks</li>
+                  <li>• ServiceNow Change approval gate</li>
+                  <li>• Active cases continue uninterrupted</li>
+                  <li>• Instant one-click rollback anytime</li>
+                </ul>
+              </div>
+              <div class="text-xs font-medium text-[var(--warning)]">Output: Zero-Surprise Releases</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--muted-foreground)]">
+            <span class="font-semibold text-[var(--foreground)]">Powered by One Shared Metadata Catalog:</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">Data Schema</span>
+            <span>→</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">Screens</span>
+            <span>→</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">Workflow &amp; AI</span>
+            <span>→</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">Access Rules</span>
+            <span>→</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">Notifications &amp; Dashboards</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE STUDIO TOUR -->
+      <section class="slide" data-title="Inside VerveOps Studio" data-notes="Click through the seven Studio tabs to show Product Owners how a BA builds a complete app end-to-end—including archival policies—without filing engineering tickets.">
+        <div class="slide-inner space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div class="space-y-1">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Interactive Tour · Designer Studio</div>
+              <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Everything a BA needs to launch an app</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">Click any module below to explore</span>
+          </div>
+
+          <!-- Studio Tab Strip -->
+          <div id="studio-tabs" class="flex gap-2 overflow-x-auto pb-1">
+            <button data-tab="data" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition tint-primary text-[var(--foreground)]">1. Data Modeler</button>
+            <button data-tab="process" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">2. Process Flow</button>
+            <button data-tab="screen" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">3. Screen Builder</button>
+            <button data-tab="access" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">4. Access &amp; Roles</button>
+            <button data-tab="notif" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">5. Notifications</button>
+            <button data-tab="dash" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">6. Dashboards</button>
+            <button data-tab="archival" class="studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">7. Archival Rules</button>
+          </div>
+
+          <!-- Studio Preview Card -->
+          <div id="studio-panel" class="rounded-2xl p-6 bg-[var(--card)] border border-[var(--border)] grid md:grid-cols-5 gap-6 items-center">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: END-TO-END CASE JOURNEY -->
+      <section class="slide" data-title="Case Journey Example" data-notes="Walk through a relatable Loan Approval or Vendor Onboarding case. Click each stage to show how automatic, AI agent, and human steps blend seamlessly.">
+        <div class="slide-inner space-y-6">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--chart-2)]">Day in the Life · Interactive Walkthrough</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Example: Business Loan Approval from intake to payout</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Click any step to see who acts, what happens automatically, and how governance stays intact.</p>
+          </div>
+
+          <!-- Journey Stepper -->
+          <div id="journey-steps" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Active Stage Detail -->
+          <div id="journey-detail" class="rounded-2xl p-6 bg-[var(--card)] border border-[var(--border)] grid md:grid-cols-3 gap-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: HUMAN-IN-THE-LOOP AI -->
+      <section class="slide" data-title="Human-in-the-Loop AI" data-notes="Reassure product owners and risk stakeholders: AI agents never run wild. Highlight the three control modes and let them click Approve / Edit / Reject on the live mock review card.">
+        <div class="slide-inner space-y-6">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--chart-4)]">Governed AI</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">AI does the heavy lifting. Humans keep the final say.</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Choose the right level of autonomy for every single step—and change it anytime without rewriting software.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-5 gap-5 items-stretch">
+            <!-- 3 HITL Modes -->
+            <div class="lg:col-span-2 flex flex-col gap-3">
+              <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold">1. Co-Pilot Draft</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full tint-primary border">Highest Control</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">AI reads documents, fills draft fields, and writes a risk summary. A human always reviews before the case moves forward.</p>
+              </div>
+              <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold">2. Confidence-Gated</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full tint-chart2 border">Balanced Speed</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">Low-risk cases with high AI confidence proceed automatically. Anything uncertain drops straight into the AI Review Queue.</p>
+              </div>
+              <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold">3. Action Approval Gate</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full tint-warning border">Protected Actions</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">Before an AI agent sends an external email, issues a refund, or updates an ERP, the case pauses for explicit human sign-off.</p>
+              </div>
+            </div>
+
+            <!-- Interactive Mock AI Review Card -->
+            <div class="lg:col-span-3 rounded-2xl p-5 bg-[var(--card)] border tint-chart4 flex flex-col justify-between gap-4">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                  <div>
+                    <div class="text-xs font-semibold text-[var(--chart-4)] uppercase tracking-wider">AI Review Queue · Case #LN-2026-4819</div>
+                    <h3 class="text-base font-bold mt-0.5">Credit Policy Assessment Proposal</h3>
+                  </div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full tint-warning border text-xs font-semibold">
+                    Confidence: 78% · Review Required
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                  <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                    <div class="text-[var(--muted-foreground)]">Recommended Decision</div>
+                    <div class="text-sm font-bold mt-0.5">Approve with Lower Limit (₹18,00,000)</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                    <div class="text-[var(--muted-foreground)]">Requested Amount</div>
+                    <div class="text-sm font-bold mt-0.5">₹25,00,000 <span class="text-xs font-normal text-[var(--muted-foreground)]">(36 months)</span></div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="text-xs font-semibold text-[var(--foreground)]">Why the AI suggested this:</div>
+                  <ul class="text-xs text-[var(--muted-foreground)] space-y-1 pl-4 list-disc">
+                    <li>Verified 18 months of GST returns match bank statement inflows (99.1% match).</li>
+                    <li>Debt-service ratio hits <strong>1.18×</strong> vs policy target of <strong>1.25×</strong> at ₹25L.</li>
+                    <li>Reducing limit to ₹18L restores policy compliance without extra collateral.</li>
+                  </ul>
+                </div>
+
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Source: GST_FY26.pdf</span>
+                  <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Source: BankStmt_Q3.pdf</span>
+                  <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Policy: SME_Credit_v4</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-3 border-t border-[var(--border)]">
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-ai-action="Accepted AI proposal (₹18L) — logged to audit trail." class="ai-demo-btn px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Accept Proposal</button>
+                  <button type="button" data-ai-action="Opened editable fields so Checker can adjust limit & record override reason." class="ai-demo-btn px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:opacity-90 cursor-pointer">Edit &amp; Override</button>
+                  <button type="button" data-ai-action="Sent case back to Maker for additional collateral documents." class="ai-demo-btn px-4 py-2 rounded-lg text-xs font-semibold border tint-error hover:opacity-90 cursor-pointer">Send Back / Reject</button>
+                </div>
+                <p id="ai-demo-status" class="text-xs text-[var(--muted-foreground)]">Try clicking a button — every human decision &amp; AI override is automatically audited.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: INTERACTIVE FIELD & RECORD ACCESS -->
+      <section class="slide" data-title="Access Control & Security" data-notes="Click each role button to prove that the exact same Case screen dynamically hides, masks, locks, or unlocks fields and restricts which records each person can view.">
+        <div class="slide-inner space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div class="space-y-1">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">Security Demo · Try Switching Roles</div>
+              <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Right person, right records, right fields</h2>
+            </div>
+            <div id="role-buttons" class="flex flex-wrap gap-1.5">
+              <button data-role="requestor" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer tint-primary">Requestor</button>
+              <button data-role="maker" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">Maker</button>
+              <button data-role="checker" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">Checker</button>
+              <button data-role="auditor" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]">Auditor</button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5">
+            <!-- Record Scope Card -->
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-4">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Active User Type</div>
+                <h3 id="role-title" class="text-2xl font-bold mt-1">Requestor</h3>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+                <div class="text-xs font-semibold">Record-Level Visibility</div>
+                <p id="role-record-scope" class="text-xs text-[var(--muted-foreground)]"></p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+                <div class="text-xs font-semibold">Maker–Checker Rule (SoD)</div>
+                <p id="role-sod" class="text-xs text-[var(--muted-foreground)]"></p>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] pt-1">
+                Enforced on the <strong class="text-[var(--foreground)]">server</strong>—even for downloads, dashboards, and AI agent tools.
+              </div>
+            </div>
+
+            <!-- Live Field Preview -->
+            <div class="md:col-span-2 rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-4">
+              <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+                <div>
+                  <div class="text-sm font-bold">Case #LN-2026-4819 — Field-Level Preview</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Exact same screen adapts automatically to the signed-in role</div>
+                </div>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-medium">Stage: Verification</span>
+              </div>
+              <div id="role-fields-grid" class="grid sm:grid-cols-2 gap-3">
+                <!-- Populated by JS -->
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                <span class="px-2 py-0.5 rounded border tint-success">Editable</span>
+                <span class="px-2 py-0.5 rounded border bg-[var(--content)] border-[var(--border)]">Read-Only</span>
+                <span class="px-2 py-0.5 rounded border tint-warning">Masked</span>
+                <span class="px-2 py-0.5 rounded border tint-error">Hidden (Not Sent)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: QUEUE, INBOX & DASHBOARDS -->
+      <section class="slide" data-title="Workspace & Dashboards" data-notes="Show how end users actually spend their day: personalized landing page dashboard, clear SLA alerts, team queues where anyone in the group can claim work, and zero clutter.">
+        <div class="slide-inner space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">End-User Workspace</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">A calm, action-first workbench for every team</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Every user type lands on their own tailored dashboard designed inside VerveOps Studio.</p>
+          </div>
+
+          <!-- Mock Workspace UI -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <!-- KPI Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">My Open Tasks</div>
+                <div class="text-2xl font-bold mt-1 tabular-nums">14</div>
+                <div class="text-xs text-[var(--warning)] mt-0.5">3 due today</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">AI Review Queue</div>
+                <div class="text-2xl font-bold mt-1 tabular-nums">6</div>
+                <div class="text-xs text-[var(--chart-4)] mt-0.5">Avg confidence 81%</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">SLA Compliance (30d)</div>
+                <div class="text-2xl font-bold mt-1 tabular-nums text-[var(--success)]">96.4%</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Target ≥ 95%</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Avg Cycle Time</div>
+                <div class="text-2xl font-bold mt-1 tabular-nums">1.8d</div>
+                <div class="text-xs text-[var(--success)] mt-0.5">↓ 42% with AI co-pilot</div>
+              </div>
+            </div>
+
+            <!-- Queue Filter + Table -->
+            <div class="grid lg:grid-cols-3 gap-4">
+              <div class="lg:col-span-2 space-y-3">
+                <div id="queue-filters" class="flex flex-wrap gap-1.5">
+                  <button data-q="all" class="q-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer tint-primary">All Active (4)</button>
+                  <button data-q="mine" class="q-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]">My Tasks</button>
+                  <button data-q="team" class="q-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]">Team Queue</button>
+                  <button data-q="ai" class="q-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]">AI Review</button>
+                  <button data-q="arch" class="q-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]">Archived</button>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                        <th class="py-2.5 px-3 font-semibold">Case</th>
+                        <th class="py-2.5 px-3 font-semibold">Task</th>
+                        <th class="py-2.5 px-3 font-semibold">Queue</th>
+                        <th class="py-2.5 px-3 font-semibold">SLA</th>
+                      </tr>
+                    </thead>
+                    <tbody id="queue-tbody">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- SLA Chart (Inline SVG) -->
+              <div class="rounded-xl p-4 bg-[var(--content)] border border-[var(--border)] flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-semibold">Cases by Stage</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mb-3">Live widget (role-filtered)</div>
+                </div>
+                <svg viewBox="0 0 260 155" class="w-full h-auto" role="img" aria-label="Cases by stage bar chart">
+                  <text x="4" y="24" fill="currentColor" font-size="12" opacity="0.8">Intake</text>
+                  <rect x="82" y="12" width="130" height="16" rx="4" fill="var(--chart-1)" opacity="0.85"></rect>
+                  <text x="218" y="24" fill="currentColor" font-size="12" font-weight="600">28</text>
+
+                  <text x="4" y="56" fill="currentColor" font-size="12" opacity="0.8">AI Check</text>
+                  <rect x="82" y="44" width="78" height="16" rx="4" fill="var(--chart-4)" opacity="0.85"></rect>
+                  <text x="166" y="56" fill="currentColor" font-size="12" font-weight="600">16</text>
+
+                  <text x="4" y="88" fill="currentColor" font-size="12" opacity="0.8">Maker</text>
+                  <rect x="82" y="76" width="102" height="16" rx="4" fill="var(--chart-2)" opacity="0.85"></rect>
+                  <text x="190" y="88" fill="currentColor" font-size="12" font-weight="600">22</text>
+
+                  <text x="4" y="120" fill="currentColor" font-size="12" opacity="0.8">Checker</text>
+                  <rect x="82" y="108" width="60" height="16" rx="4" fill="var(--warning)" opacity="0.9"></rect>
+                  <text x="148" y="120" fill="currentColor" font-size="12" font-weight="600">12</text>
+
+                  <text x="4" y="148" fill="currentColor" font-size="12" opacity="0.8">Approved</text>
+                  <rect x="82" y="136" width="144" height="16" rx="4" fill="var(--success)" opacity="0.85"></rect>
+                  <text x="232" y="148" fill="currentColor" font-size="12" font-weight="600">34</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: NOTIFICATIONS -->
+      <section class="slide" data-title="Email & Teams Notifications" data-notes="Emphasize that notifications are event-driven, configurable by admins without code, and automatically mask sensitive fields so PII never leaks into chat channels.">
+        <div class="slide-inner space-y-6">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Keep Everyone in the Loop</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Automatic Email &amp; Microsoft Teams alerts</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Configure notification rules per lifecycle event—with sensitive fields automatically masked before leaving VerveOps.</p>
+          </div>
+
+          <div class="grid md:grid-cols-5 gap-5 items-stretch">
+            <div class="md:col-span-2 rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Lifecycle Triggers</div>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between items-center">
+                  <span class="font-semibold">Case Submitted</span>
+                  <span class="text-[var(--muted-foreground)]">Email → Requestor</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between items-center">
+                  <span class="font-semibold">Task Assigned</span>
+                  <span class="text-[var(--muted-foreground)]">Teams → Maker Queue</span>
+                </div>
+                <div class="p-2.5 rounded-lg tint-warning border flex justify-between items-center">
+                  <span class="font-semibold">SLA 80% Elapsed</span>
+                  <span class="text-[var(--foreground)]">Email + Teams → Manager</span>
+                </div>
+                <div class="p-2.5 rounded-lg tint-chart4 border flex justify-between items-center">
+                  <span class="font-semibold">AI Needs Review</span>
+                  <span class="text-[var(--foreground)]">Teams Card → Checker</span>
+                </div>
+                <div class="p-2.5 rounded-lg tint-success border flex justify-between items-center">
+                  <span class="font-semibold">Approved / Rejected</span>
+                  <span class="text-[var(--foreground)]">Email → Requestor</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mock Teams Card + Email -->
+            <div class="md:col-span-3 flex flex-col gap-4">
+              <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-md tint-chart1 border flex items-center justify-center text-xs font-bold">T</span>
+                    <div>
+                      <div class="text-xs font-bold">Microsoft Teams · Adaptive Card</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">#credit-approvals channel</div>
+                    </div>
+                  </div>
+                  <span class="text-xs px-2 py-0.5 rounded-full tint-warning border">SLA: 4h left</span>
+                </div>
+                <div class="rounded-xl p-4 bg-[var(--content)] border-l-4 border-[var(--primary)] space-y-2 text-xs">
+                  <div class="text-sm font-bold">Action Needed: AI Review on Case #LN-2026-4819</div>
+                  <div class="grid grid-cols-2 gap-2 text-[var(--muted-foreground)]">
+                    <div>Applicant: <strong class="text-[var(--foreground)]">Apex Textiles Pvt Ltd</strong></div>
+                    <div>Amount: <strong class="text-[var(--foreground)]">₹25,00,000</strong></div>
+                    <div>PAN: <strong class="text-[var(--foreground)]">XXXX-4821</strong> <em>(masked)</em></div>
+                    <div>AI Score: <strong class="text-[var(--foreground)]">78% — Review</strong></div>
+                  </div>
+                  <div class="pt-1">
+                    <span class="inline-flex px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open Case in VerveOps →</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-4 bg-[var(--card)] border border-[var(--border)] flex items-start gap-3">
+                <span class="w-7 h-7 rounded-md tint-success border flex items-center justify-center text-xs font-bold shrink-0">@</span>
+                <div class="text-xs space-y-1">
+                  <div class="font-bold">Branded Email Alerts + Full Delivery Log</div>
+                  <p class="text-[var(--muted-foreground)]">Every email and Teams notification is templated by admins, automatically masks restricted fields, retries on temporary failures, and logs proof of delivery in the case audit trail.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: SAFE RELEASES -->
+      <section class="slide" data-title="Safe Releases & Audit" data-notes="Product owners dread Friday deployments breaking active cases. Highlight how VerveOps ships changes through DEV -> QA -> UAT -> PROD with ServiceNow approvals, while in-flight cases keep running smoothly.">
+        <div class="slide-inner space-y-6">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Change Without Fear</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Ship updates from Studio to Production—safely</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Every app update becomes a clean, reviewable release package linked to GitHub and your ServiceNow change ticket.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">STEP 1 · DEV</div>
+              <h3 class="text-base font-bold">Build &amp; Package</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Designers publish a clean release bundle to their dedicated GitHub repo—with zero passwords or test data inside.</p>
+            </div>
+            <div class="rounded-2xl p-5 bg-[var(--card)] border border-[var(--border)] space-y-2">
+              <div class="text-xs font-bold text-[var(--chart-2)]">STEP 2 · QA &amp; UAT</div>
+              <h3 class="text-base font-bold">Preview &amp; Test</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Reviewers inspect exact before/after changes, breaking-field warnings, and any widened data access before testing in UAT.</p>
+            </div>
+            <div class="rounded-2xl p-5 bg-[var(--card)] border tint-warning space-y-2">
+              <div class="text-xs font-bold text-[var(--warning)]">STEP 3 · CHANGE GATE</div>
+              <h3 class="text-base font-bold">ServiceNow Approval</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Production waits for an approved Change Request (CHG) and active maintenance window—no bypasses, full accountability.</p>
+            </div>
+            <div class="rounded-2xl p-5 bg-[var(--card)] border tint-success space-y-2">
+              <div class="text-xs font-bold text-[var(--success)]">STEP 4 · PROD</div>
+              <h3 class="text-base font-bold">Zero-Disruption Go-Live</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">New cases use the latest version immediately. In-flight cases finish safely on the version they started on. Roll back in one click.</p>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 text-xs">
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold text-sm mb-1">100% Traceable Audit</div>
+              <p class="text-[var(--muted-foreground)]">Know who changed a field, who approved the CHG, who overrode an AI score, and who approved the payout—for up to 7 years.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold text-sm mb-1">No Surprise Breakages</div>
+              <p class="text-[var(--muted-foreground)]">Destructive schema changes or widened PII access are flagged automatically before they ever reach UAT or Production.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)]">
+              <div class="font-bold text-sm mb-1">One-Click Rollback</div>
+              <p class="text-[var(--muted-foreground)]">Previous app releases stay intact. If a post-launch check fails, Production restores the previous release automatically.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: ROADMAP & SUMMARY -->
+      <section class="slide hero-glow" data-title="Rollout & Next Steps" data-notes="Close by aligning Product Owners on the phased delivery plan and inviting them to nominate the first pilot process (e.g., Loan Approval, Vendor Onboarding, or Purchase Requests).">
+        <div class="slide-inner space-y-6">
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Phased Rollout</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">How we bring VerveOps to your teams</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Deliver measurable value early while building enterprise governance from day one.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-5 gap-3">
+            <div class="rounded-xl p-4 bg-[var(--card)] border tint-primary space-y-1.5">
+              <div class="text-xs font-bold text-[var(--primary)]">Phase 1</div>
+              <div class="text-sm font-bold">Core &amp; Security</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Tenant isolation, metadata catalog, roles, FLS/SoD &amp; audit log.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+              <div class="text-xs font-bold text-[var(--chart-2)]">Phase 2</div>
+              <div class="text-sm font-bold">Cases &amp; Alerts</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Live workflows, queues, Maker–Checker &amp; Email / Teams alerts.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+              <div class="text-xs font-bold text-[var(--chart-4)]">Phase 3</div>
+              <div class="text-sm font-bold">AI &amp; Releases</div>
+              <p class="text-xs text-[var(--muted-foreground)]">HITL AI agents, GitHub packages &amp; ServiceNow change gates.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+              <div class="text-xs font-bold text-[var(--chart-3)]">Phase 4</div>
+              <div class="text-sm font-bold">Studio &amp; Portal</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Visual builder, dashboards, Case 360° &amp; release tracker UI.</p>
+            </div>
+            <div class="rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+              <div class="text-xs font-bold text-[var(--success)]">Phase 5</div>
+              <div class="text-sm font-bold">Scale &amp; Go-Live</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Live ServiceNow/Teams, enterprise scale &amp; cold compliance archive.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-6 bg-[var(--card)] border border-[var(--border)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h3 class="text-xl font-bold">Ready to pick our first pilot workflow?</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Great first candidates: Vendor Onboarding, Expense / Purchase Approval, Loan Origination, or Access Requests.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <span class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Faster Time-to-Value</span>
+              <span class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)]">Human-in-the-Loop AI</span>
+              <span class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)]">Audit &amp; Change Ready</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Speaker Notes Drawer -->
+    <div id="notes-drawer" class="notes-drawer border-t border-[var(--border)] bg-[var(--content)] px-4 md:px-6 shrink-0">
+      <div class="py-2.5 flex items-start gap-3 text-xs">
+        <span class="font-bold text-[var(--primary)] uppercase tracking-wider shrink-0 mt-0.5">Speaker Notes</span>
+        <p id="notes-text" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Footer Controls -->
+    <footer class="deck-footer flex items-center justify-between gap-3 px-4 md:px-6 h-14 border-t border-[var(--border)] bg-[var(--card)] shrink-0">
+      <button id="btn-prev" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--content)] cursor-pointer">
+        ← Previous
+      </button>
+
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="slide-counter" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">1 / 11</span>
+        <div id="slide-dots" class="hidden md:flex items-center gap-1.5"></div>
+      </div>
+
+      <button id="btn-next" type="button" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+        Next →
+      </button>
+    </footer>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div id="overview-modal" class="hidden fixed inset-0 z-50 bg-[var(--background)] p-6 overflow-y-auto">
+    <div class="max-w-5xl mx-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+        <div>
+          <h2 class="text-lg font-bold">VerveOps — Product &amp; End-User Slides</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Click any slide to jump right to it (Esc to close)</p>
+        </div>
+        <button id="btn-close-overview" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] cursor-pointer">Close</button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let idx = 0;
+
+      const counterEl = document.getElementById('slide-counter');
+      const titleEl = document.getElementById('header-slide-title');
+      const progressEl = document.getElementById('progress-bar');
+      const notesEl = document.getElementById('notes-text');
+      const notesDrawer = document.getElementById('notes-drawer');
+      const dotsEl = document.getElementById('slide-dots');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const viewport = document.getElementById('viewport');
+
+      // Dots
+      slides.forEach((s, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = `${i + 1}. ${s.dataset.title}`;
+        dot.className = 'w-2 h-2 rounded-full transition-all cursor-pointer';
+        dot.addEventListener('click', () => go(i));
+        dotsEl.appendChild(dot);
+      });
+
+      // Overview Grid
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewGrid = document.getElementById('overview-grid');
+      slides.forEach((s, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'text-left rounded-xl p-4 bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer space-y-1';
+        card.innerHTML = `<div class="text-xs font-mono text-[var(--primary)]">Slide ${i + 1}</div><div class="text-sm font-bold">${s.dataset.title}</div><div class="text-xs text-[var(--muted-foreground)] line-clamp-2">${s.dataset.notes || ''}</div>`;
+        card.addEventListener('click', () => { go(i); overviewModal.classList.add('hidden'); });
+        overviewGrid.appendChild(card);
+      });
+
+      function go(n) {
+        idx = Math.max(0, Math.min(total - 1, n));
+        slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        counterEl.textContent = `${idx + 1} / ${total}`;
+        titleEl.textContent = slides[idx].dataset.title || '';
+        notesEl.textContent = slides[idx].dataset.notes || 'No notes for this slide.';
+        progressEl.style.width = `${((idx + 1) / total) * 100}%`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === total - 1;
+        viewport.scrollTop = 0;
+
+        Array.from(dotsEl.children).forEach((d, i) => {
+          d.style.background = i === idx ? 'var(--primary)' : 'var(--border)';
+          d.style.width = i === idx ? '18px' : '8px';
+        });
+      }
+
+      prevBtn.addEventListener('click', () => go(idx - 1));
+      nextBtn.addEventListener('click', () => go(idx + 1));
+      document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+      document.getElementById('btn-overview').addEventListener('click', () => overviewModal.classList.toggle('hidden'));
+      document.getElementById('btn-close-overview').addEventListener('click', () => overviewModal.classList.add('hidden'));
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+        else if (e.key === 'Home') { go(0); }
+        else if (e.key === 'End') { go(total - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); }
+        else if (e.key.toLowerCase() === 'o') { overviewModal.classList.toggle('hidden'); }
+        else if (e.key === 'Escape') { overviewModal.classList.add('hidden'); }
+        else if (e.key.toLowerCase() === 'f') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      // Touch swipe
+      let touchStartX = 0;
+      viewport.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 65) go(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      // Slide 4: Studio Interactive Tabs
+      const studioData = {
+        data: {
+          title: 'Visual Data Modeler',
+          desc: 'Define your business entities (Loan, Vendor, Claim, Order), fields, validations, dropdown lookups, and PII flags. VerveOps automatically manages each tenant’s schema safely behind the scenes.',
+          bullets: ['No manual SQL migrations needed', 'Mark fields as PII for automatic masking', 'Every field gets a stable key for safe releases'],
+          preview: `<div class="space-y-2 text-xs">
+            <div class="font-bold pb-2 border-b border-[var(--border)]">Entity: Loan Application</div>
+            <div class="flex justify-between p-2 rounded bg-[var(--content)] border border-[var(--border)]"><span>applicant_name</span><span class="text-[var(--muted-foreground)]">Text · Required</span></div>
+            <div class="flex justify-between p-2 rounded bg-[var(--content)] border border-[var(--border)]"><span>requested_amount</span><span class="text-[var(--muted-foreground)]">Currency · Indexed</span></div>
+            <div class="flex justify-between p-2 rounded tint-warning border"><span>tax_pan_number</span><span class="font-semibold">Text · PII Masked</span></div>
+            <div class="flex justify-between p-2 rounded bg-[var(--content)] border border-[var(--border)]"><span>ai_risk_score</span><span class="text-[var(--muted-foreground)]">Decimal · Read-Only</span></div>
+          </div>`
+        },
+        process: {
+          title: 'Process & AI Flow Designer',
+          desc: 'Drag and connect Triggers, Automated Integrations, Human Approvals (Maker/Checker), AI Agent steps, SLA Timers, and Conditional Branches on a visual canvas.',
+          bullets: ['Mix human, automated & AI steps freely', 'Built-in SLA countdowns & escalations', 'Editing v2 never interrupts running v1 cases'],
+          preview: `<div class="flex flex-col gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-semibold text-center">Trigger: Form Submitted</div>
+            <div class="text-center text-[var(--muted-foreground)]">↓</div>
+            <div class="p-2.5 rounded-lg tint-chart4 border font-semibold text-center">AI Agent: Risk &amp; Document Check</div>
+            <div class="text-center text-[var(--muted-foreground)]">↓</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-lg tint-primary border font-semibold text-center">Maker Verify</div>
+              <div class="p-2.5 rounded-lg tint-warning border font-semibold text-center">Checker Approve</div>
+            </div>
+            <div class="text-center text-[var(--muted-foreground)]">↓</div>
+            <div class="p-2.5 rounded-lg tint-success border font-semibold text-center">Auto: Payout &amp; Notify</div>
+          </div>`
+        },
+        screen: {
+          title: 'Screen & Form Builder',
+          desc: 'Compose clean, mobile-friendly screens using sections, tabs, grids, repeating tables, and file attachments—linked directly to your Data Modeler fields.',
+          bullets: ['Show/hide fields dynamically based on answers', 'Reuse screens across stages with different rules', 'Built-in validation & save-draft support'],
+          preview: `<div class="space-y-2.5 text-xs">
+            <div class="flex gap-2 border-b border-[var(--border)] pb-2">
+              <span class="px-2 py-0.5 rounded tint-primary border font-semibold">Applicant Info</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Documents</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">AI Summary</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2 rounded bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Company</div><div class="font-semibold">Text Input</div></div>
+              <div class="p-2 rounded bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Loan Type</div><div class="font-semibold">Dropdown</div></div>
+            </div>
+            <div class="p-3 rounded border border-dashed border-[var(--primary)] tint-primary text-center font-medium">+ Drop section, table or attachment widget</div>
+          </div>`
+        },
+        access: {
+          title: 'User Types & Access Matrix',
+          desc: 'Create custom app roles (Requestor, Maker, Checker, Regional Head, Auditor). Control which records each person sees and which fields are editable, read-only, masked, or hidden.',
+          bullets: ['Record rules: Own, Branch/Dept, Queue, Amount', 'Field matrix by Role × Screen × Stage', 'Maker ≠ Checker separation enforced automatically'],
+          preview: `<table class="w-full text-xs border-collapse">
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="text-left py-1.5">Field</th><th class="py-1.5">Maker</th><th class="py-1.5">Checker</th></tr>
+            <tr class="border-b border-[var(--border)]"><td class="py-2">Amount</td><td class="text-center"><span class="px-1.5 py-0.5 rounded tint-success border">Edit</span></td><td class="text-center"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Read</span></td></tr>
+            <tr class="border-b border-[var(--border)]"><td class="py-2">PAN (PII)</td><td class="text-center"><span class="px-1.5 py-0.5 rounded tint-warning border">Mask</span></td><td class="text-center"><span class="px-1.5 py-0.5 rounded tint-warning border">Mask</span></td></tr>
+            <tr><td class="py-2">Decision</td><td class="text-center"><span class="px-1.5 py-0.5 rounded tint-error border">Hide</span></td><td class="text-center"><span class="px-1.5 py-0.5 rounded tint-success border">Edit</span></td></tr>
+          </table>`
+        },
+        notif: {
+          title: 'Notification Rules Designer',
+          desc: 'Pick lifecycle events (created, assigned, SLA warning, escalated, approved, AI review needed), target dynamic recipients, and send branded Email or MS Teams alerts.',
+          bullets: ['Recipients resolve automatically (Manager, Queue, Owner)', 'Restricted fields masked in outgoing alerts', 'Full retry & delivery audit history'],
+          preview: `<div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold">WHEN: Task Assigned to Checker Queue</div>
+              <div class="text-[var(--muted-foreground)]">IF amount ≥ ₹10,00,000</div>
+            </div>
+            <div class="p-2.5 rounded-lg tint-primary border font-semibold">SEND: MS Teams Card → #credit-approvals</div>
+            <div class="p-2.5 rounded-lg tint-success border font-semibold">SEND: Email → Assigned Checker Group</div>
+          </div>`
+        },
+        dash: {
+          title: 'Landing Page Dashboard Designer',
+          desc: 'Drag KPI cards, queue counters, SLA aging charts, AI override rates, and quick-start buttons onto a grid—then assign a tailored dashboard to each app user type.',
+          bullets: ['Different landing pages for Makers, Checkers & Admins', 'Every chart automatically respects record permissions', 'Zero separate BI tool needed for daily ops'],
+          preview: `<div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Open Queue</div><div class="text-lg font-bold">24</div></div>
+            <div class="p-3 rounded-lg tint-warning border"><div class="text-[var(--muted-foreground)]">At Risk (SLA)</div><div class="text-lg font-bold">3</div></div>
+            <div class="col-span-2 p-3 rounded-lg tint-chart2 border flex items-center justify-between"><span class="font-semibold">Quick Action: + New Loan Case</span><span class="text-[var(--muted-foreground)]">Widget</span></div>
+          </div>`
+        },
+        archival: {
+          title: 'Configurable Archival Rules',
+          desc: 'Keep daily queues fast while preserving history. Pick which completed states qualify for archival, how long to wait after closing, and which related tasks, comments, and attachments move to archive storage.',
+          bullets: ['Choose terminal states (Closed, Approved, Rejected, Cancelled)', 'Set retention duration (e.g., 90 days) & Legal Hold protection', 'Archived cases remain searchable read-only under same access rules'],
+          preview: `<div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-semibold">Eligible States</span><span class="text-[var(--muted-foreground)]">Approved, Rejected, Closed</span></div>
+            <div class="p-2.5 rounded-lg tint-primary border flex justify-between"><span class="font-semibold">Archive After</span><span class="font-bold">90 days after close</span></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-semibold">Move Related Data</span><span class="text-[var(--muted-foreground)]">Tasks, Form, Comments, Files</span></div>
+            <div class="p-2.5 rounded-lg tint-success border flex justify-between"><span class="font-semibold">Legal Hold Guard</span><span class="font-bold">Protected (Never Purged)</span></div>
+          </div>`
+        }
+      };
+
+      const studioPanel = document.getElementById('studio-panel');
+      function renderStudio(key) {
+        const d = studioData[key];
+        studioPanel.innerHTML = `
+          <div class="md:col-span-3 space-y-4">
+            <h3 class="text-2xl font-bold">${d.title}</h3>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${d.desc}</p>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              ${d.bullets.map(b => `<li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full tint-success border inline-flex items-center justify-center text-xs shrink-0">✓</span><span>${b}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="md:col-span-2 rounded-xl p-4 bg-[var(--background)] border border-[var(--border)]">
+            ${d.preview}
+          </div>
+        `;
+        document.querySelectorAll('.studio-tab').forEach(btn => {
+          const active = btn.dataset.tab === key;
+          btn.className = `studio-tab px-3.5 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap cursor-pointer transition ${active ? 'tint-primary text-[var(--foreground)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}`;
+        });
+      }
+      document.querySelectorAll('.studio-tab').forEach(btn => btn.addEventListener('click', () => renderStudio(btn.dataset.tab)));
+      renderStudio('data');
+
+      // Slide 5: Loan Journey Stepper
+      const journey = [
+        { step: '1', label: 'Intake', actor: 'Requestor', mode: 'Human Form', tone: 'tint-primary', summary: 'Customer or branch requestor submits a Loan Application with GST & bank statements using a guided screen.', auto: 'Case #LN-2026-4819 created, SLA clock started, Email confirmation sent.', control: 'Requestor can only view their own submitted case.' },
+        { step: '2', label: 'Verify Docs', actor: 'Automation', mode: 'Automatic Task', tone: 'tint-chart1', summary: 'System validates file formats, checks duplicate applications, and fetches credit bureau score automatically.', auto: 'Runs in seconds with automatic retry if a partner API is temporarily down.', control: 'API credentials stay hidden; step logged to audit trail.' },
+        { step: '3', label: 'AI Analysis', actor: 'AI Agent', mode: 'Agentic (HITL)', tone: 'tint-chart4', summary: 'AI agent cross-checks GST inflows vs bank statements, computes debt-service ratio, and drafts a recommendation.', auto: 'Confidence score = 78% (below 90% auto threshold), so it routes to human review.', control: 'Agent cannot see masked unrelated customer records or disburse funds.' },
+        { step: '4', label: 'Maker Check', actor: 'Maker', mode: 'Human Queue', tone: 'tint-chart2', summary: 'Credit Analyst claims the case from the Team Queue, verifies AI citations, and refines key financial fields.', auto: 'SLA reminder triggers MS Teams alert at 80% time elapsed.', control: 'Maker identity is stamped so they cannot later approve their own case.' },
+        { step: '5', label: 'Approval', actor: 'Checker', mode: 'Human Gate', tone: 'tint-warning', summary: 'Senior Approver reviews the complete Case 360° view, AI diff, and Maker notes—then approves or sends back.', auto: 'Teams Adaptive Card notified the Checker queue immediately on handoff.', control: 'Segregation of Duties strictly blocks the Maker from acting as Checker.' },
+        { step: '6', label: 'Payout & Audit', actor: 'System', mode: 'Auto + Seal', tone: 'tint-success', summary: 'Approved loan triggers downstream payout API, updates case status to Closed-Approved, and emails the applicant.', auto: 'Dashboard KPIs and cycle-time charts refresh automatically.', control: 'Complete timeline (human + AI + system) preserved for audits.' }
+      ];
+      const jSteps = document.getElementById('journey-steps');
+      const jDetail = document.getElementById('journey-detail');
+      function renderJourney(i) {
+        jSteps.innerHTML = journey.map((j, k) => `
+          <button type="button" data-ji="${k}" class="rounded-xl p-3 text-left border transition cursor-pointer ${k === i ? j.tone : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+            <div class="text-xs font-mono opacity-80">Step ${j.step}</div>
+            <div class="text-sm font-bold text-[var(--foreground)] mt-0.5">${j.label}</div>
+            <div class="text-xs mt-1">${j.mode}</div>
+          </button>
+        `).join('');
+        const cur = journey[i];
+        jDetail.innerHTML = `
+          <div class="md:col-span-1 space-y-2">
+            <span class="inline-flex px-2.5 py-0.5 rounded-full border text-xs font-semibold ${cur.tone}">${cur.mode}</span>
+            <h3 class="text-2xl font-bold">${cur.step}. ${cur.label}</h3>
+            <div class="text-xs text-[var(--muted-foreground)]">Primary Actor: <strong class="text-[var(--foreground)]">${cur.actor}</strong></div>
+          </div>
+          <div class="md:col-span-2 grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="sm:col-span-2 p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold mb-1">What Happens</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${cur.summary}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold mb-1">Behind the Scenes</div>
+              <p class="text-[var(--muted-foreground)]">${cur.auto}</p>
+            </div>
+            <div class="p-3.5 rounded-xl tint-success border">
+              <div class="font-semibold mb-1">Control &amp; Trust</div>
+              <p class="text-[var(--muted-foreground)]">${cur.control}</p>
+            </div>
+          </div>
+        `;
+        jSteps.querySelectorAll('button').forEach(b => b.addEventListener('click', () => renderJourney(Number(b.dataset.ji))));
+      }
+      renderJourney(2);
+
+      // Slide 6: AI Demo Buttons
+      const aiStatus = document.getElementById('ai-demo-status');
+      document.querySelectorAll('.ai-demo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          aiStatus.textContent = '✓ ' + btn.dataset.aiAction;
+          aiStatus.style.color = 'var(--success)';
+        });
+      });
+
+      // Slide 7: Role FLS Simulator
+      const roles = {
+        requestor: {
+          title: 'Requestor',
+          record: 'Can see ONLY cases they created themselves (SELF_OWNED). Cannot browse other customers’ requests.',
+          sod: 'Can submit and reply to clarifications. Cannot claim Maker or Checker approval tasks.',
+          fields: [
+            { name: 'Applicant Name', val: 'Apex Textiles Pvt Ltd', perm: 'EDIT' },
+            { name: 'Requested Amount', val: '₹25,00,000', perm: 'EDIT' },
+            { name: 'Tax / PAN Number', val: 'XXXX-4821', perm: 'MASK' },
+            { name: 'Bank Account No.', val: 'XXXX-XXXX-9012', perm: 'MASK' },
+            { name: 'AI Internal Risk Score', val: 'Not returned by server', perm: 'HIDE' },
+            { name: 'Checker Approval Note', val: 'Not returned by server', perm: 'HIDE' }
+          ]
+        },
+        maker: {
+          title: 'Maker (Credit Analyst)',
+          record: 'Can see cases assigned to them or their West Region Branch Queue (ORG_UNIT + QUEUE_MEMBER).',
+          sod: 'Once submitted, this user is permanently blocked from approving the same case as Checker.',
+          fields: [
+            { name: 'Applicant Name', val: 'Apex Textiles Pvt Ltd', perm: 'READ' },
+            { name: 'Requested Amount', val: '₹25,00,000', perm: 'EDIT' },
+            { name: 'Tax / PAN Number', val: 'XXXX-4821', perm: 'MASK' },
+            { name: 'Bank Account No.', val: 'XXXX-XXXX-9012', perm: 'MASK' },
+            { name: 'AI Internal Risk Score', val: '78% · Review Flagged', perm: 'READ' },
+            { name: 'Checker Approval Note', val: 'Not returned by server', perm: 'HIDE' }
+          ]
+        },
+        checker: {
+          title: 'Checker (Approver)',
+          record: 'Can see pending approvals in their Queue for cases ≤ ₹50L (ATTRIBUTE_RULE + QUEUE_MEMBER).',
+          sod: 'Enforced: System verifies Checker User ID ≠ Maker User ID before unlocking Approve.',
+          fields: [
+            { name: 'Applicant Name', val: 'Apex Textiles Pvt Ltd', perm: 'READ' },
+            { name: 'Requested Amount', val: '₹25,00,000', perm: 'READ' },
+            { name: 'Tax / PAN Number', val: 'XXXX-4821', perm: 'MASK' },
+            { name: 'Bank Account No.', val: 'XXXX-XXXX-9012', perm: 'MASK' },
+            { name: 'AI Internal Risk Score', val: '78% · Review Flagged', perm: 'READ' },
+            { name: 'Checker Approval Note', val: 'Approve at ₹18L limit', perm: 'EDIT' }
+          ]
+        },
+        auditor: {
+          title: 'Compliance Auditor',
+          record: 'Read-only access across closed & active tenant cases for audits and exports. Zero write rights.',
+          sod: 'Strictly view-only; cannot claim, edit, approve, or alter any record.',
+          fields: [
+            { name: 'Applicant Name', val: 'Apex Textiles Pvt Ltd', perm: 'READ' },
+            { name: 'Requested Amount', val: '₹25,00,000', perm: 'READ' },
+            { name: 'Tax / PAN Number', val: 'XXXX-4821 (audit logged)', perm: 'MASK' },
+            { name: 'Bank Account No.', val: 'XXXX-XXXX-9012', perm: 'MASK' },
+            { name: 'AI Internal Risk Score', val: '78% · Model & Hash Logged', perm: 'READ' },
+            { name: 'Checker Approval Note', val: 'Approved at ₹18L (Signed)', perm: 'READ' }
+          ]
+        }
+      };
+      const permMeta = {
+        EDIT: { label: 'Editable', cls: 'tint-success border' },
+        READ: { label: 'Read-Only', cls: 'bg-[var(--content)] border-[var(--border)] border' },
+        MASK: { label: 'Masked', cls: 'tint-warning border' },
+        HIDE: { label: 'Hidden', cls: 'tint-error border opacity-75' }
+      };
+      function renderRole(key) {
+        const r = roles[key];
+        document.getElementById('role-title').textContent = r.title;
+        document.getElementById('role-record-scope').textContent = r.record;
+        document.getElementById('role-sod').textContent = r.sod;
+        document.getElementById('role-fields-grid').innerHTML = r.fields.map(f => {
+          const pm = permMeta[f.perm];
+          return `<div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">${f.name}</span>
+              <span class="text-xs px-1.5 py-0.5 rounded font-medium ${pm.cls}">${pm.label}</span>
+            </div>
+            <div class="text-xs ${f.perm === 'HIDE' ? 'italic text-[var(--muted-foreground)]' : 'font-medium text-[var(--foreground)]'}">${f.val}</div>
+          </div>`;
+        }).join('');
+        document.querySelectorAll('.role-btn').forEach(b => {
+          const active = b.dataset.role === key;
+          b.className = `role-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${active ? 'tint-primary text-[var(--foreground)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}`;
+        });
+      }
+      document.querySelectorAll('.role-btn').forEach(b => b.addEventListener('click', () => renderRole(b.dataset.role)));
+      renderRole('requestor');
+
+      // Slide 8: Queue Filter
+      const queueRows = [
+        { id: 'LN-4819', task: 'Review AI Proposal', queue: 'AI Review', sla: '4h left', tone: 'tint-warning', bucket: ['all', 'mine', 'ai'] },
+        { id: 'VN-1024', task: 'Verify Vendor KYC', queue: 'Procurement Team', sla: '1d left', tone: 'tint-primary', bucket: ['all', 'team'] },
+        { id: 'PO-7731', task: 'Checker Sign-Off', queue: 'My Tasks', sla: '2h left', tone: 'tint-error', bucket: ['all', 'mine'] },
+        { id: 'CL-3390', task: 'Validate AI Extract', queue: 'AI Review', sla: '6h left', tone: 'tint-chart4', bucket: ['all', 'ai', 'team'] },
+        { id: 'LN-3902', task: 'Approved Loan (Read-Only)', queue: 'Archived (90d+)', sla: 'Archived', tone: 'bg-[var(--content)] border-[var(--border)]', bucket: ['arch'] }
+      ];
+      function renderQueue(filter) {
+        const rows = queueRows.filter(r => r.bucket.includes(filter));
+        document.getElementById('queue-tbody').innerHTML = rows.map(r => `
+          <tr class="border-b border-[var(--border)] last:border-b-0">
+            <td class="py-2.5 px-3 font-mono font-semibold">${r.id}</td>
+            <td class="py-2.5 px-3">${r.task}</td>
+            <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${r.queue}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full border ${r.tone} font-medium whitespace-nowrap">${r.sla}</span></td>
+          </tr>
+        `).join('');
+        document.querySelectorAll('.q-btn').forEach(b => {
+          const active = b.dataset.q === filter;
+          b.className = `q-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer ${active ? 'tint-primary text-[var(--foreground)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}`;
+        });
+      }
+      document.querySelectorAll('.q-btn').forEach(b => b.addEventListener('click', () => renderQueue(b.dataset.q)));
+      renderQueue('all');
+
+      go(0);
+    })();
+  </script>
+</body>
+</html>
