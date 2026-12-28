@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VerveOps — Phase 4 Screen Mockups (All 19 Screens)</title>
+  <title>VerveOps — Interactive Prototype (All 19 Screens)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -14,15 +14,13 @@
       --success: #059669; --warning: #d97706; --error: #dc2626;
       --chart-1: #4f46e5; --chart-2: #0891b2; --chart-3: #d97706; --chart-4: #7c3aed;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0b1020; --content: #11182c; --card: #151e34; --sidebar: #101729;
-        --border: #26324d; --card-border: #222d47; --foreground: #e6ecf8;
-        --muted-foreground: #96a4c0; --placeholder: #6b7a99; --code-foreground: #a5b4fc;
-        --primary: #6366f1; --primary-foreground: #ffffff;
-        --success: #10b981; --warning: #f59e0b; --error: #ef4444;
-        --chart-1: #818cf8; --chart-2: #22d3ee; --chart-3: #fbbf24; --chart-4: #a78bfa;
-      }
+    html[data-theme="dark"] {
+      --background: #0b1020; --content: #11182c; --card: #151e34; --sidebar: #101729;
+      --border: #26324d; --card-border: #222d47; --foreground: #e6ecf8;
+      --muted-foreground: #96a4c0; --placeholder: #6b7a99; --code-foreground: #a5b4fc;
+      --primary: #6366f1; --primary-foreground: #ffffff;
+      --success: #10b981; --warning: #f59e0b; --error: #ef4444;
+      --chart-1: #818cf8; --chart-2: #22d3ee; --chart-3: #fbbf24; --chart-4: #a78bfa;
     }
   </style>
   <style>
@@ -33,51 +31,40 @@
       border-color: color-mix(in srgb, var(--primary) 35%, transparent);
       font-weight: 600;
     }
-    .nav-item {
-      border: 1px solid transparent;
-      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-    .nav-item:hover:not(.active) {
-      background: color-mix(in srgb, var(--foreground) 5%, transparent);
-    }
+    .nav-item { border: 1px solid transparent; transition: background 140ms ease, color 140ms ease, border-color 140ms ease; }
+    .nav-item:hover:not(.active) { background: color-mix(in srgb, var(--foreground) 5%, transparent); }
     .badge-ok { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 32%, transparent); }
     .badge-warn { background: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent); }
     .badge-err { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 32%, transparent); }
     .badge-pri { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent); }
     .badge-mut { background: color-mix(in srgb, var(--foreground) 7%, transparent); color: var(--muted-foreground); border: 1px solid var(--border); }
-    .flow-node {
-      transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
-      cursor: pointer;
-    }
+    .flow-node { transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease; cursor: pointer; }
     .flow-node:hover { transform: translateY(-1px); }
-    .flow-node.selected {
-      border-color: var(--primary) !important;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
-    }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom: 2px solid var(--primary);
-      font-weight: 600;
-    }
+    .flow-node.selected { border-color: var(--primary) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+    .tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
     .tab-btn { border-bottom: 2px solid transparent; }
-    .screen-grid-bg {
-      background-image: radial-gradient(color-mix(in srgb, var(--foreground) 11%, transparent) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
+    .screen-grid-bg { background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
+    .field-input { width: 100%; padding: 0.45rem 0.65rem; border-radius: 0.5rem; background: var(--content); color: var(--foreground); border: 1px solid var(--border); font-size: 0.75rem; }
+    .field-input:focus { outline: none; border-color: var(--primary); }
+    .btn-pri { background: var(--primary); color: var(--primary-foreground); font-weight: 600; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 0.75rem; cursor: pointer; }
+    .btn-pri:hover { opacity: 0.92; }
+    .btn-sec { background: var(--content); color: var(--foreground); border: 1px solid var(--border); font-weight: 500; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 0.75rem; cursor: pointer; }
+    .btn-sec:hover { border-color: var(--primary); }
+    .btn-err { background: color-mix(in srgb, var(--error) 10%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 40%, transparent); font-weight: 600; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 0.75rem; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- Top Shell Chrome -->
   <header class="sticky top-0 z-30 h-14 bg-[var(--card)] border-b border-[var(--border)] px-3 sm:px-5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
-      <button id="drawer-toggle" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium bg-[var(--content)]">Screens</button>
+      <button id="drawer-toggle" type="button" class="lg:hidden btn-sec px-2.5 py-1.5">Screens</button>
       <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm flex items-center justify-center shrink-0">V</div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <span class="font-bold text-sm tracking-tight">VerveOps</span>
-          <span class="hidden sm:inline text-xs px-2 py-0.5 rounded-full badge-mut">MFE Mockups · 19 Screens</span>
+          <span class="hidden sm:inline text-xs px-2 py-0.5 rounded-full badge-ok">Interactive Prototype</span>
         </div>
-        <div id="topbar-breadcrumb" class="text-xs text-[var(--muted-foreground)] truncate">shell / Login &amp; Tenant Switcher</div>
+        <div id="topbar-breadcrumb" class="text-xs text-[var(--muted-foreground)] truncate"></div>
       </div>
     </div>
 
@@ -87,124 +74,341 @@
         <select id="persona-select" class="bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-medium">
           <option value="designer">Designer / BA</option>
           <option value="requestor">Requestor</option>
-          <option value="maker" selected>Maker</option>
+          <option value="maker">Maker</option>
           <option value="checker">Checker</option>
           <option value="auditor">Auditor</option>
           <option value="admin">Tenant Admin</option>
         </select>
       </label>
       <span id="env-pill" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full badge-warn">UAT</span>
-      <button id="prev-screen" type="button" class="hidden sm:inline px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">← Prev</button>
-      <button id="next-screen" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Next →</button>
+      <button id="theme-toggle" type="button" class="btn-sec px-2.5 py-1">Dark</button>
+      <button id="reset-demo" type="button" class="hidden sm:inline btn-sec px-2.5 py-1" title="Reset prototype state">Reset</button>
+      <button id="prev-screen" type="button" class="hidden sm:inline btn-sec px-2.5 py-1">← Prev</button>
+      <button id="next-screen" type="button" class="btn-pri px-2.5 py-1">Next →</button>
     </div>
   </header>
 
   <div class="flex min-h-[calc(100vh-3.5rem)] relative">
-    <!-- Left Screen Gallery Navigation -->
     <aside id="sidebar" class="fixed lg:sticky top-14 z-20 h-[calc(100vh-3.5rem)] w-72 shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] overflow-y-auto p-3 space-y-3 -translate-x-full lg:translate-x-0 transition-transform duration-150">
-      <div>
-        <input id="screen-search" type="search" placeholder="Filter screens (e.g. archival, AI, FLS)..." class="w-full px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)]" />
-      </div>
+      <input id="screen-search" type="search" placeholder="Filter 19 screens (AI, FLS, archival...)" class="field-input" />
       <div id="nav-groups" class="space-y-4"></div>
     </aside>
 
     <div id="sidebar-backdrop" class="fixed inset-0 top-14 z-10 bg-black/40 hidden lg:hidden"></div>
 
-    <!-- Main Mockup Viewport -->
     <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 space-y-4">
-      <!-- Screen Meta Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="meta-mfe" class="text-xs font-mono font-semibold px-2 py-0.5 rounded badge-pri">shell</span>
-            <span id="meta-route" class="text-xs font-mono text-[var(--muted-foreground)]">/login</span>
-            <span id="meta-index" class="text-xs font-mono text-[var(--muted-foreground)]">1 / 19</span>
+            <span id="meta-mfe" class="text-xs font-mono font-semibold px-2 py-0.5 rounded badge-pri"></span>
+            <span id="meta-route" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+            <span id="meta-index" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
           </div>
-          <h1 id="meta-title" class="text-xl sm:text-2xl font-bold tracking-tight mt-1">Login &amp; Tenant Switcher</h1>
+          <h1 id="meta-title" class="text-xl sm:text-2xl font-bold tracking-tight mt-1"></h1>
           <p id="meta-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span class="text-xs px-2.5 py-1 rounded-full badge-mut">Interactive Wireframe</span>
+          <span id="live-audit-chip" class="text-xs font-mono px-2.5 py-1 rounded-full badge-mut"></span>
         </div>
       </div>
 
-      <!-- Rendered Screen Container -->
       <div id="screen-stage" class="min-w-0"></div>
     </main>
   </div>
 
-  <!-- Toast feedback -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--primary)] text-xs font-medium text-[var(--foreground)] shadow-lg"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--primary)] text-xs font-medium text-[var(--foreground)] shadow-lg max-w-sm"></div>
 
   <script>
     const SCREENS = [
-      // Shell
       { id: 'login', mfe: 'shell', group: 'Host Shell', num: 1, title: 'Login & Tenant Switcher', route: '/login', desc: 'Keycloak OIDC + PKCE sign-in, tenant selector, environment picker, and role-aware bootstrap.' },
-      // mfe-studio
-      { id: 'studio-apps', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 2, title: 'Studio Apps Catalog', route: '/studio/apps', desc: 'Manage no-code apps, active release versions, draft changes, and jump into designers.' },
-      { id: 'data-modeler', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 3, title: 'Data Modeler', route: '/studio/apps/loan/data', desc: 'Define logical entities, fields, validations, PII flags, masking patterns, and terminal states.' },
-      { id: 'process-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 4, title: 'Visual Process & AI Flow Builder', route: '/studio/apps/loan/process', desc: 'Design Temporal DAGs with automatic, human, AI agent HITL, branch, parallel, and SLA nodes.' },
-      { id: 'screen-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 5, title: 'Screen / Form Builder', route: '/studio/apps/loan/screens', desc: 'Compose dynamic forms bound to entity fields with sections, repeating tables, and conditional rules.' },
-      { id: 'access-matrix', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 6, title: 'Access & User Types Matrix', route: '/studio/apps/loan/security', desc: 'Configure custom App User Types, Record ABAC scopes, Field FLS grid, and Maker–Checker SoD.' },
-      { id: 'notification-rules', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 7, title: 'Notification Rules Designer', route: '/studio/apps/loan/notifications', desc: 'Event-triggered Email & MS Teams Adaptive Card templates with live FLS-masked preview.' },
-      { id: 'archival-policies', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 8, title: 'Archival Policies Designer', route: '/studio/apps/loan/archival', desc: 'Configure terminal states, retention duration, arch_* child scopes, legal hold, and cold tiering.' },
-      { id: 'dashboard-designer', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 9, title: 'Landing Dashboard Designer', route: '/studio/apps/loan/dashboards', desc: 'Compose role-tailored landing page widget layouts for Requestors, Makers, Checkers, and Admins.' },
-      { id: 'publish-pr', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 10, title: 'Publish Draft & Open GitHub PR', route: '/studio/apps/loan/publish', desc: 'Validate canonical logical_key metadata, scan for UUIDs/secrets, and open a tenant GitOps PR.' },
-      // mfe-workspace
-      { id: 'workspace-home', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 11, title: 'Role-Based Landing Dashboard', route: '/workspace/home', desc: 'Live KPI widgets, SLA aging charts, priority queues, and AI review alerts tailored by role.' },
-      { id: 'inbox', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 12, title: 'Queue & Inbox Workbench', route: '/workspace/inbox', desc: 'Unified tabs for My Tasks, Team Queues, AI Review, Raised by Me, Completed, and Archived.' },
-      { id: 'case-360', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 13, title: 'Dynamic Case 360° View', route: '/workspace/cases/CASE-9A38', desc: 'Live FLS-enforced form, AI Proposal HITL card, comments, attachments, legal hold, and timeline.' },
-      { id: 'archived-case', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 14, title: 'Archived Case (Read-Only)', route: '/workspace/archived/CASE-4F12', desc: 'Immutable read-only rendering from arch_* mirrors via original_release_id with Admin Restore.' },
-      { id: 'audit-explorer', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 15, title: 'Tenant Audit Explorer', route: '/workspace/audit', desc: 'Filterable append-only audit trail across all 8 categories with SHA-256 chain & CSV/JSON export.' },
-      // mfe-alm
-      { id: 'alm-repos', mfe: 'mfe-alm', group: 'ALM & Governance', num: 16, title: 'GitOps Repos & Release PRs', route: '/alm/repos', desc: 'One GitHub repo per tenant status, open release PRs, validate-app checks, and .wfp.zip tags.' },
-      { id: 'alm-diff', mfe: 'mfe-alm', group: 'ALM & Governance', num: 17, title: 'Dry-Run Diff & Risk Viewer', route: '/alm/diff/1.1.0', desc: 'Structural diff, breaking-schema blockers, FLS widening warnings, archival guards, and risk score.' },
-      { id: 'alm-bindings', mfe: 'mfe-alm', group: 'ALM & Governance', num: 18, title: 'Environment Bindings Editor', route: '/alm/bindings', desc: 'Map logical aliases to env-specific URLs, secret refs, LLM/MCP endpoints, and Teams webhooks.' },
-      { id: 'alm-changes', mfe: 'mfe-alm', group: 'ALM & Governance', num: 19, title: 'ServiceNow CHG & Rollback Tracker', route: '/alm/changes', desc: 'DEV→QA→UAT→PROD promotion status, CAB approvals, change windows, smoke tests, and rollback.' }
+      { id: 'studio-apps', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 2, title: 'Studio Apps Catalog', route: '/studio/apps', desc: 'Create apps, filter published vs draft releases, and jump directly into Studio designers.' },
+      { id: 'data-modeler', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 3, title: 'Data Modeler', route: '/studio/apps/loan/data', desc: 'Switch entities, add/remove fields, toggle Required/Indexed/PII flags, and edit terminal states.' },
+      { id: 'process-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 4, title: 'Visual Process & AI Flow Builder', route: '/studio/apps/loan/process', desc: 'Edit node properties, SLA timers, AI HITL modes, token/cost budgets, and validate the DAG.' },
+      { id: 'screen-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 5, title: 'Screen / Form Builder', route: '/studio/apps/loan/screens', desc: 'Add palette components, edit bindings & visibility expressions, reorder, or remove blocks.' },
+      { id: 'access-matrix', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 6, title: 'Access & User Types Matrix', route: '/studio/apps/loan/security', desc: 'Cycle Field FLS permissions (synced live to Case 360°), edit ABAC scopes, and toggle SoD mode.' },
+      { id: 'notification-rules', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 7, title: 'Notification Rules Designer', route: '/studio/apps/loan/notifications', desc: 'Edit Email & MS Teams Adaptive Card templates with real-time PII-masked variable preview.' },
+      { id: 'archival-policies', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 8, title: 'Archival Policies Designer', route: '/studio/apps/loan/archival', desc: 'Tune terminal states, retention days, child arch_* scopes, and run live archival dry-run sweeps.' },
+      { id: 'dashboard-designer', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 9, title: 'Landing Dashboard Designer', route: '/studio/apps/loan/dashboards', desc: 'Customize widgets per App User Type — reflected directly on Workspace Home.' },
+      { id: 'publish-pr', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 10, title: 'Publish Draft & Open GitHub PR', route: '/studio/apps/loan/publish', desc: 'Run live validation across your Studio edits and open a tracked Release PR in ALM.' },
+      { id: 'workspace-home', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 11, title: 'Role-Based Landing Dashboard', route: '/workspace/home', desc: 'Live KPIs derived from prototype cases, priority queue, and role-customized dashboard widgets.' },
+      { id: 'inbox', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 12, title: 'Queue & Inbox Workbench', route: '/workspace/inbox', desc: 'Create cases, search/filter queues, claim/release tasks, and open hot or archived cases.' },
+      { id: 'case-360', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 13, title: 'Dynamic Case 360° View', route: '/workspace/cases/:id', desc: 'Edit FLS-enforced fields, resolve AI proposals, post comments, toggle Legal Hold, test SoD & close.' },
+      { id: 'archived-case', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 14, title: 'Archived Case (Read-Only)', route: '/workspace/archived/:id', desc: 'Inspect immutable arch_* records via original_release_id and restore back to active tables.' },
+      { id: 'audit-explorer', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 15, title: 'Tenant Audit Explorer', route: '/workspace/audit', desc: 'Live event stream recorded from your actions, category filters, JSON drawer & CSV/JSON download.' },
+      { id: 'alm-repos', mfe: 'mfe-alm', group: 'ALM & Governance', num: 16, title: 'GitOps Repos & Release PRs', route: '/alm/repos', desc: 'Track tenant GitOps repo sync, open PRs (incl. ones you publish), and package signed .wfp.zip.' },
+      { id: 'alm-diff', mfe: 'mfe-alm', group: 'ALM & Governance', num: 17, title: 'Dry-Run Diff & Risk Viewer', route: '/alm/diff', desc: 'Live structural diff computed from your Data Modeler, FLS Matrix & Archival Policy changes.' },
+      { id: 'alm-bindings', mfe: 'mfe-alm', group: 'ALM & Governance', num: 18, title: 'Environment Bindings Editor', route: '/alm/bindings', desc: 'Edit and add DEV/QA/UAT/PROD logical alias bindings (zero raw secrets stored).' },
+      { id: 'alm-changes', mfe: 'mfe-alm', group: 'ALM & Governance', num: 19, title: 'ServiceNow CHG & Rollback Tracker', route: '/alm/changes', desc: 'Create & CAB-approve CHGs, simulate smoke-test failure auto-rollback, and one-click rollback.' }
     ];
 
-    const state = {
-      screenId: 'process-builder',
-      persona: 'maker',
-      selectedNode: 'ai_credit',
-      flsMatrix: {
-        'field:loan_app.requested_amount': { requestor: 'EDITABLE', maker: 'READ_ONLY', checker: 'READ_ONLY', auditor: 'READ_ONLY' },
-        'field:loan_app.tax_pan_number': { requestor: 'EDITABLE', maker: 'MASKED', checker: 'READ_ONLY', auditor: 'MASKED' },
-        'field:loan_app.internal_risk_note': { requestor: 'HIDDEN', maker: 'EDITABLE', checker: 'READ_ONLY', auditor: 'READ_ONLY' },
-        'field:loan_app.credit_limit': { requestor: 'HIDDEN', maker: 'READ_ONLY', checker: 'EDITABLE', auditor: 'READ_ONLY' },
-        'field:loan_app.checker_override': { requestor: 'HIDDEN', maker: 'HIDDEN', checker: 'EDITABLE', auditor: 'READ_ONLY' }
-      },
-      inboxTab: 'my_tasks',
-      envTab: 'PROD',
-      notifChannel: 'TEAMS',
-      archDays: 90,
-      archColdDays: 730,
-      archStates: { APPROVED: true, REJECTED: true, CLOSED: true, CANCELLED: false },
-      archScopes: { workItems: true, entityRecords: true, caseComments: true, attachments: true, notificationLogs: true },
-      legalHold: false,
-      aiDecision: null
-    };
+    function initialState() {
+      return {
+        screenId: 'process-builder',
+        tenant: 'Acme FinServ (tenant:acme-in)',
+        persona: 'maker',
+        envTab: 'UAT',
+        appFilter: 'ALL',
+        apps: [
+          { key: 'app:loan_origination', name: 'SME Loan Origination', ver: 'v1.2.0', status: 'DRAFT', summary: '4 entities · 1 AI HITL · 1 archival rule' },
+          { key: 'app:vendor_kyc', name: 'Vendor Onboarding', ver: 'v2.0.1', status: 'PUBLISHED', summary: '6 entities · 2 auto steps · 180d arch_*' },
+          { key: 'app:access_req', name: 'IT Access Requests', ver: 'v1.0.0', status: 'PUBLISHED', summary: '2 entities · Maker–Checker · 365d arch_*' }
+        ],
+        selectedEntity: 'entity:loan_app',
+        entities: {
+          'entity:loan_app': {
+            name: 'Loan Application', storage: 'JSONB_RLS', schemaVer: 3,
+            terminalStates: ['APPROVED', 'REJECTED', 'CLOSED', 'CANCELLED'],
+            fields: [
+              { key: 'field:loan_app.requested_amount', type: 'MONEY', required: true, indexed: true, pii: false, mask: '' },
+              { key: 'field:loan_app.tax_pan_number', type: 'STRING', required: true, indexed: false, pii: true, mask: 'XXXX-{{last4}}' },
+              { key: 'field:loan_app.applicant_email', type: 'STRING', required: true, indexed: true, pii: true, mask: 'm***@domain' },
+              { key: 'field:loan_app.business_sector', type: 'ENUM', required: true, indexed: true, pii: false, mask: '' },
+              { key: 'field:loan_app.internal_risk_note', type: 'TEXT', required: false, indexed: false, pii: false, mask: '' },
+              { key: 'field:loan_app.credit_limit', type: 'MONEY', required: false, indexed: false, pii: false, mask: '' }
+            ]
+          },
+          'entity:company': {
+            name: 'Applicant Company', storage: 'JSONB_RLS', schemaVer: 2,
+            terminalStates: ['VERIFIED', 'REJECTED', 'CLOSED'],
+            fields: [
+              { key: 'field:company.legal_name', type: 'STRING', required: true, indexed: true, pii: false, mask: '' },
+              { key: 'field:company.registration_no', type: 'STRING', required: true, indexed: true, pii: false, mask: '' },
+              { key: 'field:company.annual_turnover', type: 'MONEY', required: true, indexed: false, pii: false, mask: '' }
+            ]
+          },
+          'entity:collateral': {
+            name: 'Collateral Item', storage: 'JSONB_RLS', schemaVer: 1,
+            terminalStates: ['RELEASED', 'LIQUIDATED', 'CLOSED'],
+            fields: [
+              { key: 'field:collateral.asset_type', type: 'ENUM', required: true, indexed: true, pii: false, mask: '' },
+              { key: 'field:collateral.valuation_amt', type: 'MONEY', required: true, indexed: false, pii: false, mask: '' }
+            ]
+          },
+          'entity:decision': {
+            name: 'Credit Decision', storage: 'JSONB_RLS', schemaVer: 1,
+            terminalStates: ['FINALIZED', 'CLOSED'],
+            fields: [
+              { key: 'field:decision.outcome', type: 'ENUM', required: true, indexed: true, pii: false, mask: '' },
+              { key: 'field:decision.rationale', type: 'TEXT', required: true, indexed: false, pii: false, mask: '' }
+            ]
+          }
+        },
+        selectedNode: 'ai_credit',
+        nodes: [
+          { id: 'start', type: 'TRIGGER', label: 'Case Intake', queue: 'case-tq', group: 'system', slaHours: 0, badge: 'badge-mut', detail: 'Triggered on Loan Application submit (idempotency_key protected). Emits CASE_CREATED outbox event.' },
+          { id: 'auto_score', type: 'AUTOMATIC', label: 'Pre-Screen Score', queue: 'auto-tq', group: 'worker-auto', slaHours: 0, badge: 'badge-pri', detail: 'Handler: SCORE_CHECK · Retries: 3 (exp backoff 2s→60s) · Sets riskBand & autoEligible.' },
+          { id: 'ai_credit', type: 'AGENTIC', label: 'AI Credit Assessment', queue: 'agentic-tq', group: 'worker-agentic', slaHours: 1, badge: 'badge-warn', hitlMode: 'CONFIDENCE_GATED', threshold: 0.85, maxTokens: 8000, maxCost: 0.50, tools: 'case.read, credit.lookup_score', detail: 'Evaluates cash flow, bank statements & credit band via policy-checked MCP tools.' },
+          { id: 'maker', type: 'HUMAN', label: 'Maker Verification', queue: 'case-tq', group: 'team:credit', slaHours: 24, badge: 'badge-mut', detail: 'Screen: screen:maker_verify · Escalates to team:credit_leads on SLA breach.' },
+          { id: 'checker', type: 'HUMAN', label: 'Checker Approval', queue: 'case-tq', group: 'team:checkers', slaHours: 12, badge: 'badge-mut', detail: 'SoD Rule: sod:loan_maker_checker enforced against prior Maker actor.' },
+          { id: 'branch', type: 'BRANCH', label: 'Decision Gate', queue: 'case-tq', group: 'engine', slaHours: 0, badge: 'badge-pri', detail: 'SafeExpressionEvaluator: outcome == "APPROVED" → Approved END; else Rejected END.' },
+          { id: 'end_ok', type: 'END', label: 'Closed — Approved', queue: '—', group: '—', slaHours: 0, badge: 'badge-ok', detail: 'Marks workflow_status=CLOSED, sets closed_at, triggers alerts & starts archival clock.' }
+        ],
+        dslValidationMsg: 'DAG Valid ✓ · 7 nodes · 0 cycles · 1 reachable END',
+        formBlocks: [
+          { id: 'b1', label: 'Requested Amount', kind: 'Money Input', binding: 'field:loan_app.requested_amount', visibleWhen: 'true', required: true },
+          { id: 'b2', label: 'Tax PAN Number', kind: 'Masked PII Field', binding: 'field:loan_app.tax_pan_number', visibleWhen: 'true', required: true },
+          { id: 'b3', label: 'Business Sector', kind: 'Dropdown / Lookup', binding: 'field:loan_app.business_sector', visibleWhen: 'amount > 50000', required: true },
+          { id: 'b4', label: 'AI Proposal Card', kind: 'AI Proposal Card', binding: 'ai:credit_assessment', visibleWhen: 'true', required: false }
+        ],
+        selectedBlockId: 'b2',
+        initialFlsSnapshot: null,
+        flsMatrix: {
+          'field:loan_app.requested_amount': { requestor: 'EDITABLE', maker: 'READ_ONLY', checker: 'READ_ONLY', auditor: 'READ_ONLY' },
+          'field:loan_app.tax_pan_number': { requestor: 'EDITABLE', maker: 'MASKED', checker: 'READ_ONLY', auditor: 'MASKED' },
+          'field:loan_app.internal_risk_note': { requestor: 'HIDDEN', maker: 'EDITABLE', checker: 'READ_ONLY', auditor: 'READ_ONLY' },
+          'field:loan_app.credit_limit': { requestor: 'HIDDEN', maker: 'READ_ONLY', checker: 'EDITABLE', auditor: 'READ_ONLY' },
+          'field:loan_app.checker_override': { requestor: 'HIDDEN', maker: 'HIDDEN', checker: 'EDITABLE', auditor: 'READ_ONLY' }
+        },
+        abacScopes: { requestor: 'SELF_OWNED', maker: 'QUEUE_MEMBER', checker: 'ORG_UNIT', auditor: 'TENANT_ALL_READ_ONLY' },
+        sodMode: 'HARD_BLOCK',
+        notifEvent: 'CASE_CLOSED',
+        notifChannel: 'TEAMS',
+        notifSubject: 'Loan {{caseNumber}} is {{status}}',
+        notifBody: 'Case {{caseNumber}} (PAN: {{tax_pan_number}}) reached state {{status}} for amount {{requested_amount}}.',
+        notifMaskPii: true,
+        archDays: 90,
+        archColdDays: 730,
+        archStates: { APPROVED: true, REJECTED: true, CLOSED: true, CANCELLED: false },
+        archScopes: { workItems: true, entityRecords: true, caseComments: true, attachments: true, notificationLogs: true },
+        lastSweepSummary: null,
+        dashboardRole: 'checker',
+        dashboardWidgets: {
+          checker: ['KPI · Pending Approvals', 'KPI · SLA Breaches', 'Bar · Queue Volume by Stage', 'Card · AI Review Queue'],
+          maker: ['KPI · My Assigned Tasks', 'KPI · AI Drafts Ready', 'Bar · Queue Volume by Stage'],
+          requestor: ['KPI · Raised by Me', 'KPI · Recently Closed'],
+          auditor: ['KPI · Archived Cases', 'KPI · Security Blocks', 'Bar · Audit Events by Category']
+        },
+        inboxTab: 'my_tasks',
+        inboxSearch: '',
+        activeCaseId: 'CASE-9A38',
+        cases: [
+          {
+            id: 'CASE-9A38', title: 'Acme SME Loan', status: 'IN_REVIEW', stage: 'Maker Verification',
+            owner: 'requestor', assignee: 'maker', group: 'team:credit', priority: 'HIGH', dueText: 'Due in 6h',
+            createdDaysAgo: 2, closedDaysAgo: null, archived: false, legalHold: false, release: 'v1.2.0',
+            makerCompletedBy: null, aiReview: true, aiDecision: null, aiConfidence: 92, aiRisk: 'LOW',
+            data: { requested_amount: '75000', tax_pan_number: 'ABCDE1234F', internal_risk_note: 'Stable Q4 cash flow', credit_limit: '70000', checker_override: '' },
+            comments: [{ author: 'requestor@acme.local', text: 'Uploaded Q4 bank statements.', time: '2h ago' }],
+            attachments: [{ name: 'bank_stmt_q4.pdf', size: '412 KB' }]
+          },
+          {
+            id: 'CASE-9A41', title: 'Nova Retail Credit Line', status: 'PENDING_CHECKER', stage: 'Checker Approval',
+            owner: 'requestor', assignee: null, group: 'team:checkers', priority: 'HIGH', dueText: 'Due in 2h',
+            createdDaysAgo: 3, closedDaysAgo: null, archived: false, legalHold: false, release: 'v1.2.0',
+            makerCompletedBy: 'maker', aiReview: false, aiDecision: 'ACCEPTED', aiConfidence: 88, aiRisk: 'LOW',
+            data: { requested_amount: '140000', tax_pan_number: 'PQRST9876K', internal_risk_note: 'Verified KYC + collateral', credit_limit: '125000', checker_override: '' },
+            comments: [{ author: 'maker@acme.local', text: 'Verified docs — escalating to Checker (SoD locked).', time: '1h ago' }],
+            attachments: [{ name: 'kyc_bundle.pdf', size: '1.2 MB' }]
+          },
+          {
+            id: 'CASE-8B20', title: 'Summit Logistics Working Cap', status: 'APPROVED', stage: 'Closed',
+            owner: 'requestor', assignee: null, group: 'team:credit', priority: 'MEDIUM', dueText: 'Closed 120d ago',
+            createdDaysAgo: 125, closedDaysAgo: 120, archived: false, legalHold: false, release: 'v1.1.0',
+            makerCompletedBy: 'maker', aiReview: false, aiDecision: 'ACCEPTED', aiConfidence: 95, aiRisk: 'LOW',
+            data: { requested_amount: '50000', tax_pan_number: 'LMNOP4321Z', internal_risk_note: 'Approved clean', credit_limit: '50000', checker_override: '' },
+            comments: [{ author: 'checker@acme.local', text: 'Approved & disbursed.', time: '120d ago' }],
+            attachments: [{ name: 'approval_letter.pdf', size: '198 KB' }]
+          },
+          {
+            id: 'CASE-4F12', title: 'Orbit Textiles Term Loan', status: 'APPROVED', stage: 'Archived',
+            owner: 'requestor', assignee: null, group: 'team:credit', priority: 'LOW', dueText: 'Archived 18d ago',
+            createdDaysAgo: 150, closedDaysAgo: 138, archived: true, legalHold: false, release: 'v1.0.0',
+            archivePolicy: 'archival:loan_app_closed', archivedAt: '2026-12-10T02:30Z',
+            makerCompletedBy: 'maker', aiReview: false, aiDecision: 'ACCEPTED', aiConfidence: 91, aiRisk: 'LOW',
+            data: { requested_amount: '95000', tax_pan_number: 'WXYZQ5678H', internal_risk_note: 'Archived read-only record', credit_limit: '95000', checker_override: '' },
+            comments: [{ author: 'checker@acme.local', text: 'Final approval complete.', time: '138d ago' }],
+            attachments: [{ name: 'executed_agreement.pdf', size: '845 KB' }]
+          }
+        ],
+        auditFilter: 'ALL',
+        auditSearch: '',
+        expandedAuditId: null,
+        auditLog: [
+          { id: 'aud-1', time: '10:02:14Z', cat: 'RELEASE', event: 'PROMOTION_DEPLOYED', actor: 'release-mgr@acme.local', hash: '91ab…e402', details: { env: 'UAT', version: 'v1.2.0', pkgSha: '9f4c…e21a' } },
+          { id: 'aud-2', time: '09:58:03Z', cat: 'AGENT', event: 'CONFIDENCE_GATED', actor: 'llm:credit_model', hash: '4d22…81f0', details: { caseId: 'CASE-9A38', confidence: 0.92, tokens: 1240, costUsd: 0.02 } },
+          { id: 'aud-3', time: '09:41:27Z', cat: 'SECURITY', event: 'SOD_VIOLATION_BLOCKED', actor: 'maker@acme.local', hash: 'c019…33a1', details: { caseId: 'CASE-9A41', node: 'checker', mode: 'HARD_BLOCK' } },
+          { id: 'aud-4', time: '02:30:08Z', cat: 'ARCHIVAL', event: 'ARCHIVAL_RUN_COMPLETED', actor: 'archival-engine', hash: '7f99…0bc4', details: { policy: 'archival:loan_app_closed', archived: 1, skippedLegalHold: 0 } }
+        ],
+        prs: [
+          { id: 142, app: 'app:loan_origination', version: 'v1.2.0', branch: 'release/loan-v1.2.0', status: 'OPEN', checks: 'PASS', pkgSha: '9f4c…e21a', packaged: true }
+        ],
+        envTab: 'PROD',
+        bindings: {
+          DEV: [
+            { alias: 'llm:credit_model', type: 'LLM_MODEL', value: 'mock://local/credit-v1' },
+            { alias: 'teams:credit', type: 'TEAMS_WEBHOOK', value: 'stub://teams/credit-dev' },
+            { alias: 'secret:core_bank_api', type: 'SECRET_REF', value: 'env://DEV_CORE_BANK_TOKEN' }
+          ],
+          QA: [
+            { alias: 'llm:credit_model', type: 'LLM_MODEL', value: 'vault://qa/llm/gemini' },
+            { alias: 'teams:credit', type: 'TEAMS_WEBHOOK', value: 'vault://qa/teams/credit' },
+            { alias: 'secret:core_bank_api', type: 'SECRET_REF', value: 'vault://qa/bank/token' }
+          ],
+          UAT: [
+            { alias: 'llm:credit_model', type: 'LLM_MODEL', value: 'vault://uat/llm/gemini' },
+            { alias: 'teams:credit', type: 'TEAMS_WEBHOOK', value: 'vault://uat/teams/credit' },
+            { alias: 'secret:core_bank_api', type: 'SECRET_REF', value: 'vault://uat/bank/token' }
+          ],
+          PROD: [
+            { alias: 'llm:credit_model', type: 'LLM_MODEL', value: 'vault://prod/llm/gemini-pro' },
+            { alias: 'teams:credit', type: 'TEAMS_WEBHOOK', value: 'vault://prod/teams/credit-desk' },
+            { alias: 'secret:core_bank_api', type: 'SECRET_REF', value: 'vault://prod/bank/token' }
+          ]
+        },
+        envActiveVersions: { DEV: 'v1.2.0', QA: 'v1.2.0', UAT: 'v1.2.0', PROD: 'v1.1.0' },
+        prevProdVersion: 'v1.0.0',
+        simulateSmokeFail: false,
+        changes: [
+          { chg: 'CHG0010042', type: 'NORMAL', version: 'v1.2.0', target: 'PROD', status: 'PENDING_CAB', approvedBy: null, window: 'Active (next 90m)' }
+        ],
+        deployments: [
+          { time: 'Yesterday', env: 'PROD', version: 'v1.1.0', action: 'DEPLOY', status: 'SUCCEEDED', chg: 'CHG0010019' },
+          { time: 'Last week', env: 'PROD', version: 'v1.0.0', action: 'DEPLOY', status: 'SUCCEEDED', chg: 'CHG0009984' }
+        ],
+        initialFieldCount: 6,
+        studioChanges: []
+      };
+    }
 
-    const NODE_INFO = {
-      start: { type: 'TRIGGER', label: 'Case Intake', queue: 'case-tq', detail: 'Triggered on Loan Application submit (idempotency_key protected). Emits CASE_CREATED outbox event.' },
-      auto_score: { type: 'AUTOMATIC', label: 'Pre-Screen Score', queue: 'auto-tq', detail: 'Handler: SCORE_CHECK · Retries: 3 (exp backoff 2s→60s) · Sets riskBand & autoEligible variables.' },
-      ai_credit: { type: 'AGENTIC (HITL)', label: 'AI Credit Assessment', queue: 'agentic-tq', detail: 'Mode: CONFIDENCE_GATED (threshold 0.85) · Model: llm:credit_model · MCP allowlist: [case.read, credit.lookup_score] · Budget: 4 steps, 8k tokens, $0.50 max.' },
-      maker: { type: 'HUMAN', label: 'Maker Verification', queue: 'case-tq', detail: 'Group: team:credit · Screen: screen:maker_verify · SLA: 24h (escalate team:credit_leads).' },
-      checker: { type: 'HUMAN', label: 'Checker Approval', queue: 'case-tq', detail: 'Group: team:checkers · SoD Rule: sod:loan_maker_checker (HARD_BLOCK if same user as Maker) · SLA: 12h.' },
-      branch: { type: 'BRANCH', label: 'Decision Gate', queue: 'case-tq', detail: 'SafeExpressionEvaluator: outcome == "APPROVED" → Approved END; else → Rejected END.' },
-      end_ok: { type: 'END', label: 'Closed — Approved', queue: '—', detail: 'Marks workflow_status=CLOSED, sets closed_at, triggers CASE_CLOSED Email/Teams alert & starts archival clock.' }
-    };
+    let state = initialState();
+    state.initialFlsSnapshot = JSON.stringify(state.flsMatrix);
+
+    const FLS_RANK = { HIDDEN: 0, MASKED: 1, READ_ONLY: 2, EDITABLE: 3 };
+
+    function logAudit(cat, event, actor, details) {
+      const id = 'aud-' + (state.auditLog.length + 1);
+      const randHex = () => Math.floor(Math.random() * 65535).toString(16).padStart(4, '0');
+      const now = new Date().toISOString().slice(11, 19) + 'Z';
+      state.auditLog.unshift({ id, time: now, cat, event, actor, hash: `${randHex()}…${randHex()}`, details });
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function maskVal(v) {
+      const s = String(v ?? '');
+      return s.length <= 4 ? 'XXXX' : 'XXXX-' + s.slice(-4);
+    }
+
+    function computeDiff() {
+      const items = [];
+      const blockers = [];
+      const secWarnings = [];
+      const archWarnings = [];
+      let risk = 5;
+
+      const loanEntity = state.entities['entity:loan_app'];
+      if (loanEntity.fields.length > state.initialFieldCount) {
+        const added = loanEntity.fields.slice(state.initialFieldCount);
+        added.forEach(f => { items.push({ key: f.key, kind: 'ADDED', msg: `Field added (${f.type})`, cls: 'badge-ok' }); risk += 4; });
+      }
+      if (loanEntity.fields.length < state.initialFieldCount) {
+        items.push({ key: 'entity:loan_app', kind: 'BREAKING', msg: 'Field removed from schema', cls: 'badge-err' });
+        blockers.push('Breaking schema change: field removed from entity:loan_app');
+        risk += 30;
+      }
+
+      const prevFls = JSON.parse(state.initialFlsSnapshot);
+      for (const [field, roles] of Object.entries(state.flsMatrix)) {
+        for (const [role, perm] of Object.entries(roles)) {
+          const oldP = prevFls[field]?.[role];
+          if (oldP && oldP !== perm) {
+            const widened = FLS_RANK[perm] > FLS_RANK[oldP];
+            const msg = `${role}: ${oldP} → ${perm}`;
+            items.push({ key: `${role}|${field}`, kind: widened ? 'FLS WIDENING' : 'MODIFIED', msg, cls: widened ? 'badge-warn' : 'badge-mut' });
+            if (widened) { secWarnings.push(`FLS widening on ${field} for ${role} (${oldP} → ${perm})`); risk += 15; }
+          }
+        }
+      }
+
+      const activeStates = Object.entries(state.archStates).filter(([,v]) => v).map(([k]) => k);
+      for (const st of activeStates) {
+        if (!loanEntity.terminalStates.includes(st)) {
+          blockers.push(`Archival policy includes non-terminal state '${st}'`);
+          archWarnings.push(`Non-terminal state '${st}' blocked`);
+          risk += 25;
+        }
+      }
+      if (state.archDays !== 90) {
+        items.push({ key: 'archival:loan_app_closed', kind: 'MODIFIED', msg: `Retention updated: 90d → ${state.archDays}d`, cls: 'badge-mut' });
+        risk += 5;
+      }
+      if (!activeStates.length) blockers.push('Archival policy must select at least one terminal state');
+
+      return { items, blockers, secWarnings, archWarnings, risk: Math.min(100, risk) };
+    }
+
+    function flsClass(p) {
+      return { EDITABLE: 'badge-ok', READ_ONLY: 'badge-mut', MASKED: 'badge-warn', HIDDEN: 'badge-err' }[p] || 'badge-mut';
     }
 
     function renderNav(filter = '') {
@@ -218,24 +422,19 @@
       el.innerHTML = Object.entries(groups).map(([g, list]) => `
         <div class="space-y-1">
           <div class="px-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] flex justify-between">
-            <span>${escapeHtml(g)}</span>
-            <span class="font-mono">${list.length}</span>
+            <span>${esc(g)}</span><span class="font-mono">${list.length}</span>
           </div>
           ${list.map(s => `
-            <button data-screen="${s.id}" type="button" class="nav-item w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-center gap-2 ${s.id === state.screenId ? 'active' : 'text-[var(--foreground)]'}">
-              <span class="w-5 h-5 rounded bg-[var(--content)] border border-[var(--border)] font-mono text-[11px] flex items-center justify-center shrink-0">${s.num}</span>
-              <span class="truncate">${escapeHtml(s.title)}</span>
+            <button data-screen="${s.id}" type="button" class="nav-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-2 ${s.id === state.screenId ? 'active' : 'text-[var(--foreground)]'}">
+              <span class="w-5 h-5 rounded bg-[var(--content)] border border-[var(--border)] font-mono text-xs flex items-center justify-center shrink-0">${s.num}</span>
+              <span class="truncate">${esc(s.title)}</span>
             </button>
           `).join('')}
         </div>
       `).join('') || '<div class="text-xs text-[var(--muted-foreground)] px-2">No matching screens</div>';
 
       el.querySelectorAll('[data-screen]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.screenId = btn.dataset.screen;
-          closeDrawer();
-          render();
-        });
+        btn.addEventListener('click', () => { state.screenId = btn.dataset.screen; closeDrawer(); render(); });
       });
     }
 
@@ -244,341 +443,311 @@
       const idx = SCREENS.indexOf(screen);
       document.getElementById('topbar-breadcrumb').textContent = `${screen.mfe} / ${screen.title}`;
       document.getElementById('meta-mfe').textContent = screen.mfe;
-      document.getElementById('meta-route').textContent = screen.route;
+      document.getElementById('meta-route').textContent = screen.route.replace(':id', state.activeCaseId);
       document.getElementById('meta-index').textContent = `${idx + 1} / ${SCREENS.length}`;
       document.getElementById('meta-title').textContent = screen.title;
       document.getElementById('meta-desc').textContent = screen.desc;
+      document.getElementById('live-audit-chip').textContent = `${state.auditLog.length} audit events`;
       document.getElementById('prev-screen').disabled = idx === 0;
       document.getElementById('next-screen').disabled = idx === SCREENS.length - 1;
       document.getElementById('persona-select').value = state.persona;
       document.getElementById('env-pill').textContent = state.envTab;
-
       renderNav(document.getElementById('screen-search').value);
-      const stage = document.getElementById('screen-stage');
-      stage.innerHTML = (RENDERERS[screen.id] || (() => ''))();
-      wireStageEvents();
+      document.getElementById('screen-stage').innerHTML = (RENDERERS[screen.id] || (() => ''))();
+      wireStage();
     }
 
-    const flsClass = p => ({
-      EDITABLE: 'badge-ok',
-      READ_ONLY: 'badge-mut',
-      MASKED: 'badge-warn',
-      HIDDEN: 'badge-err'
-    }[p] || 'badge-mut');
-
     const RENDERERS = {
-      // 1. Login & Tenant Switcher
+      // 1. Login
       'login': () => `
         <div class="grid md:grid-cols-12 gap-5 items-stretch">
-          <div class="md:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="md:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div class="space-y-2">
               <span class="text-xs font-mono px-2.5 py-1 rounded-full badge-pri">Keycloak 26 · OIDC + PKCE</span>
-              <h2 class="text-2xl font-bold tracking-tight pt-2">Sign in to VerveOps</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">Single Sign-On establishes your tenant UUID, IdP groups, and App User Types — never passed from client headers.</p>
+              <h2 class="text-2xl font-bold tracking-tight pt-1">Sign in to VerveOps</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Choose a tenant, environment, and demo persona below — changes persist live across all 19 screens.</p>
             </div>
             <div class="grid sm:grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1">
-                <span class="font-medium text-[var(--muted-foreground)]">Organization / Tenant</span>
-                <select class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-                  <option>Acme FinServ (tenant:acme-in)</option>
-                  <option>Apex Logistics (tenant:apex-ops)</option>
+              <label class="space-y-1"><span class="font-medium text-[var(--muted-foreground)]">Tenant</span>
+                <select id="login-tenant" class="field-input">
+                  <option ${state.tenant.includes('acme')?'selected':''}>Acme FinServ (tenant:acme-in)</option>
+                  <option ${state.tenant.includes('apex')?'selected':''}>Apex Logistics (tenant:apex-ops)</option>
                 </select>
               </label>
-              <label class="space-y-1">
-                <span class="font-medium text-[var(--muted-foreground)]">Environment</span>
-                <select id="login-env" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-                  <option>DEV</option><option>QA</option><option selected>UAT</option><option>PROD</option>
+              <label class="space-y-1"><span class="font-medium text-[var(--muted-foreground)]">Environment</span>
+                <select id="login-env" class="field-input">
+                  ${['DEV','QA','UAT','PROD'].map(e => `<option ${state.envTab===e?'selected':''}>${e}</option>`).join('')}
                 </select>
               </label>
             </div>
-            <div class="space-y-2.5">
-              <button data-goto="workspace-home" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">Continue with Enterprise SSO (OIDC)</button>
-              <button data-goto="studio-apps" class="w-full py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-semibold">Open Studio as Designer / BA</button>
+            <div class="flex flex-wrap gap-2">
+              <button id="login-go-ws" class="btn-pri flex-1 py-2.5">Enter Workspace (${esc(state.persona)})</button>
+              <button id="login-go-studio" class="btn-sec py-2.5">Open Studio</button>
             </div>
           </div>
-          <div class="md:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Demo Realm Users (verveops-realm.json)</div>
-            <div class="space-y-2 text-xs">
-              ${[
-                ['designer@acme.local', 'role:designer', 'Studio + GitOps PRs'],
-                ['requestor@acme.local', 'role:requestor', 'Submit & track own cases'],
-                ['maker@acme.local', 'role:maker', 'Verify docs & AI review'],
-                ['checker@acme.local', 'role:checker', 'Approve (SoD enforced)'],
-                ['auditor@acme.local', 'role:auditor', 'Read-only + audit export']
-              ].map(([e, r, d]) => `
-                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
-                  <div>
-                    <div class="font-mono font-medium">${e}</div>
-                    <div class="text-[var(--muted-foreground)]">${d}</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded badge-mut font-mono shrink-0">${r}</span>
-                </div>
-              `).join('')}
-            </div>
+          <div class="md:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-2.5 text-xs">
+            <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Switch Demo Persona</div>
+            ${[
+              ['designer', 'designer@acme.local', 'Studio + GitOps PRs'],
+              ['requestor', 'requestor@acme.local', 'Submit & track own cases'],
+              ['maker', 'maker@acme.local', 'Verify docs & AI review'],
+              ['checker', 'checker@acme.local', 'Approve (SoD enforced)'],
+              ['auditor', 'auditor@acme.local', 'Read-only + audit export']
+            ].map(([p, e, d]) => `
+              <button type="button" data-pick-persona="${p}" class="w-full text-left p-2.5 rounded-lg border flex items-center justify-between gap-2 ${state.persona===p?'badge-pri':'bg-[var(--content)] border-[var(--border)]'}">
+                <div><div class="font-mono font-semibold">${e}</div><div class="opacity-80">${d}</div></div>
+                <span class="font-mono">role:${p}</span>
+              </button>
+            `).join('')}
           </div>
         </div>
       `,
 
       // 2. Studio Apps Catalog
-      'studio-apps': () => `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1.5 rounded-full badge-pri font-medium">All Apps (3)</span>
-              <span class="px-3 py-1.5 rounded-full badge-mut">Published (2)</span>
-              <span class="px-3 py-1.5 rounded-full badge-mut">Draft Changes (1)</span>
-            </div>
-            <button data-toast="New App wizard opened" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">+ New Application</button>
-          </div>
-          <div class="grid md:grid-cols-3 gap-4">
-            ${[
-              ['SME Loan Origination', 'app:loan_origination', 'v1.2.0', 'Draft v1.3', '4 entities · 1 AI HITL · 1 archival rule', 'badge-warn', 'process-builder'],
-              ['Vendor Onboarding', 'app:vendor_kyc', 'v2.0.1', 'In Sync', '6 entities · 2 auto steps · 180d arch_*', 'badge-ok', 'data-modeler'],
-              ['IT Access Requests', 'app:access_req', 'v1.0.0', 'In Sync', '2 entities · Maker–Checker · 365d arch_*', 'badge-ok', 'access-matrix']
-            ].map(([name, key, ver, st, meta, cls, goto]) => `
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="font-bold text-base">${name}</div>
-                    <span class="text-xs px-2 py-0.5 rounded-full ${cls} shrink-0">${st}</span>
-                  </div>
-                  <div class="text-xs font-mono text-[var(--muted-foreground)]">${key} · ${ver}</div>
-                  <p class="text-xs text-[var(--muted-foreground)]">${meta}</p>
-                </div>
-                <div class="flex gap-2 pt-2 border-t border-[var(--border)]">
-                  <button data-goto="${goto}" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Open Studio</button>
-                  <button data-goto="publish-pr" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">Publish</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `,
-
-      // 3. Data Modeler
-      'data-modeler': () => `
-        <div class="grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Entities</span>
-              <button data-toast="Entity modal opened" class="text-xs font-semibold text-[var(--primary)]">+ Add</button>
-            </div>
-            ${[
-              ['Loan Application', 'entity:loan_app', '7 fields', true],
-              ['Applicant Company', 'entity:company', '5 fields', false],
-              ['Collateral Item', 'entity:collateral', '4 fields', false],
-              ['Credit Decision', 'entity:decision', '4 fields', false]
-            ].map(([n, k, c, active]) => `
-              <div class="p-2.5 rounded-xl border text-xs ${active ? 'badge-pri' : 'bg-[var(--content)] border-[var(--border)]'}">
-                <div class="font-semibold">${n}</div>
-                <div class="font-mono opacity-80">${k} · ${c}</div>
-              </div>
-            `).join('')}
-          </div>
-          <div class="lg:col-span-9 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h2 class="font-bold text-base">Loan Application</h2>
-                  <span class="text-xs font-mono px-2 py-0.5 rounded badge-mut">JSONB_RLS</span>
-                  <span class="text-xs font-mono px-2 py-0.5 rounded badge-ok">schema v3</span>
-                </div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap items-center gap-1.5">
-                  Terminal states:
-                  <span class="px-2 py-0.5 rounded badge-mut font-mono">APPROVED</span>
-                  <span class="px-2 py-0.5 rounded badge-mut font-mono">REJECTED</span>
-                  <span class="px-2 py-0.5 rounded badge-mut font-mono">CLOSED</span>
-                  <span class="px-2 py-0.5 rounded badge-mut font-mono">CANCELLED</span>
-                </div>
-              </div>
-              <button data-toast="Field definition added" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">+ Add Field</button>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                    <th class="py-2 pr-3">Logical Key</th>
-                    <th class="py-2 px-3">Type</th>
-                    <th class="py-2 px-3">Required</th>
-                    <th class="py-2 px-3">Indexed</th>
-                    <th class="py-2 px-3">PII / Mask</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[var(--border)]">
-                  ${[
-                    ['field:loan_app.requested_amount', 'MONEY', 'Yes', 'Yes', '—'],
-                    ['field:loan_app.tax_pan_number', 'STRING', 'Yes', 'No', 'PII · XXXX-{{last4}}'],
-                    ['field:loan_app.applicant_email', 'STRING', 'Yes', 'Yes', 'PII · m***@domain'],
-                    ['field:loan_app.business_sector', 'ENUM', 'Yes', 'Yes', '—'],
-                    ['field:loan_app.internal_risk_note', 'TEXT', 'No', 'No', '—'],
-                    ['field:loan_app.credit_limit', 'MONEY', 'No', 'No', '—'],
-                    ['field:loan_app.kyc_bundle_doc', 'ATTACHMENT_REF', 'Yes', 'No', '—']
-                  ].map(([k, t, r, i, p]) => `
-                    <tr>
-                      <td class="py-2.5 pr-3 font-mono font-medium">${k}</td>
-                      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded badge-mut font-mono">${t}</span></td>
-                      <td class="py-2.5 px-3">${r === 'Yes' ? '<span class="badge-ok px-2 py-0.5 rounded">Required</span>' : 'Optional'}</td>
-                      <td class="py-2.5 px-3">${i}</td>
-                      <td class="py-2.5 px-3">${p.startsWith('PII') ? `<span class="badge-warn px-2 py-0.5 rounded font-mono">${p}</span>` : p}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      `,
-
-      // 4. Visual Process & AI Flow Builder
-      'process-builder': () => {
-        const info = NODE_INFO[state.selectedNode] || NODE_INFO.ai_credit;
-        const nodes = [
-          ['start', 'TRIGGER', 'Case Intake', 'badge-mut'],
-          ['auto_score', 'AUTOMATIC', 'Pre-Screen Score', 'badge-pri'],
-          ['ai_credit', 'AGENTIC HITL', 'AI Credit Assessment', 'badge-warn'],
-          ['maker', 'HUMAN', 'Maker Verification', 'badge-mut'],
-          ['checker', 'HUMAN · SoD', 'Checker Approval', 'badge-mut'],
-          ['branch', 'BRANCH', 'Decision Gate', 'badge-pri'],
-          ['end_ok', 'END', 'Closed — Approved', 'badge-ok']
-        ];
+      'studio-apps': () => {
+        const filtered = state.apps.filter(a => state.appFilter === 'ALL' || a.status === state.appFilter);
         return `
-          <div class="grid lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)] text-xs">
-                <div class="font-mono font-semibold">process:loan_approval · v3 (Temporal DynamicWorkflow)</div>
-                <div class="flex gap-2">
-                  <span class="px-2 py-0.5 rounded badge-ok">DAG Valid ✓</span>
-                  <button data-toast="Workflow DSL validated (0 cycles, 0 unreachable nodes)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">Validate DSL</button>
-                </div>
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                ${[['ALL', `All (${state.apps.length})`], ['PUBLISHED', `Published (${state.apps.filter(a=>a.status==='PUBLISHED').length})`], ['DRAFT', `Drafts (${state.apps.filter(a=>a.status==='DRAFT').length})`]].map(([k, lbl]) => `
+                  <button type="button" data-app-filter="${k}" class="px-3 py-1.5 rounded-full font-medium ${state.appFilter===k?'badge-pri':'badge-mut'}">${lbl}</button>
+                `).join('')}
               </div>
-              <div class="screen-grid-bg rounded-xl border border-[var(--border)] p-4 sm:p-6">
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                  ${nodes.map(([id, type, label, badge], i) => `
-                    <div class="flex items-center gap-2">
-                      <button type="button" data-node="${id}" class="flow-node text-left rounded-xl bg-[var(--card)] border-2 border-[var(--border)] px-3.5 py-2.5 min-w-[140px] ${state.selectedNode === id ? 'selected' : ''}">
-                        <div class="text-xs font-mono px-1.5 py-0.5 rounded inline-block ${badge}">${type}</div>
-                        <div class="text-xs font-bold mt-1.5">${label}</div>
-                      </button>
-                      ${i < nodes.length - 1 ? '<span class="text-[var(--muted-foreground)] font-bold">→</span>' : ''}
-                    </div>
-                  `).join('')}
-                </div>
-                <p class="text-xs text-center text-[var(--muted-foreground)] mt-5">Click any node above to inspect its Temporal queue, SLA timer, SoD rule, or AI HITL guardrails →</p>
-              </div>
+              <form id="new-app-form" class="flex flex-wrap gap-2">
+                <input id="new-app-name" placeholder="New app name..." class="field-input w-44" required />
+                <button type="submit" class="btn-pri">+ Create App</button>
+              </form>
             </div>
-            <div class="lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
-              <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Node Inspector</span>
-                <span class="text-xs font-mono px-2 py-0.5 rounded badge-pri">${info.type}</span>
-              </div>
-              <div>
-                <div class="text-base font-bold">${info.label}</div>
-                <div class="text-xs font-mono text-[var(--muted-foreground)]">node_id: ${state.selectedNode} · queue: ${info.queue}</div>
-              </div>
-              <p class="text-xs leading-relaxed p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">${info.detail}</p>
-              ${state.selectedNode === 'ai_credit' ? `
-                <div class="space-y-2 text-xs">
-                  <div class="font-semibold">HITL Execution Mode</div>
-                  <div class="grid grid-cols-3 gap-1.5 text-center">
-                    <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">Co-pilot</div>
-                    <div class="p-2 rounded-lg badge-pri font-semibold">Confidence</div>
-                    <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">Tool Gate</div>
+            <div class="grid md:grid-cols-3 gap-4">
+              ${filtered.map(a => `
+                <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-col justify-between gap-4">
+                  <div class="space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="font-bold text-base">${esc(a.name)}</div>
+                      <span class="px-2 py-0.5 rounded-full shrink-0 ${a.status==='DRAFT'?'badge-warn':'badge-ok'}">${a.status}</span>
+                    </div>
+                    <div class="font-mono text-[var(--muted-foreground)]">${esc(a.key)} · ${esc(a.ver)}</div>
+                    <p class="text-[var(--muted-foreground)]">${esc(a.summary)}</p>
                   </div>
-                  <div class="flex justify-between pt-1 text-[var(--muted-foreground)]"><span>Max Tokens</span><span class="font-mono">8,000</span></div>
-                  <div class="flex justify-between text-[var(--muted-foreground)]"><span>Max Cost / Case</span><span class="font-mono">$0.50</span></div>
-                  <div class="flex justify-between text-[var(--muted-foreground)]"><span>Allowed MCP Tools</span><span class="font-mono">2 tools</span></div>
+                  <div class="flex gap-2 pt-2 border-t border-[var(--border)]">
+                    <button data-goto="process-builder" class="btn-pri flex-1">Open Designer</button>
+                    <button data-goto="publish-pr" class="btn-sec">Publish</button>
+                  </div>
                 </div>
-              ` : ''}
+              `).join('')}
             </div>
           </div>
         `;
       },
 
-      // 5. Screen / Form Builder
-      'screen-builder': () => `
-        <div class="grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 text-xs">
-            <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Components Palette</div>
-            ${['Section Card', 'Tab Container', '2-Column Grid', 'Money Input', 'Masked PII Field', 'Dropdown / Lookup', 'Repeating Table', 'Attachment Dropzone', 'AI Proposal Card'].map(c => `
-              <div class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] font-medium cursor-grab">⋮⋮ ${c}</div>
-            `).join('')}
-          </div>
-          <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-[var(--border)] text-xs">
-              <span class="font-mono font-semibold">screen:checker_review</span>
-              <span class="badge-mut px-2 py-0.5 rounded">Bound: entity:loan_app</span>
-            </div>
-            <div class="rounded-xl border border-dashed border-[var(--primary)] p-4 space-y-3 bg-[var(--content)]">
-              <div class="text-xs font-bold">Section 1 · Applicant &amp; Request</div>
-              <div class="grid sm:grid-cols-2 gap-3 text-xs">
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Requested Amount</div><div class="font-mono mt-0.5">₹ 75,000.00</div></div>
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Tax PAN (Masked PII)</div><div class="font-mono mt-0.5">XXXX-234F</div></div>
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] sm:col-span-2"><div class="text-[var(--muted-foreground)]">Business Sector (conditional)</div><div class="mt-0.5">Manufacturing · SME</div></div>
-              </div>
-              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs flex justify-between items-center">
-                <span class="font-medium">AI Proposal Card (Read-Only)</span>
-                <span class="badge-warn px-2 py-0.5 rounded">92% Confidence</span>
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
-            <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Field Properties</div>
-            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Binding</span><input value="field:loan_app.tax_pan_number" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono" /></label>
-            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Visible When</span><input value="amount > 50000" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono" /></label>
-            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[var(--primary)]" /> Respect Server FLS Matrix</label>
-          </div>
-        </div>
-      `,
-
-      // 6. Access & User Types Matrix
-      'access-matrix': () => {
-        const roles = ['requestor', 'maker', 'checker', 'auditor'];
+      // 3. Data Modeler
+      'data-modeler': () => {
+        const ent = state.entities[state.selectedEntity];
         return `
-          <div class="space-y-4">
-            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="grid lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+              <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Entities</div>
+              ${Object.entries(state.entities).map(([key, e]) => `
+                <button type="button" data-ent="${key}" class="w-full text-left p-2.5 rounded-xl border ${key===state.selectedEntity?'badge-pri':'bg-[var(--content)] border-[var(--border)]'}">
+                  <div class="font-semibold">${esc(e.name)}</div>
+                  <div class="font-mono opacity-80">${esc(key)} · ${e.fields.length} fields</div>
+                </button>
+              `).join('')}
+            </div>
+            <div class="lg:col-span-9 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
                 <div>
-                  <h2 class="font-bold text-base">Field-Level Security (FLS) Matrix</h2>
-                  <p class="text-xs text-[var(--muted-foreground)]">Click any permission pill to cycle: HIDDEN → MASKED → READ_ONLY → EDITABLE (synced live with Case 360°!)</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="font-bold text-base">${esc(ent.name)}</h2>
+                    <span class="font-mono px-2 py-0.5 rounded badge-mut">${ent.storage}</span>
+                    <span class="font-mono px-2 py-0.5 rounded badge-ok">schema v${ent.schemaVer}</span>
+                  </div>
+                  <div class="text-[var(--muted-foreground)] mt-1 flex flex-wrap items-center gap-1.5">
+                    Terminal states: ${ent.terminalStates.map(s => `<span class="px-2 py-0.5 rounded badge-mut font-mono">${esc(s)}</span>`).join('')}
+                  </div>
                 </div>
-                <span class="badge-pri px-2.5 py-1 rounded-full text-xs font-mono">Server-Enforced</span>
               </div>
+              <form id="add-field-form" class="grid sm:grid-cols-12 gap-2 p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                <input id="new-field-slug" placeholder="field slug (e.g. gst_number)" class="field-input sm:col-span-4 font-mono" required />
+                <select id="new-field-type" class="field-input sm:col-span-3">
+                  <option>STRING</option><option>MONEY</option><option>INTEGER</option><option>ENUM</option><option>BOOLEAN</option><option>DATE</option><option>TEXT</option><option>ATTACHMENT_REF</option>
+                </select>
+                <label class="sm:col-span-2 flex items-center gap-1.5 justify-center"><input id="new-field-req" type="checkbox" class="accent-[var(--primary)]" /> Req</label>
+                <label class="sm:col-span-1 flex items-center gap-1 justify-center"><input id="new-field-pii" type="checkbox" class="accent-[var(--primary)]" /> PII</label>
+                <button type="submit" class="btn-pri sm:col-span-2">+ Add</button>
+              </form>
               <div class="overflow-x-auto">
-                <table class="w-full text-xs text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                      <th class="py-2 pr-3">Field Key</th>
-                      ${roles.map(r => `<th class="py-2 px-3 uppercase font-mono">${r}</th>`).join('')}
-                    </tr>
-                  </thead>
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-2">Logical Key</th><th class="py-2 px-2">Type</th><th class="py-2 px-2">Req</th><th class="py-2 px-2">Idx</th><th class="py-2 px-2">PII</th><th class="py-2 pl-2 text-right">Action</th></tr></thead>
                   <tbody class="divide-y divide-[var(--border)]">
-                    ${Object.entries(state.flsMatrix).map(([field, perms]) => `
+                    ${ent.fields.map((f, i) => `
                       <tr>
-                        <td class="py-2.5 pr-3 font-mono font-medium">${field}</td>
-                        ${roles.map(r => `
-                          <td class="py-2.5 px-3">
-                            <button type="button" data-fls="${field}|${r}" class="px-2.5 py-1 rounded-lg font-mono font-semibold ${flsClass(perms[r])}">${perms[r]}</button>
-                          </td>
-                        `).join('')}
+                        <td class="py-2 pr-2 font-mono font-medium">${esc(f.key)}</td>
+                        <td class="py-2 px-2"><span class="px-2 py-0.5 rounded badge-mut font-mono">${f.type}</span></td>
+                        <td class="py-2 px-2"><button type="button" data-ftog="${i}|required" class="px-2 py-0.5 rounded ${f.required?'badge-ok':'badge-mut'}">${f.required?'Yes':'No'}</button></td>
+                        <td class="py-2 px-2"><button type="button" data-ftog="${i}|indexed" class="px-2 py-0.5 rounded ${f.indexed?'badge-pri':'badge-mut'}">${f.indexed?'Yes':'No'}</button></td>
+                        <td class="py-2 px-2"><button type="button" data-ftog="${i}|pii" class="px-2 py-0.5 rounded ${f.pii?'badge-warn':'badge-mut'}">${f.pii?'PII':'No'}</button></td>
+                        <td class="py-2 pl-2 text-right"><button type="button" data-fdel="${i}" class="text-[var(--error)] font-semibold">Remove</button></td>
                       </tr>
                     `).join('')}
                   </tbody>
                 </table>
               </div>
             </div>
-            <div class="grid md:grid-cols-2 gap-4 text-xs">
+          </div>
+        `;
+      },
+
+      // 4. Visual Process & AI Flow Builder
+      'process-builder': () => {
+        const node = state.nodes.find(n => n.id === state.selectedNode) || state.nodes[0];
+        return `
+          <div class="grid lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+                <div class="font-mono font-semibold">process:loan_approval · v3</div>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <span class="px-2 py-0.5 rounded badge-ok">${esc(state.dslValidationMsg)}</span>
+                  <button type="button" id="add-proc-node" class="btn-sec">+ Add Human Step</button>
+                  <button type="button" id="validate-dsl-btn" class="btn-pri">Validate DSL</button>
+                </div>
+              </div>
+              <div class="screen-grid-bg rounded-xl border border-[var(--border)] p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                  ${state.nodes.map((n, i) => `
+                    <div class="flex items-center gap-2">
+                      <button type="button" data-node="${n.id}" class="flow-node text-left rounded-xl bg-[var(--card)] border-2 border-[var(--border)] px-3.5 py-2.5 min-w-[140px] ${state.selectedNode===n.id?'selected':''}">
+                        <div class="font-mono px-1.5 py-0.5 rounded inline-block ${n.badge}">${n.type}</div>
+                        <div class="font-bold mt-1.5">${esc(n.label)}</div>
+                        ${n.slaHours ? `<div class="text-[var(--muted-foreground)] font-mono mt-0.5">SLA: ${n.slaHours}h</div>` : ''}
+                      </button>
+                      ${i < state.nodes.length - 1 ? '<span class="text-[var(--muted-foreground)] font-bold">→</span>' : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+                <span class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Node Inspector</span>
+                <span class="font-mono px-2 py-0.5 rounded ${node.badge}">${node.type}</span>
+              </div>
+              <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Label</span><input id="ni-label" value="${esc(node.label)}" class="field-input" /></label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="space-y-1"><span class="text-[var(--muted-foreground)]">Group / Worker</span><input id="ni-group" value="${esc(node.group)}" class="field-input font-mono" /></label>
+                <label class="space-y-1"><span class="text-[var(--muted-foreground)]">SLA Hours</span><input id="ni-sla" type="number" min="0" value="${node.slaHours}" class="field-input font-mono" /></label>
+              </div>
+              ${node.type === 'AGENTIC' ? `
+                <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+                  <div class="font-semibold">AI HITL Mode</div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    ${[['COPILOT_DRAFT','Co-pilot'],['CONFIDENCE_GATED','Confidence'],['TOOL_APPROVAL_GATE','Tool Gate']].map(([m, lbl]) => `
+                      <button type="button" data-hitl="${m}" class="py-1.5 rounded-lg border ${node.hitlMode===m?'badge-pri font-semibold':'bg-[var(--content)] border-[var(--border)]'}">${lbl}</button>
+                    `).join('')}
+                  </div>
+                  <label class="block space-y-1"><span class="flex justify-between"><span>Confidence Threshold</span><span class="font-mono">${Math.round(node.threshold*100)}%</span></span>
+                    <input id="ni-conf" type="range" min="0.5" max="0.99" step="0.01" value="${node.threshold}" class="w-full accent-[var(--primary)]" />
+                  </label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="space-y-1"><span class="text-[var(--muted-foreground)]">Max Tokens</span><input id="ni-tok" type="number" value="${node.maxTokens}" class="field-input font-mono" /></label>
+                    <label class="space-y-1"><span class="text-[var(--muted-foreground)]">Max Cost ($)</span><input id="ni-cost" type="number" step="0.05" value="${node.maxCost}" class="field-input font-mono" /></label>
+                  </div>
+                </div>
+              ` : `<p class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(node.detail)}</p>`}
+            </div>
+          </div>
+        `;
+      },
+
+      // 5. Screen / Form Builder
+      'screen-builder': () => {
+        const sel = state.formBlocks.find(b => b.id === state.selectedBlockId) || state.formBlocks[0];
+        return `
+          <div class="grid lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+              <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Click to Add Component</div>
+              ${['Money Input', 'Masked PII Field', 'Dropdown / Lookup', 'Repeating Table', 'Attachment Dropzone', 'AI Proposal Card'].map(c => `
+                <button type="button" data-add-block="${c}" class="w-full text-left px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-medium">+ ${c}</button>
+              `).join('')}
+            </div>
+            <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex justify-between items-center pb-2 border-b border-[var(--border)]">
+                <span class="font-mono font-semibold">screen:checker_review</span>
+                <span class="badge-mut px-2 py-0.5 rounded">${state.formBlocks.length} blocks</span>
+              </div>
+              <div class="space-y-2">
+                ${state.formBlocks.map((b, i) => `
+                  <div data-sel-block="${b.id}" class="p-3 rounded-xl border-2 cursor-pointer flex items-center justify-between gap-2 ${b.id===state.selectedBlockId?'badge-pri':'bg-[var(--content)] border-[var(--border)]'}">
+                    <div>
+                      <div class="font-bold">${esc(b.label)} <span class="font-normal opacity-75">(${b.kind})</span></div>
+                      <div class="font-mono opacity-80">${esc(b.binding)} · visible: ${esc(b.visibleWhen)}</div>
+                    </div>
+                    <div class="flex gap-1 shrink-0">
+                      <button type="button" data-move-block="${i}|-1" class="btn-sec px-2 py-0.5">↑</button>
+                      <button type="button" data-move-block="${i}|1" class="btn-sec px-2 py-0.5">↓</button>
+                      <button type="button" data-del-block="${b.id}" class="btn-err px-2 py-0.5">×</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Block Properties</div>
+              ${sel ? `
+                <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Label</span><input id="bp-label" value="${esc(sel.label)}" class="field-input" /></label>
+                <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Entity Binding</span><input id="bp-bind" value="${esc(sel.binding)}" class="field-input font-mono" /></label>
+                <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Visible When</span><input id="bp-vis" value="${esc(sel.visibleWhen)}" class="field-input font-mono" /></label>
+                <label class="flex items-center gap-2"><input id="bp-req" type="checkbox" ${sel.required?'checked':''} class="accent-[var(--primary)]" /> Required field</label>
+              ` : '<div class="text-[var(--muted-foreground)]">Select a block</div>'}
+            </div>
+          </div>
+        `;
+      },
+
+      // 6. Access Matrix
+      'access-matrix': () => {
+        const roles = ['requestor', 'maker', 'checker', 'auditor'];
+        return `
+          <div class="space-y-4 text-xs">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <div><h2 class="font-bold text-base">Field-Level Security (FLS) Matrix</h2><p class="text-[var(--muted-foreground)]">Click any cell to cycle permission — synced live with Case 360° &amp; Dry-Run Diff!</p></div>
+                <button data-goto="case-360" class="btn-sec">Test in Case 360° →</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-3">Field Key</th>${roles.map(r => `<th class="py-2 px-3 uppercase font-mono">${r}</th>`).join('')}</tr></thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    ${Object.entries(state.flsMatrix).map(([field, perms]) => `
+                      <tr>
+                        <td class="py-2.5 pr-3 font-mono font-medium">${field}</td>
+                        ${roles.map(r => `<td class="py-2.5 px-3"><button type="button" data-fls="${field}|${r}" class="px-2.5 py-1 rounded-lg font-mono font-semibold ${flsClass(perms[r])}">${perms[r]}</button></td>`).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
               <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
                 <div class="font-bold text-sm">Record-Level ABAC Scopes</div>
-                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:requestor</span><span class="font-mono badge-mut px-2 py-0.5 rounded">SELF_OWNED</span></div>
-                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:maker</span><span class="font-mono badge-mut px-2 py-0.5 rounded">QUEUE_MEMBER</span></div>
-                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:checker</span><span class="font-mono badge-mut px-2 py-0.5 rounded">ORG_UNIT</span></div>
-                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:auditor</span><span class="font-mono badge-pri px-2 py-0.5 rounded">TENANT_ALL_READ_ONLY</span></div>
+                ${Object.entries(state.abacScopes).map(([r, sc]) => `
+                  <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                    <span class="font-mono font-semibold">role:${r}</span>
+                    <select data-abac="${r}" class="field-input w-48 font-mono">
+                      ${['SELF_OWNED','QUEUE_MEMBER','ORG_UNIT','ATTRIBUTE_RULE','TENANT_ALL_READ_ONLY'].map(o => `<option ${sc===o?'selected':''}>${o}</option>`).join('')}
+                    </select>
+                  </div>
+                `).join('')}
               </div>
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
-                <div class="font-bold text-sm">Maker–Checker SoD Rules</div>
-                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
-                  <div class="flex justify-between items-center"><span class="font-mono font-semibold">sod:loan_maker_checker</span><span class="badge-err px-2 py-0.5 rounded font-mono">HARD_BLOCK</span></div>
-                  <div class="text-[var(--muted-foreground)]">User who completed <strong>maker</strong> cannot execute <strong>checker</strong> on the same case. Violations emit SECURITY audit event.</div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+                <div class="font-bold text-sm">Maker–Checker SoD Rule</div>
+                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+                  <div class="flex justify-between items-center"><span class="font-mono font-semibold">sod:loan_maker_checker</span>
+                    <button type="button" id="toggle-sod" class="px-2.5 py-1 rounded font-mono font-semibold ${state.sodMode==='HARD_BLOCK'?'badge-err':'badge-warn'}">${state.sodMode}</button>
+                  </div>
+                  <p class="text-[var(--muted-foreground)]">Blocks or warns when the Maker attempts to approve the Checker step on the same case.</p>
                 </div>
               </div>
             </div>
@@ -587,337 +756,301 @@
       },
 
       // 7. Notification Rules Designer
-      'notification-rules': () => `
-        <div class="grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4 text-xs">
-            <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
-              <span class="font-bold text-sm">Rule: notify:loan_closed_alert</span>
-              <span class="badge-ok px-2 py-0.5 rounded-full">Enabled</span>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <label class="space-y-1"><span class="text-[var(--muted-foreground)]">Lifecycle Event</span><select class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><option>CASE_CREATED</option><option>TASK_ASSIGNED</option><option>SLA_BREACHED</option><option selected>CASE_CLOSED</option><option>CASE_ARCHIVED</option></select></label>
-              <div class="space-y-1"><span class="text-[var(--muted-foreground)]">Channel</span>
-                <div class="flex gap-2">
-                  <button type="button" data-nch="EMAIL" class="flex-1 py-1.5 rounded-lg border ${state.notifChannel === 'EMAIL' ? 'badge-pri font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">Email (SMTP)</button>
-                  <button type="button" data-nch="TEAMS" class="flex-1 py-1.5 rounded-lg border ${state.notifChannel === 'TEAMS' ? 'badge-pri font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">MS Teams</button>
+      'notification-rules': () => {
+        const sample = { caseNumber: 'CASE-9A38', status: 'APPROVED', requested_amount: '75000', tax_pan_number: state.notifMaskPii ? maskVal('ABCDE1234F') : 'ABCDE1234F' };
+        const renderTpl = t => esc(t).replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (_, k) => sample[k] ?? '');
+        return `
+          <div class="grid lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="space-y-1"><span class="text-[var(--muted-foreground)]">Lifecycle Event</span>
+                  <select id="nr-event" class="field-input">${['CASE_CREATED','TASK_ASSIGNED','SLA_BREACHED','CASE_CLOSED','CASE_ARCHIVED'].map(e => `<option ${state.notifEvent===e?'selected':''}>${e}</option>`).join('')}</select>
+                </label>
+                <div class="space-y-1"><span class="text-[var(--muted-foreground)]">Channel</span>
+                  <div class="flex gap-2">
+                    <button type="button" data-nch="EMAIL" class="flex-1 py-1.5 rounded-lg border ${state.notifChannel==='EMAIL'?'badge-pri font-semibold':'bg-[var(--content)] border-[var(--border)]'}">Email</button>
+                    <button type="button" data-nch="TEAMS" class="flex-1 py-1.5 rounded-lg border ${state.notifChannel==='TEAMS'?'badge-pri font-semibold':'bg-[var(--content)] border-[var(--border)]'}">MS Teams</button>
+                  </div>
                 </div>
               </div>
+              <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Subject Template</span><input id="nr-subj" value="${esc(state.notifSubject)}" class="field-input font-mono" /></label>
+              <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Body Template (supports {{caseNumber}}, {{status}}, {{tax_pan_number}}, {{requested_amount}})</span><textarea id="nr-body" rows="3" class="field-input font-mono">${esc(state.notifBody)}</textarea></label>
+              <label class="flex items-center gap-2"><input id="nr-mask" type="checkbox" ${state.notifMaskPii?'checked':''} class="accent-[var(--primary)]" /> Enforce FLS PII Masking before external send</label>
             </div>
-            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Subject Template</span><input value="Loan {{caseNumber}} is {{status}}" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono" /></label>
-            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Body Template (PII auto-masked)</span><textarea rows="3" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono">Case {{caseNumber}} (PAN: {{tax_pan_number}}) reached terminal state {{status}}.</textarea></label>
-            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[var(--primary)]" /> Enforce FLS PII Masking before external delivery</label>
-          </div>
-          <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
-            <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
-              <span class="font-bold text-sm">Live Masked Preview</span>
-              <span class="badge-mut px-2 py-0.5 rounded font-mono">${state.notifChannel === 'TEAMS' ? 'Adaptive Card v1.5 (Stub)' : 'Mailpit SMTP'}</span>
+            <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex justify-between items-center pb-2 border-b border-[var(--border)]">
+                <span class="font-bold text-sm">Live Preview (${state.notifEvent})</span>
+                <span class="badge-mut px-2 py-0.5 rounded font-mono">${state.notifChannel==='TEAMS'?'Adaptive Card v1.5':'Mailpit SMTP'}</span>
+              </div>
+              ${state.notifChannel === 'TEAMS' ? `
+                <div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--primary)] border border-[var(--border)] p-4 space-y-2">
+                  <div class="text-sm font-bold">${renderTpl(state.notifSubject)}</div>
+                  <p class="text-[var(--muted-foreground)]">${renderTpl(state.notifBody)}</p>
+                  <button data-goto="case-360" class="btn-pri mt-1">Open Case in VerveOps</button>
+                </div>
+              ` : `
+                <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 space-y-2">
+                  <div class="font-mono text-[var(--muted-foreground)]">From: noreply@verveops.local · To: requestor@acme.local</div>
+                  <div class="font-bold">${renderTpl(state.notifSubject)}</div>
+                  <hr class="border-[var(--border)]" />
+                  <p>${renderTpl(state.notifBody)}</p>
+                </div>
+              `}
             </div>
-            ${state.notifChannel === 'TEAMS' ? `
-              <div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--primary)] border border-[var(--border)] p-4 space-y-2">
-                <div class="text-sm font-bold">Loan CASE-9A38 is APPROVED</div>
-                <p class="text-[var(--muted-foreground)]">Case CASE-9A38 (PAN: <strong class="font-mono text-[var(--foreground)]">XXXX-234F</strong>) reached terminal state APPROVED.</p>
-                <div class="pt-2"><span class="inline-block px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open Case in VerveOps</span></div>
-              </div>
-            ` : `
-              <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 space-y-2 font-mono">
-                <div><span class="text-[var(--muted-foreground)]">From:</span> noreply@verveops.local</div>
-                <div><span class="text-[var(--muted-foreground)]">To:</span> requestor@acme.local</div>
-                <div><span class="text-[var(--muted-foreground)]">Subject:</span> Loan CASE-9A38 is APPROVED</div>
-                <hr class="border-[var(--border)]" />
-                <div class="font-sans">Case CASE-9A38 (PAN: <strong>XXXX-234F</strong>) reached terminal state APPROVED.</div>
-              </div>
-            `}
           </div>
-        </div>
-      `,
+        `;
+      },
 
       // 8. Archival Policies Designer
       'archival-policies': () => {
         const activeStates = Object.entries(state.archStates).filter(([,v]) => v).map(([k]) => k);
-        const estEligible = Math.max(12, Math.round(420 / (Math.max(1, state.archDays) / 30)));
+        const candidates = state.cases.filter(c => !c.archived && activeStates.includes(c.status) && (c.closedDaysAgo ?? -1) >= state.archDays);
+        const held = candidates.filter(c => c.legalHold).length;
+        const eligibleNow = candidates.filter(c => !c.legalHold).length;
         return `
           <div class="grid lg:grid-cols-12 gap-4 text-xs">
-            <div class="lg:col-span-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                <div>
-                  <h2 class="text-base font-bold">archival:loan_app_closed</h2>
-                  <div class="text-[var(--muted-foreground)]">Moves closed records atomically to monthly-partitioned <span class="font-mono">arch_*</span> RLS mirror tables.</div>
-                </div>
-                <span class="badge-ok px-2.5 py-1 rounded-full font-semibold">5 Safety Guards Active</span>
+            <div class="lg:col-span-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+              <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-[var(--border)]">
+                <div><h2 class="text-base font-bold">archival:loan_app_closed</h2><div class="text-[var(--muted-foreground)]">Moves eligible closed cases atomically into monthly-partitioned <span class="font-mono">arch_*</span> RLS mirrors.</div></div>
+                <span class="badge-ok px-2.5 py-1 rounded-full font-semibold">5 Safety Guards</span>
               </div>
               <div class="space-y-2">
-                <div class="font-semibold">Eligible Terminal States (non-terminal blocked by validator)</div>
+                <div class="font-semibold">Eligible Terminal States</div>
                 <div class="flex flex-wrap gap-2">
-                  ${Object.entries(state.archStates).map(([st, on]) => `
-                    <button type="button" data-arch-state="${st}" class="px-3 py-1.5 rounded-lg font-mono font-semibold border ${on ? 'badge-pri' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">${on ? '✓ ' : ''}${st}</button>
-                  `).join('')}
+                  ${Object.entries(state.archStates).map(([st, on]) => `<button type="button" data-arch-state="${st}" class="px-3 py-1.5 rounded-lg font-mono font-semibold border ${on?'badge-pri':'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">${on?'✓ ':''}${st}</button>`).join('')}
                 </div>
               </div>
               <div class="grid sm:grid-cols-2 gap-4">
-                <label class="space-y-1.5">
-                  <span class="font-semibold flex justify-between"><span>Archive After (days closed)</span><span class="font-mono text-[var(--primary)]">${state.archDays}d</span></span>
+                <label class="space-y-1"><span class="font-semibold flex justify-between"><span>Retention Before Archive</span><span class="font-mono text-[var(--primary)]">${state.archDays}d</span></span>
                   <input id="arch-days" type="range" min="0" max="365" step="15" value="${state.archDays}" class="w-full accent-[var(--primary)]" />
                 </label>
-                <label class="space-y-1.5">
-                  <span class="font-semibold flex justify-between"><span>Cold S3/GCS Tier After</span><span class="font-mono text-[var(--primary)]">${state.archColdDays}d</span></span>
+                <label class="space-y-1"><span class="font-semibold flex justify-between"><span>Cold S3/GCS Tier After</span><span class="font-mono text-[var(--primary)]">${state.archColdDays}d</span></span>
                   <input id="arch-cold" type="range" min="90" max="1825" step="30" value="${state.archColdDays}" class="w-full accent-[var(--primary)]" />
                 </label>
               </div>
-              <div class="space-y-2">
-                <div class="font-semibold">Related Child Data Scope (<span class="font-mono">arch_*</span>)</div>
-                <div class="grid sm:grid-cols-3 gap-2">
-                  ${Object.entries(state.archScopes).map(([k, on]) => `
-                    <label class="flex items-center gap-2 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
-                      <input type="checkbox" data-arch-scope="${k}" ${on ? 'checked' : ''} class="accent-[var(--primary)]" />
-                      <span class="font-mono">${k}</span>
-                    </label>
-                  `).join('')}
-                </div>
+              <div class="grid sm:grid-cols-3 gap-2">
+                ${Object.entries(state.archScopes).map(([k, on]) => `<label class="flex items-center gap-2 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><input type="checkbox" data-arch-scope="${k}" ${on?'checked':''} class="accent-[var(--primary)]" /><span class="font-mono">${k}</span></label>`).join('')}
               </div>
             </div>
-            <div class="lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
-              <div class="font-bold text-sm">Policy Preview &amp; Preconditions</div>
+            <div class="lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+              <div class="font-bold text-sm">Live Sweep Preview</div>
               <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-center">
-                <div class="text-3xl font-bold text-[var(--primary)] tabular-nums">~${estEligible}</div>
-                <div class="text-[var(--muted-foreground)] mt-1">estimated cases eligible tonight (02:30 UTC)</div>
+                <div class="text-3xl font-bold text-[var(--primary)] tabular-nums">${eligibleNow}</div>
+                <div class="text-[var(--muted-foreground)] mt-1">eligible case(s) in current prototype (${held} skipped legal hold)</div>
               </div>
-              <ul class="space-y-1.5 text-[var(--muted-foreground)]">
-                <li>✓ status IN (${activeStates.join(', ') || 'none'})</li>
-                <li>✓ NOW() - closed_at &gt;= ${state.archDays} days</li>
-                <li>✓ zero OPEN / CLAIMED / ESCALATED tasks</li>
-                <li>✓ Temporal workflow confirmed CLOSED</li>
-                <li>✓ legal_hold = false</li>
-              </ul>
-              <button data-toast="Dry-run archival policy check passed" class="w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Run Dry-Run Sweep</button>
+              <button type="button" id="run-arch-sweep" class="btn-pri w-full py-2">Execute Archival Sweep Now</button>
+              ${state.lastSweepSummary ? `<div class="p-3 rounded-xl badge-ok font-mono">${esc(state.lastSweepSummary)}</div>` : ''}
             </div>
           </div>
         `;
       },
 
-      // 9. Landing Dashboard Designer
-      'dashboard-designer': () => `
-        <div class="space-y-4 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex gap-2">
-              <span class="px-3 py-1.5 rounded-lg badge-pri font-semibold">dashboard:checker_home</span>
-              <span class="px-3 py-1.5 rounded-lg badge-mut">Assigned: role:checker</span>
-            </div>
-            <button data-toast="Widget added to grid" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">+ Add Widget</button>
-          </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${['KPI · Pending Approvals', 'KPI · SLA Breaches', 'Donut · AI Confidence Split', 'Bar · Team Queue Volume'].map(w => `
-              <div class="rounded-xl bg-[var(--card)] border-2 border-dashed border-[var(--border)] p-4 space-y-2">
-                <div class="flex justify-between items-center text-[var(--muted-foreground)]"><span>⋮⋮ ${w}</span><span class="font-mono">3×1</span></div>
-                <div class="h-12 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-center font-mono text-[var(--muted-foreground)]">Live Query Binding</div>
+      // 9. Dashboard Designer
+      'dashboard-designer': () => {
+        const list = state.dashboardWidgets[state.dashboardRole] || [];
+        return `
+          <div class="space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                ${['checker','maker','requestor','auditor'].map(r => `<button type="button" data-dash-role="${r}" class="px-3 py-1.5 rounded-lg font-mono ${state.dashboardRole===r?'badge-pri font-semibold':'badge-mut'}">role:${r}</button>`).join('')}
               </div>
-            `).join('')}
+              <div class="flex gap-2">
+                <select id="add-widget-sel" class="field-input w-48"><option>KPI · Avg Cycle Time</option><option>Card · Legal Hold Count</option><option>Donut · AI Override Rate</option></select>
+                <button type="button" id="add-widget-btn" class="btn-pri">+ Add Widget</button>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${list.map((w, i) => `
+                <div class="rounded-xl bg-[var(--card)] border-2 border-dashed border-[var(--border)] p-4 space-y-2">
+                  <div class="flex justify-between items-center"><span class="font-semibold">${esc(w)}</span><button type="button" data-del-widget="${i}" class="text-[var(--error)] font-bold">×</button></div>
+                  <div class="h-12 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-center font-mono text-[var(--muted-foreground)]">Live Query Widget</div>
+                </div>
+              `).join('')}
+            </div>
           </div>
-        </div>
-      `,
+        `;
+      },
 
       // 10. Publish Draft & Open GitHub PR
-      'publish-pr': () => `
-        <div class="grid lg:grid-cols-12 gap-4 text-xs">
-          <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
-            <h2 class="text-base font-bold">Pre-Flight Validation — app:loan_origination v1.3.0</h2>
-            <div class="space-y-2">
-              ${[
-                ['Canonical logical_key integrity', 'PASS', 'badge-ok'],
-                ['Zero raw DB UUIDs in exported JSON', 'PASS', 'badge-ok'],
-                ['Zero secret material detected', 'PASS', 'badge-ok'],
-                ['Archival policy states are terminal', 'PASS', 'badge-ok'],
-                ['Process DSL graph acyclic / reachable', 'PASS', 'badge-ok'],
-                ['FLS widening detected on tax_pan_number', 'WARNING', 'badge-warn']
-              ].map(([c, s, cls]) => `
-                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between items-center">
-                  <span>${c}</span><span class="px-2 py-0.5 rounded font-mono font-semibold ${cls}">${s}</span>
-                </div>
-              `).join('')}
+      'publish-pr': () => {
+        const diff = computeDiff();
+        return `
+          <div class="grid lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+              <h2 class="text-base font-bold">Live Pre-Flight Check — app:loan_origination</h2>
+              <div class="space-y-2">
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>Zero raw DB UUIDs &amp; zero secrets</span><span class="badge-ok px-2 py-0.5 rounded font-mono">PASS</span></div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>Breaking schema changes</span><span class="${diff.blockers.length?'badge-err':'badge-ok'} px-2 py-0.5 rounded font-mono">${diff.blockers.length} BLOCKER(S)</span></div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>FLS widening warnings</span><span class="${diff.secWarnings.length?'badge-warn':'badge-ok'} px-2 py-0.5 rounded font-mono">${diff.secWarnings.length} WARNING(S)</span></div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>Computed Risk Score</span><span class="badge-pri px-2 py-0.5 rounded font-mono">${diff.risk} / 100</span></div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button data-goto="alm-diff" class="btn-sec">Open Diff Viewer</button>
+                <button type="button" id="open-pr-btn" class="btn-pri" ${diff.blockers.length?'disabled':''}>Commit &amp; Open GitHub PR</button>
+              </div>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button data-goto="alm-diff" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">Inspect Diff Report</button>
-              <button data-toast="Opened PR #142 in tenant-acme/verveops-apps" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Commit &amp; Open GitHub PR</button>
-            </div>
-          </div>
-          <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-2 font-mono">
-            <div class="font-sans font-bold text-sm mb-2">Canonical Export Tree</div>
-            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1 text-[var(--muted-foreground)]">
-              <div>├── manifest.json</div>
-              <div>├── dependencies.json</div>
-              <div>├── entities/loan_app.json</div>
-              <div>├── processes/loan_approval.json</div>
-              <div>├── screens/checker_review.json</div>
-              <div>├── dashboards/checker_home.json</div>
-              <div>├── security/fls_matrix.json</div>
-              <div>├── notifications/loan_closed.json</div>
-              <div>└── archival/loan_app_closed.json</div>
+            <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 font-mono">
+              <div class="font-sans font-bold text-sm mb-2">Canonical Export Tree</div>
+              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1 text-[var(--muted-foreground)]">
+                <div>├── manifest.json</div><div>├── dependencies.json</div><div>├── entities/loan_app.json</div>
+                <div>├── processes/loan_approval.json</div><div>├── screens/checker_review.json</div><div>├── security/fls_matrix.json</div>
+                <div>├── notifications/loan_closed.json</div><div>└── archival/loan_app_closed.json</div>
+              </div>
             </div>
           </div>
-        </div>
-      `,
+        `;
+      },
 
       // 11. Workspace Role-Based Landing Dashboard
-      'workspace-home': () => `
-        <div class="space-y-4 text-xs">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            ${[
-              ['Open Tasks', state.persona === 'checker' ? '14' : '8', '+2 today', 'badge-pri'],
-              ['SLA At Risk (< 4h)', '3', 'Escalates soon', 'badge-warn'],
-              ['AI Review Queue', '5', 'Confidence < 0.85', 'badge-warn'],
-              ['Archived (arch_*)', '1,284', 'Read-only', 'badge-mut']
-            ].map(([k, v, sub, cls]) => `
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1">
-                <div class="text-[var(--muted-foreground)]">${k}</div>
-                <div class="text-2xl font-bold tabular-nums">${v}</div>
-                <span class="inline-block px-2 py-0.5 rounded-full ${cls}">${sub}</span>
+      'workspace-home': () => {
+        const active = state.cases.filter(c => !c.archived && c.closedDaysAgo === null);
+        const archived = state.cases.filter(c => c.archived);
+        const aiQueue = active.filter(c => c.aiReview && !c.aiDecision);
+        return `
+          <div class="space-y-4 text-xs">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Active Cases</div><div class="text-2xl font-bold tabular-nums">${active.length}</div></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">AI Review Pending</div><div class="text-2xl font-bold tabular-nums text-[var(--warning)]">${aiQueue.length}</div></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Legal Hold</div><div class="text-2xl font-bold tabular-nums text-[var(--error)]">${state.cases.filter(c=>c.legalHold).length}</div></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Archived (arch_*)</div><div class="text-2xl font-bold tabular-nums">${archived.length}</div></div>
+            </div>
+            <div class="grid lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+                <div class="flex justify-between items-center"><span class="font-bold text-sm">Priority Work Items (${state.persona})</span><button data-goto="inbox" class="btn-sec py-1">Open Inbox</button></div>
+                ${state.cases.slice(0, 5).map(c => `
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap justify-between items-center gap-2">
+                    <div><span class="font-mono font-bold">${c.id}</span> · ${esc(c.title)} <span class="badge-mut px-1.5 py-0.5 rounded font-mono ml-1">${c.archived?'ARCHIVED':c.status}</span></div>
+                    <button type="button" data-open-case="${c.id}" class="btn-pri py-1">Open</button>
+                  </div>
+                `).join('')}
               </div>
-            `).join('')}
-          </div>
-          <div class="grid lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="font-bold text-sm">Priority Work Items (${state.persona})</div>
-              ${[
-                ['CASE-9A38', 'Acme SME Loan · ₹75,000', 'AI Review · 92% Conf.', 'badge-warn', 'case-360'],
-                ['CASE-9A41', 'Nova Retail Line · ₹1.4M', 'SLA 2h left', 'badge-err', 'case-360'],
-                ['CASE-4F12', 'Orbit Textiles (Closed 120d)', 'Archived arch_cases', 'badge-mut', 'archived-case']
-              ].map(([id, title, tag, cls, goto]) => `
-                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <div class="font-mono font-semibold">${id} <span class="font-sans font-normal text-[var(--muted-foreground)]">· ${title}</span></div>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded ${cls}">${tag}</span>
-                    <button data-goto="${goto}" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open</button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-            <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="font-bold text-sm">Queue Volume by Stage</div>
-              ${[
-                ['Intake', 62, 'var(--chart-1)'],
-                ['AI Assessment', 38, 'var(--chart-2)'],
-                ['Maker Review', 84, 'var(--chart-3)'],
-                ['Checker Approval', 46, 'var(--chart-4)']
-              ].map(([lbl, pct, col]) => `
-                <div class="space-y-1">
-                  <div class="flex justify-between"><span>${lbl}</span><span class="font-mono">${pct}</span></div>
-                  <div class="h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
-                    <div class="h-full rounded-full" style="width:${pct}%; background:${col}"></div>
-                  </div>
-                </div>
-              `).join('')}
+              <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+                <div class="font-bold text-sm">Configured Widgets (role:${state.dashboardRole})</div>
+                ${(state.dashboardWidgets[state.dashboardRole] || []).map(w => `<div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-medium">${esc(w)}</div>`).join('')}
+              </div>
             </div>
           </div>
-        </div>
-      `,
+        `;
+      },
 
       // 12. Queue & Inbox Workbench
       'inbox': () => {
         const tabs = [
-          ['my_tasks', 'My Tasks (4)'],
-          ['team_queue', 'Team Queues (11)'],
-          ['ai_review', 'AI Review (5)'],
-          ['raised', 'Raised by Me (3)'],
-          ['completed', 'Completed (28)'],
-          ['archived', 'Archived Read-Only (1284)']
+          ['my_tasks', 'My Tasks'],
+          ['team_queue', 'Team Queues'],
+          ['ai_review', 'AI Review'],
+          ['raised', 'Raised by Me'],
+          ['completed', 'Completed'],
+          ['archived', 'Archived (Read-Only)']
         ];
+        const q = state.inboxSearch.trim().toLowerCase();
+        const rows = state.cases.filter(c => {
+          if (q && !`${c.id} ${c.title} ${c.status}`.toLowerCase().includes(q)) return false;
+          if (state.inboxTab === 'archived') return c.archived;
+          if (c.archived) return false;
+          if (state.inboxTab === 'completed') return c.closedDaysAgo !== null;
+          if (state.inboxTab === 'ai_review') return c.aiReview && !c.aiDecision && c.closedDaysAgo === null;
+          if (state.inboxTab === 'raised') return c.owner === 'requestor';
+          if (state.inboxTab === 'team_queue') return !c.assignee && c.closedDaysAgo === null;
+          return c.assignee === state.persona || c.closedDaysAgo === null;
+        });
         return `
-          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden text-xs">
-            <div class="flex overflow-x-auto whitespace-nowrap border-b border-[var(--border)] px-3 gap-1">
-              ${tabs.map(([id, lbl]) => `
-                <button type="button" data-inbox="${id}" class="tab-btn px-3 py-3 ${state.inboxTab === id ? 'active' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
-              `).join('')}
-            </div>
-            <div class="p-4 overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                    <th class="py-2 pr-3">Case</th><th class="py-2 px-3">Task / Stage</th><th class="py-2 px-3">Status</th><th class="py-2 px-3">SLA / Archived</th><th class="py-2 pl-3 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[var(--border)]">
-                  ${state.inboxTab === 'archived' ? `
-                    <tr>
-                      <td class="py-3 pr-3 font-mono font-semibold">CASE-4F12</td>
-                      <td class="py-3 px-3">SME Loan — Closed Approved</td>
-                      <td class="py-3 px-3"><span class="badge-mut px-2 py-0.5 rounded">ARCHIVED · arch_cases</span></td>
-                      <td class="py-3 px-3 font-mono">120d closed</td>
-                      <td class="py-3 pl-3 text-right"><button data-goto="archived-case" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">View Read-Only</button></td>
-                    </tr>
-                  ` : `
-                    <tr>
-                      <td class="py-3 pr-3 font-mono font-semibold">CASE-9A38</td>
-                      <td class="py-3 px-3">${state.inboxTab === 'ai_review' ? 'AI Credit Review (HITL)' : 'Maker Verification'}</td>
-                      <td class="py-3 px-3"><span class="badge-warn px-2 py-0.5 rounded">CLAIMED</span></td>
-                      <td class="py-3 px-3 font-mono">Due in 6h</td>
-                      <td class="py-3 pl-3 text-right"><button data-goto="case-360" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open Case</button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-3 pr-3 font-mono font-semibold">CASE-9A41</td>
-                      <td class="py-3 px-3">Checker Approval (SoD active)</td>
-                      <td class="py-3 px-3"><span class="badge-pri px-2 py-0.5 rounded">OPEN</span></td>
-                      <td class="py-3 px-3 font-mono text-[var(--error)]">Due in 2h</td>
-                      <td class="py-3 pl-3 text-right"><button data-toast="Task claimed and assigned to you" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">Claim</button></td>
-                    </tr>
-                  `}
-                </tbody>
-              </table>
+          <div class="space-y-3 text-xs">
+            <form id="new-case-form" class="flex flex-wrap gap-2 p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+              <input id="nc-title" placeholder="New Loan case title..." class="field-input flex-1 min-w-[180px]" required />
+              <input id="nc-amount" type="number" placeholder="Amount" value="65000" class="field-input w-28 font-mono" required />
+              <button type="submit" class="btn-pri">+ Submit New Case</button>
+            </form>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-3">
+                <div class="flex overflow-x-auto whitespace-nowrap gap-1">
+                  ${tabs.map(([id, lbl]) => `<button type="button" data-inbox="${id}" class="tab-btn px-3 py-3 ${state.inboxTab===id?'active':'text-[var(--muted-foreground)]'}">${lbl}</button>`).join('')}
+                </div>
+                <input id="inbox-search" value="${esc(state.inboxSearch)}" placeholder="Search cases..." class="field-input w-44 my-1.5" />
+              </div>
+              <div class="p-4 overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-2">Case</th><th class="py-2 px-2">Title</th><th class="py-2 px-2">Stage</th><th class="py-2 px-2">Assignee</th><th class="py-2 pl-2 text-right">Actions</th></tr></thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    ${rows.length ? rows.map(c => `
+                      <tr>
+                        <td class="py-2.5 pr-2 font-mono font-semibold">${c.id}</td>
+                        <td class="py-2.5 px-2">${esc(c.title)} ${c.legalHold?'<span class="badge-err px-1.5 py-0.5 rounded ml-1">HOLD</span>':''}</td>
+                        <td class="py-2.5 px-2"><span class="${c.archived?'badge-mut':c.status==='APPROVED'?'badge-ok':'badge-warn'} px-2 py-0.5 rounded">${c.archived?'ARCHIVED':esc(c.stage)}</span></td>
+                        <td class="py-2.5 px-2 font-mono">${c.assignee || 'unassigned'}</td>
+                        <td class="py-2.5 pl-2 text-right space-x-1">
+                          ${!c.archived && c.closedDaysAgo===null && !c.assignee ? `<button type="button" data-claim="${c.id}" class="btn-sec py-1">Claim</button>` : ''}
+                          <button type="button" data-open-case="${c.id}" class="btn-pri py-1">Open</button>
+                        </td>
+                      </tr>
+                    `).join('') : '<tr><td colspan="5" class="py-6 text-center text-[var(--muted-foreground)]">No cases in this queue tab.</td></tr>'}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         `;
       },
 
-      // 13. Dynamic Case 360° View
+      // 13. Dynamic Case 360°
       'case-360': () => {
-        const p = state.persona === 'designer' || state.persona === 'admin' ? 'checker' : state.persona;
+        const c = state.cases.find(x => x.id === state.activeCaseId) || state.cases[0];
+        const p = (state.persona === 'designer' || state.persona === 'admin') ? 'checker' : state.persona;
         const permOf = key => (state.flsMatrix[key] && state.flsMatrix[key][p]) || 'READ_ONLY';
-        const val = (key, raw, masked) => {
-          const perm = permOf(key);
-          if (perm === 'HIDDEN') return '<span class="text-[var(--error)] italic font-mono">[HIDDEN by FLS]</span>';
-          if (perm === 'MASKED') return `<span class="font-mono">${masked}</span> <span class="badge-warn px-1.5 py-0.5 rounded font-mono ml-1">MASKED</span>`;
-          if (perm === 'EDITABLE') return `<input value="${raw}" class="w-full px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--success)] font-mono" />`;
-          return `<span class="font-mono">${raw}</span> <span class="badge-mut px-1.5 py-0.5 rounded font-mono ml-1">READ_ONLY</span>`;
+        const fieldCell = (fullKey, label) => {
+          const shortKey = fullKey.split('.')[1];
+          const perm = permOf(fullKey);
+          const raw = c.data[shortKey] ?? '';
+          if (perm === 'HIDDEN') return `<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${label}</div><div class="font-mono text-[var(--error)] italic mt-0.5">[HIDDEN by FLS]</div></div>`;
+          if (perm === 'MASKED') return `<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${label}</div><div class="font-mono mt-0.5">${maskVal(raw)} <span class="badge-warn px-1.5 py-0.5 rounded ml-1">MASKED</span></div></div>`;
+          if (perm === 'EDITABLE' && !c.archived) return `<label class="block p-3 rounded-xl bg-[var(--content)] border border-[var(--success)] space-y-1"><span class="text-[var(--muted-foreground)]">${label} <span class="badge-ok px-1 rounded">EDITABLE</span></span><input data-case-field="${shortKey}" value="${esc(raw)}" class="field-input font-mono bg-[var(--card)]" /></label>`;
+          return `<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${label}</div><div class="font-mono mt-0.5">${esc(raw || '—')} <span class="badge-mut px-1.5 py-0.5 rounded ml-1">READ_ONLY</span></div></div>`;
         };
         return `
           <div class="space-y-4 text-xs">
             <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-base font-bold">CASE-9A38</span>
-                  <span class="badge-warn px-2 py-0.5 rounded-full font-semibold">IN REVIEW</span>
-                  ${state.legalHold ? '<span class="badge-err px-2 py-0.5 rounded-full font-semibold">LEGAL HOLD (Un-archivable)</span>' : ''}
+                  <select id="case-picker" class="field-input w-36 font-mono font-bold">${state.cases.map(x => `<option value="${x.id}" ${x.id===c.id?'selected':''}>${x.id}</option>`).join('')}</select>
+                  <span class="font-bold text-base">${esc(c.title)}</span>
+                  <span class="badge-warn px-2 py-0.5 rounded-full font-mono">${c.status}</span>
+                  ${c.legalHold?'<span class="badge-err px-2 py-0.5 rounded-full font-semibold">LEGAL HOLD</span>':''}
                 </div>
-                <div class="text-[var(--muted-foreground)] mt-1">Acme SME Loan · Persona: <strong class="text-[var(--foreground)]">${p}</strong> (switch Persona dropdown in topbar to see FLS change live!)</div>
+                <div class="text-[var(--muted-foreground)] mt-1">Viewing as <strong>${p}</strong> · Maker prior actor: <span class="font-mono">${c.makerCompletedBy || 'none'}</span> · SoD: <span class="font-mono">${state.sodMode}</span></div>
               </div>
-              <button type="button" id="toggle-hold" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">${state.legalHold ? 'Release Legal Hold' : 'Enable Legal Hold'}</button>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="toggle-hold" class="btn-sec" ${c.archived?'disabled':''}>${c.legalHold?'Release Legal Hold':'Enable Legal Hold'}</button>
+                <button type="button" id="close-case-btn" class="btn-pri" ${c.closedDaysAgo!==null || c.archived?'disabled':''}>Approve &amp; Close Case</button>
+              </div>
             </div>
             <div class="grid lg:grid-cols-12 gap-4">
-              <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-                <div class="font-bold text-sm">Loan Application Data (FLS-Enforced)</div>
-                <div class="grid sm:grid-cols-2 gap-3">
-                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Requested Amount</div>${val('field:loan_app.requested_amount', '75000', 'XXXX')}</div>
-                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Tax PAN Number</div>${val('field:loan_app.tax_pan_number', 'ABCDE1234F', 'XXXX-234F')}</div>
-                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Internal Risk Note</div>${val('field:loan_app.internal_risk_note', 'Stable cash flow', 'XXXX')}</div>
-                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Approved Credit Limit</div>${val('field:loan_app.credit_limit', '70000', 'XXXX')}</div>
+              <div class="lg:col-span-7 space-y-4">
+                <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+                  <div class="font-bold text-sm">Case Record Data (Live FLS Matrix)</div>
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    ${fieldCell('field:loan_app.requested_amount', 'Requested Amount')}
+                    ${fieldCell('field:loan_app.tax_pan_number', 'Tax PAN Number')}
+                    ${fieldCell('field:loan_app.internal_risk_note', 'Internal Risk Note')}
+                    ${fieldCell('field:loan_app.credit_limit', 'Approved Credit Limit')}
+                  </div>
                 </div>
-                <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-2">
-                  <button data-toast="Maker cannot self-approve Checker step (SOD_VIOLATION)" class="px-3 py-1.5 rounded-lg border border-[var(--error)] text-[var(--error)] font-semibold">Test SoD Block</button>
-                  <button data-toast="Task completed & routed to next stage" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Complete Task</button>
+                <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+                  <div class="font-bold text-sm">Comments (${c.comments.length})</div>
+                  <div class="space-y-2">${c.comments.map(cm => `<div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="flex justify-between font-mono text-[var(--muted-foreground)]"><span>${esc(cm.author)}</span><span>${cm.time}</span></div><div class="mt-1">${esc(cm.text)}</div></div>`).join('')}</div>
+                  <form id="comment-form" class="flex gap-2">
+                    <input id="comment-input" placeholder="Add review comment..." class="field-input flex-1" required />
+                    <button type="submit" class="btn-sec">Post</button>
+                  </form>
                 </div>
               </div>
-              <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--primary)] p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-sm">AI Proposal Card (HITL)</span>
-                  <span class="badge-ok px-2 py-0.5 rounded-full font-mono font-semibold">92% · LOW RISK</span>
-                </div>
-                <p class="text-[var(--muted-foreground)] leading-relaxed">Recommendation: <strong>APPROVE up to ₹70,000</strong> based on strong Q4 bank balance and prime bureau band (715). Prompt hash: <span class="font-mono">8f3a…21c9</span> · Cost: <span class="font-mono">$0.02</span>.</p>
-                <div class="text-[var(--muted-foreground)]">Citations: <span class="font-mono badge-mut px-1.5 py-0.5 rounded">doc:bank_stmt_q4</span> <span class="font-mono badge-mut px-1.5 py-0.5 rounded">credit:score_715</span></div>
-                ${state.aiDecision ? `<div class="p-2.5 rounded-lg badge-ok font-semibold">✓ Recorded: ${state.aiDecision} (audited in AGENT category)</div>` : `
-                  <div class="grid grid-cols-3 gap-2 pt-1">
-                    <button data-ai="ACCEPTED" class="py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Accept</button>
-                    <button data-ai="EDITED_OVERRIDE" class="py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">Override</button>
-                    <button data-ai="REJECTED" class="py-1.5 rounded-lg border border-[var(--error)] text-[var(--error)] font-semibold">Reject</button>
+              <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--primary)] p-4 space-y-3 h-fit">
+                <div class="flex justify-between items-center"><span class="font-bold text-sm">AI Proposal Card (HITL)</span><span class="badge-ok px-2 py-0.5 rounded-full font-mono">${c.aiConfidence}% · ${c.aiRisk}</span></div>
+                <p class="text-[var(--muted-foreground)]">Recommendation: <strong>APPROVE</strong> based on Q4 balance &amp; bureau score 715. Prompt hash: <span class="font-mono">8f3a…21c9</span> · Cost: <span class="font-mono">$0.02</span>.</p>
+                ${c.aiDecision ? `<div class="p-2.5 rounded-lg badge-ok font-semibold">✓ Decision logged: ${c.aiDecision}</div>` : `
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-ai="ACCEPTED" class="btn-pri">Accept</button>
+                    <button type="button" data-ai="OVERRIDE" class="btn-sec">Override</button>
+                    <button type="button" data-ai="REJECTED" class="btn-err">Reject</button>
                   </div>
                 `}
               </div>
@@ -927,191 +1060,494 @@
       },
 
       // 14. Archived Case (Read-Only)
-      'archived-case': () => `
-        <div class="space-y-4 text-xs">
-          <div class="rounded-2xl p-4 badge-mut flex flex-wrap items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="font-bold text-sm text-[var(--foreground)]">🗄 ARCHIVED CASE · READ-ONLY (arch_cases)</div>
-              <div class="font-mono">policy: archival:loan_app_closed · archived_at: 2026-12-20T02:30Z · original_release_id: v1.0.0</div>
-            </div>
-            <button data-toast="Admin restore moves CASE-4F12 back to hot tables & emits CASE_RESTORED audit" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Restore to Active Tables</button>
+      'archived-case': () => {
+        const archivedList = state.cases.filter(c => c.archived);
+        return `
+          <div class="space-y-4 text-xs">
+            ${archivedList.length ? archivedList.map(c => `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                  <div>
+                    <div class="font-bold text-sm">🗄 ${c.id} · ${esc(c.title)} <span class="badge-mut px-2 py-0.5 rounded ml-1">READ-ONLY (arch_cases)</span></div>
+                    <div class="font-mono text-[var(--muted-foreground)] mt-1">policy: ${c.archivePolicy || 'archival:loan_app_closed'} · release: ${c.release} · archived_at: ${c.archivedAt || 'just now'}</div>
+                  </div>
+                  <button type="button" data-restore-case="${c.id}" class="btn-pri">Restore to Active Tables</button>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Status</div><div class="font-mono font-bold">${c.status}</div></div>
+                  <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Amount</div><div class="font-mono font-bold">${esc(c.data.requested_amount)}</div></div>
+                  <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Comments / Files</div><div class="font-mono">${c.comments.length} / ${c.attachments.length}</div></div>
+                </div>
+              </div>
+            `).join('') : '<div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-8 text-center text-[var(--muted-foreground)]">No archived cases yet. Run an archival sweep on Screen #8!</div>'}
           </div>
-          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 grid sm:grid-cols-3 gap-3 opacity-90">
-            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Case Number</div><div class="font-mono font-bold mt-0.5">CASE-4F12</div></div>
-            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Terminal Status</div><div class="font-mono font-bold mt-0.5">APPROVED</div></div>
-            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Archived Children</div><div class="font-mono mt-0.5">2 tasks · 1 comment · 2 alerts</div></div>
-          </div>
-        </div>
-      `,
+        `;
+      },
 
       // 15. Tenant Audit Explorer
-      'audit-explorer': () => `
-        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${['ALL','DESIGN','CASE','TASK','HUMAN','AGENT','SECURITY','RELEASE','ARCHIVAL'].map(c => `<span class="px-2 py-0.5 rounded-full font-mono ${c==='ALL'?'badge-pri':'badge-mut'}">${c}</span>`).join('')}
+      'audit-explorer': () => {
+        const q = state.auditSearch.trim().toLowerCase();
+        const list = state.auditLog.filter(a => (state.auditFilter === 'ALL' || a.cat === state.auditFilter) && (!q || JSON.stringify(a).toLowerCase().includes(q)));
+        return `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${['ALL','DESIGN','CASE','TASK','HUMAN','AGENT','SECURITY','RELEASE','ARCHIVAL'].map(c => `<button type="button" data-aud-cat="${c}" class="px-2 py-0.5 rounded-full font-mono ${state.auditFilter===c?'badge-pri':'badge-mut'}">${c}</button>`).join('')}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <input id="aud-search" value="${esc(state.auditSearch)}" placeholder="Search audit..." class="field-input w-40" />
+                <button type="button" id="export-csv" class="btn-sec">Export CSV</button>
+                <button type="button" id="export-json" class="btn-sec">Export JSON</button>
+              </div>
             </div>
-            <div class="flex gap-2">
-              <button data-toast="Exported tenant audit trail as CSV" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">Export CSV</button>
-              <button data-toast="Exported tenant audit trail as JSON" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">Export JSON</button>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-2">Time</th><th class="py-2 px-2">Category</th><th class="py-2 px-2">Event</th><th class="py-2 px-2">Actor</th><th class="py-2 pl-2">Hash Chain</th></tr></thead>
+                <tbody class="divide-y divide-[var(--border)] font-mono">
+                  ${list.map(a => `
+                    <tr data-exp-aud="${a.id}" class="cursor-pointer hover:bg-[var(--content)]">
+                      <td class="py-2 pr-2">${a.time}</td>
+                      <td class="py-2 px-2"><span class="badge-pri px-2 py-0.5 rounded">${a.cat}</span></td>
+                      <td class="py-2 px-2">${a.event}</td>
+                      <td class="py-2 px-2">${esc(a.actor)}</td>
+                      <td class="py-2 pl-2">${a.hash} ✓</td>
+                    </tr>
+                    ${state.expandedAuditId===a.id ? `<tr><td colspan="5" class="p-3 bg-[var(--content)]"><pre class="text-xs whitespace-pre-wrap">${esc(JSON.stringify(a.details, null, 2))}</pre></td></tr>` : ''}
+                  `).join('')}
+                </tbody>
+              </table>
             </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-3">Time</th><th class="py-2 px-3">Category</th><th class="py-2 px-3">Event</th><th class="py-2 px-3">Actor</th><th class="py-2 pl-3">SHA-256 Chain</th></tr></thead>
-              <tbody class="divide-y divide-[var(--border)] font-mono">
-                <tr><td class="py-2 pr-3">17:52:45Z</td><td class="py-2 px-3"><span class="badge-pri px-2 py-0.5 rounded">RELEASE</span></td><td class="py-2 px-3">PROMOTION_ROLLED_BACK</td><td class="py-2 px-3">release-mgr@a</td><td class="py-2 pl-3">91ab…e402 ✓</td></tr>
-                <tr><td class="py-2 pr-3">17:52:08Z</td><td class="py-2 px-3"><span class="badge-warn px-2 py-0.5 rounded">AGENT</span></td><td class="py-2 px-3">CONFIDENCE_GATED</td><td class="py-2 px-3">llm:credit_model</td><td class="py-2 pl-3">4d22…81f0 ✓</td></tr>
-                <tr><td class="py-2 pr-3">17:40:27Z</td><td class="py-2 px-3"><span class="badge-err px-2 py-0.5 rounded">SECURITY</span></td><td class="py-2 px-3">SOD_VIOLATION_BLOCKED</td><td class="py-2 px-3">maker@a</td><td class="py-2 pl-3">c019…33a1 ✓</td></tr>
-                <tr><td class="py-2 pr-3">17:40:26Z</td><td class="py-2 px-3"><span class="badge-mut px-2 py-0.5 rounded">ARCHIVAL</span></td><td class="py-2 px-3">ARCHIVAL_RUN_COMPLETED</td><td class="py-2 px-3">archival-engine</td><td class="py-2 pl-3">7f99…0bc4 ✓</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `,
+        `;
+      },
 
-      // 16. GitOps Repos & Release PRs
+      // 16. GitOps Repos
       'alm-repos': () => `
         <div class="space-y-4 text-xs">
-          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-wrap justify-between items-center gap-3">
             <div>
-              <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Connected Tenant GitOps Repo (1 Repo / Tenant)</div>
+              <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Tenant GitOps Repo (1 Repo / Tenant)</div>
               <div class="text-base font-mono font-bold mt-1">github.com/tenant-acme/verveops-apps</div>
-              <div class="text-[var(--muted-foreground)]">branch: main · last synced commit: <span class="font-mono">73a8b91e</span></div>
             </div>
             <span class="badge-ok px-3 py-1 rounded-full font-semibold">Connected ✓</span>
           </div>
           <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
-            <div class="font-bold text-sm pb-2 border-b border-[var(--border)]">Open Release Pull Requests</div>
-            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-              <div><span class="font-mono font-bold">#142</span> · Release <span class="font-mono">app:loan_origination v1.3.0</span> <span class="badge-ok px-2 py-0.5 rounded ml-1">validate-app.yml ✓</span></div>
-              <button data-goto="alm-diff" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">View Diff</button>
-            </div>
-          </div>
-        </div>
-      `,
-
-      // 17. Visual Dry-Run Diff & Risk Viewer
-      'alm-diff': () => `
-        <div class="space-y-4 text-xs">
-          <div class="grid sm:grid-cols-4 gap-3">
-            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Risk Score</div><div class="text-2xl font-bold text-[var(--warning)] mt-1">42 / 100</div></div>
-            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Blocking Errors</div><div class="text-2xl font-bold text-[var(--success)] mt-1">0</div></div>
-            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">FLS Warnings</div><div class="text-2xl font-bold text-[var(--warning)] mt-1">1</div></div>
-            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Archival Guards</div><div class="text-2xl font-bold text-[var(--success)] mt-1">Pass</div></div>
-          </div>
-          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
-            <div class="font-bold text-sm pb-2 border-b border-[var(--border)]">Structural Diff (v1.2.0 → v1.3.0)</div>
-            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-mono">field:loan_app.business_sector</span><span class="badge-ok px-2 py-0.5 rounded font-mono">ADDED</span></div>
-            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-mono">role:maker|field:loan_app.tax_pan_number</span><span class="badge-warn px-2 py-0.5 rounded font-mono">FLS WIDENING: HIDDEN → MASKED</span></div>
-            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-mono">archival:loan_app_closed</span><span class="badge-mut px-2 py-0.5 rounded font-mono">MODIFIED (90d → 120d)</span></div>
-          </div>
-        </div>
-      `,
-
-      // 18. Environment Bindings Editor
-      'alm-bindings': () => `
-        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden text-xs">
-          <div class="flex overflow-x-auto whitespace-nowrap border-b border-[var(--border)] px-3 gap-1">
-            ${['DEV','QA','UAT','PROD'].map(e => `<button type="button" data-env="${e}" class="tab-btn px-4 py-3 font-mono ${state.envTab === e ? 'active' : 'text-[var(--muted-foreground)]'}">${e}</button>`).join('')}
-          </div>
-          <div class="p-4 space-y-3 overflow-x-auto">
-            <div class="flex justify-between items-center">
-              <span class="font-semibold">Aliases mapped for <span class="font-mono text-[var(--primary)]">${state.envTab}</span> (no raw secrets stored!)</span>
-              <span class="badge-ok px-2.5 py-0.5 rounded-full font-semibold">All Required Bound ✓</span>
-            </div>
-            <table class="w-full text-left border-collapse">
-              <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-3">Alias Key</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Target / Ref</th></tr></thead>
-              <tbody class="divide-y divide-[var(--border)] font-mono">
-                <tr><td class="py-2.5 pr-3">llm:credit_model</td><td class="py-2.5 px-3"><span class="badge-pri px-2 py-0.5 rounded">LLM_MODEL</span></td><td class="py-2.5 px-3">vault://${state.envTab.toLowerCase()}/llm/vertex-gemini</td></tr>
-                <tr><td class="py-2.5 pr-3">teams:credit</td><td class="py-2.5 px-3"><span class="badge-mut px-2 py-0.5 rounded">TEAMS_WEBHOOK</span></td><td class="py-2.5 px-3">vault://${state.envTab.toLowerCase()}/teams/credit-desk</td></tr>
-                <tr><td class="py-2.5 pr-3">secret:core_bank_api</td><td class="py-2.5 px-3"><span class="badge-warn px-2 py-0.5 rounded">SECRET_REF</span></td><td class="py-2.5 px-3">vault://${state.envTab.toLowerCase()}/bank/token</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `,
-
-      // 19. ServiceNow CHG & Rollback Tracker
-      'alm-changes': () => `
-        <div class="space-y-4 text-xs">
-          <div class="grid md:grid-cols-4 gap-3">
-            ${[['DEV','v1.3.0','badge-ok'],['QA','v1.3.0','badge-ok'],['UAT','v1.2.0','badge-ok'],['PROD','v1.1.0 (CHG Gate)','badge-warn']].map(([e,v,c]) => `
-              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex justify-between items-center">
-                <div><div class="font-mono font-bold text-sm">${e}</div><div class="font-mono text-[var(--muted-foreground)]">${v}</div></div>
-                <span class="px-2 py-0.5 rounded-full ${c}">Active</span>
+            <div class="font-bold text-sm pb-2 border-b border-[var(--border)]">Release Pull Requests (${state.prs.length})</div>
+            ${state.prs.map(pr => `
+              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap justify-between items-center gap-2">
+                <div><span class="font-mono font-bold">#${pr.id}</span> · <span class="font-mono">${pr.app} ${pr.version}</span> <span class="badge-ok px-2 py-0.5 rounded ml-1">validate-app.yml ${pr.checks}</span> ${pr.packaged?'<span class="badge-pri px-2 py-0.5 rounded ml-1">.wfp.zip signed ✓</span>':''}</div>
+                <div class="flex gap-2">
+                  <button data-goto="alm-diff" class="btn-sec py-1">Diff</button>
+                  ${!pr.packaged ? `<button type="button" data-pkg-pr="${pr.id}" class="btn-pri py-1">Sign .wfp.zip</button>` : ''}
+                </div>
               </div>
             `).join('')}
           </div>
-          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="font-mono text-base font-bold">CHG0010042 · NORMAL · PROD</div>
-                <div class="text-[var(--muted-foreground)]">Window: 2026-12-28 22:00 – 23:30 UTC · Approved by: cab-chair@acme.local (Mock ServiceNow Stub)</div>
-              </div>
-              <span class="badge-ok px-3 py-1 rounded-full font-semibold">APPROVED · Window Active</span>
+        </div>
+      `,
+
+      // 17. Dry-Run Diff Viewer
+      'alm-diff': () => {
+        const d = computeDiff();
+        return `
+          <div class="space-y-4 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Risk Score</div><div class="text-2xl font-bold ${d.risk>=50?'text-[var(--error)]':d.risk>=20?'text-[var(--warning)]':'text-[var(--success)]'}">${d.risk}/100</div></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Blockers</div><div class="text-2xl font-bold">${d.blockers.length}</div></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">FLS Warnings</div><div class="text-2xl font-bold">${d.secWarnings.length}</div></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Archival Guards</div><div class="text-2xl font-bold">${d.archWarnings.length?'Warn':'Pass'}</div></div>
             </div>
-            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap justify-between items-center gap-2">
-              <span class="font-mono">Deployment History · pkg sha256: 9f4c…e21a · smoke_test: PASS</span>
-              <button data-toast="One-click rollback flips apps.active_release_id back to v1.0.0" class="px-3 py-1.5 rounded-lg border border-[var(--error)] text-[var(--error)] font-semibold">One-Click Rollback</button>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+              <div class="font-bold text-sm pb-2 border-b border-[var(--border)]">Live Structural Diff (computed from your Studio edits)</div>
+              ${d.items.length ? d.items.map(it => `<div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex flex-wrap justify-between gap-2"><span class="font-mono">${esc(it.key)}</span><span class="px-2 py-0.5 rounded font-mono ${it.cls}">${it.kind} · ${esc(it.msg)}</span></div>`).join('') : '<div class="p-4 text-center text-[var(--muted-foreground)]">No changes yet! Edit a field in Data Modeler (#3), FLS Matrix (#6), or Archival Policy (#8) to see live diffs here.</div>'}
             </div>
           </div>
-        </div>
-      `
+        `;
+      },
+
+      // 18. Environment Bindings Editor
+      'alm-bindings': () => {
+        const list = state.bindings[state.envTab] || [];
+        return `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden text-xs">
+            <div class="flex overflow-x-auto whitespace-nowrap border-b border-[var(--border)] px-3 gap-1">
+              ${['DEV','QA','UAT','PROD'].map(e => `<button type="button" data-env="${e}" class="tab-btn px-4 py-3 font-mono ${state.envTab===e?'active':'text-[var(--muted-foreground)]'}">${e}</button>`).join('')}
+            </div>
+            <div class="p-4 space-y-3">
+              <form id="add-binding-form" class="grid sm:grid-cols-12 gap-2">
+                <input id="ab-alias" placeholder="alias (e.g. smtp:alerts)" class="field-input sm:col-span-4 font-mono" required />
+                <select id="ab-type" class="field-input sm:col-span-3"><option>CONNECTOR_URL</option><option>SECRET_REF</option><option>LLM_MODEL</option><option>MCP_ENDPOINT</option><option>TEAMS_WEBHOOK</option><option>SMTP_ALIAS</option></select>
+                <input id="ab-val" placeholder="vault://..." class="field-input sm:col-span-3 font-mono" required />
+                <button type="submit" class="btn-pri sm:col-span-2">+ Bind</button>
+              </form>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-2">Alias</th><th class="py-2 px-2">Type</th><th class="py-2 px-2">Reference (no raw secrets)</th></tr></thead>
+                  <tbody class="divide-y divide-[var(--border)] font-mono">
+                    ${list.map(b => `<tr><td class="py-2 pr-2">${esc(b.alias)}</td><td class="py-2 px-2"><span class="badge-pri px-2 py-0.5 rounded">${b.type}</span></td><td class="py-2 px-2">${esc(b.value)}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // 19. ServiceNow CHG & Rollback Tracker
+      'alm-changes': () => {
+        const chg = state.changes[0];
+        return `
+          <div class="space-y-4 text-xs">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              ${['DEV','QA','UAT','PROD'].map(e => `<div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex justify-between items-center"><div><div class="font-mono font-bold text-sm">${e}</div><div class="font-mono text-[var(--muted-foreground)]">${state.envActiveVersions[e]}</div></div><span class="${e==='PROD'?'badge-warn':'badge-ok'} px-2 py-0.5 rounded-full">Live</span></div>`).join('')}
+            </div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                  <div class="font-mono text-base font-bold">${chg.chg} · ${chg.type} · ${chg.target} (${chg.version})</div>
+                  <div class="text-[var(--muted-foreground)]">Window: ${chg.window} · Approved by: ${chg.approvedBy || 'Pending CAB'}</div>
+                </div>
+                <span class="${chg.status==='APPROVED' || chg.status==='CLOSED_COMPLETE'?'badge-ok':chg.status==='CLOSED_UNSUCCESSFUL'?'badge-err':'badge-warn'} px-3 py-1 rounded-full font-mono font-semibold">${chg.status}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--border)]">
+                <label class="flex items-center gap-2"><input id="sim-smoke-fail" type="checkbox" ${state.simulateSmokeFail?'checked':''} class="accent-[var(--primary)]" /> Simulate smoke-test failure (tests auto-rollback)</label>
+                <div class="flex flex-wrap gap-2 ml-auto">
+                  <button type="button" id="approve-chg-btn" class="btn-sec" ${chg.status!=='PENDING_CAB'?'disabled':''}>Approve CAB</button>
+                  <button type="button" id="promote-prod-btn" class="btn-pri">Promote to PROD</button>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 overflow-x-auto">
+              <div class="font-bold text-sm pb-2 border-b border-[var(--border)]">Deployment History</div>
+              <table class="w-full text-left border-collapse font-mono">
+                <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-2">Time</th><th class="py-2 px-2">Env</th><th class="py-2 px-2">Ver</th><th class="py-2 px-2">Action</th><th class="py-2 px-2">Status</th><th class="py-2 px-2">CHG</th><th class="py-2 pl-2 text-right">Rollback</th></tr></thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${state.deployments.map(dep => `
+                    <tr>
+                      <td class="py-2 pr-2">${dep.time}</td><td class="py-2 px-2">${dep.env}</td><td class="py-2 px-2">${dep.version}</td>
+                      <td class="py-2 px-2">${dep.action}</td><td class="py-2 px-2"><span class="${dep.status==='SUCCEEDED'?'badge-ok':'badge-err'} px-2 py-0.5 rounded">${dep.status}</span></td>
+                      <td class="py-2 px-2">${dep.chg}</td>
+                      <td class="py-2 pl-2 text-right"><button type="button" data-rollback="${dep.version}" class="btn-err py-1">Rollback Here</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
     };
 
-    function wireStageEvents() {
-      document.querySelectorAll('[data-goto]').forEach(el => {
-        el.addEventListener('click', () => { state.screenId = el.dataset.goto; render(); });
-      });
-      document.querySelectorAll('[data-toast]').forEach(el => {
-        el.addEventListener('click', () => showToast(el.dataset.toast));
-      });
-      document.querySelectorAll('[data-node]').forEach(el => {
-        el.addEventListener('click', () => { state.selectedNode = el.dataset.node; render(); });
-      });
-      document.querySelectorAll('[data-fls]').forEach(el => {
-        el.addEventListener('click', () => {
-          const [field, role] = el.dataset.fls.split('|');
-          const order = ['HIDDEN', 'MASKED', 'READ_ONLY', 'EDITABLE'];
-          const cur = state.flsMatrix[field][role];
-          state.flsMatrix[field][role] = order[(order.indexOf(cur) + 1) % order.length];
-          render();
-          showToast(`${role} on ${field.split('.')[1]} → ${state.flsMatrix[field][role]}`);
-        });
-      });
-      document.querySelectorAll('[data-inbox]').forEach(el => {
-        el.addEventListener('click', () => { state.inboxTab = el.dataset.inbox; render(); });
-      });
-      document.querySelectorAll('[data-env]').forEach(el => {
-        el.addEventListener('click', () => { state.envTab = el.dataset.env; render(); });
-      });
-      document.querySelectorAll('[data-nch]').forEach(el => {
-        el.addEventListener('click', () => { state.notifChannel = el.dataset.nch; render(); });
-      });
-      document.querySelectorAll('[data-arch-state]').forEach(el => {
-        el.addEventListener('click', () => {
-          const k = el.dataset.archState;
-          state.archStates[k] = !state.archStates[k];
-          render();
-        });
-      });
-      document.querySelectorAll('[data-arch-scope]').forEach(el => {
-        el.addEventListener('change', () => { state.archScopes[el.dataset.archScope] = el.checked; });
-      });
-      const ad = document.getElementById('arch-days');
-      if (ad) ad.addEventListener('input', e => { state.archDays = Number(e.target.value); render(); });
-      const ac = document.getElementById('arch-cold');
-      if (ac) ac.addEventListener('input', e => { state.archColdDays = Number(e.target.value); render(); });
-      const holdBtn = document.getElementById('toggle-hold');
-      if (holdBtn) holdBtn.addEventListener('click', () => {
-        state.legalHold = !state.legalHold;
+    function wireStage() {
+      const byId = id => document.getElementById(id);
+      document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => { state.screenId = el.dataset.goto; render(); }));
+      document.querySelectorAll('[data-pick-persona]').forEach(el => el.addEventListener('click', () => { state.persona = el.dataset.pickPersona; render(); showToast(`Signed in persona: ${state.persona}`); }));
+      if (byId('login-tenant')) byId('login-tenant').addEventListener('change', e => state.tenant = e.target.value);
+      if (byId('login-env')) byId('login-env').addEventListener('change', e => { state.envTab = e.target.value; render(); });
+      if (byId('login-go-ws')) byId('login-go-ws').addEventListener('click', () => { state.screenId = 'workspace-home'; render(); });
+      if (byId('login-go-studio')) byId('login-go-studio').addEventListener('click', () => { state.persona = 'designer'; state.screenId = 'studio-apps'; render(); });
+
+      // Apps catalog
+      document.querySelectorAll('[data-app-filter]').forEach(el => el.addEventListener('click', () => { state.appFilter = el.dataset.appFilter; render(); }));
+      if (byId('new-app-form')) byId('new-app-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = byId('new-app-name').value.trim();
+        if (!name) return;
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+        state.apps.unshift({ key: `app:${slug}`, name, ver: 'v0.1.0', status: 'DRAFT', summary: '1 entity · Draft created in Studio' });
+        logAudit('DESIGN', 'APP_CREATED', `${state.persona}@acme.local`, { key: `app:${slug}`, name });
+        showToast(`Created ${name} (app:${slug})`);
         render();
-        showToast(state.legalHold ? 'Legal hold ENABLED — case excluded from archival' : 'Legal hold RELEASED');
       });
-      document.querySelectorAll('[data-ai]').forEach(el => {
-        el.addEventListener('click', () => { state.aiDecision = el.dataset.ai; render(); showToast(`AI Proposal ${state.aiDecision}`); });
+
+      // Data Modeler
+      document.querySelectorAll('[data-ent]').forEach(el => el.addEventListener('click', () => { state.selectedEntity = el.dataset.ent; render(); }));
+      if (byId('add-field-form')) byId('add-field-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const slug = byId('new-field-slug').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
+        if (!slug) return;
+        const ent = state.entities[state.selectedEntity];
+        const shortEnt = state.selectedEntity.split(':')[1];
+        const fullKey = `field:${shortEnt}.${slug}`;
+        ent.fields.push({ key: fullKey, type: byId('new-field-type').value, required: byId('new-field-req').checked, indexed: false, pii: byId('new-field-pii').checked, mask: 'XXXX-{{last4}}' });
+        logAudit('DESIGN', 'FIELD_ADDED', `${state.persona}@acme.local`, { entity: state.selectedEntity, field: fullKey });
+        showToast(`Added ${fullKey} — check Dry-Run Diff (#17)!`);
+        render();
       });
+      document.querySelectorAll('[data-ftog]').forEach(el => el.addEventListener('click', () => {
+        const [i, prop] = el.dataset.ftog.split('|');
+        const f = state.entities[state.selectedEntity].fields[Number(i)];
+        f[prop] = !f[prop];
+        render();
+      }));
+      document.querySelectorAll('[data-fdel]').forEach(el => el.addEventListener('click', () => {
+        const removed = state.entities[state.selectedEntity].fields.splice(Number(el.dataset.fdel), 1)[0];
+        logAudit('DESIGN', 'FIELD_REMOVED', `${state.persona}@acme.local`, { field: removed.key });
+        showToast(`Removed ${removed.key} (flagged as breaking in Diff #17)`);
+        render();
+      }));
+
+      // Process Builder
+      document.querySelectorAll('[data-node]').forEach(el => el.addEventListener('click', () => { state.selectedNode = el.dataset.node; render(); }));
+      const selNode = state.nodes.find(n => n.id === state.selectedNode);
+      if (selNode && byId('ni-label')) byId('ni-label').addEventListener('change', e => { selNode.label = e.target.value; render(); });
+      if (selNode && byId('ni-group')) byId('ni-group').addEventListener('change', e => { selNode.group = e.target.value; });
+      if (selNode && byId('ni-sla')) byId('ni-sla').addEventListener('change', e => { selNode.slaHours = Number(e.target.value) || 0; render(); });
+      document.querySelectorAll('[data-hitl]').forEach(el => el.addEventListener('click', () => { selNode.hitlMode = el.dataset.hitl; render(); showToast(`HITL mode → ${selNode.hitlMode}`); }));
+      if (selNode && byId('ni-conf')) byId('ni-conf').addEventListener('input', e => { selNode.threshold = Number(e.target.value); render(); });
+      if (selNode && byId('ni-tok')) byId('ni-tok').addEventListener('change', e => { selNode.maxTokens = Number(e.target.value); });
+      if (selNode && byId('ni-cost')) byId('ni-cost').addEventListener('change', e => { selNode.maxCost = Number(e.target.value); });
+      if (byId('add-proc-node')) byId('add-proc-node').addEventListener('click', () => {
+        const idx = state.nodes.length - 1;
+        state.nodes.splice(idx, 0, { id: 'review_' + idx, type: 'HUMAN', label: 'Escalation Review', queue: 'case-tq', group: 'team:leads', slaHours: 8, badge: 'badge-mut', detail: 'Added human review step.' });
+        showToast('Inserted Escalation Review node');
+        render();
+      });
+      if (byId('validate-dsl-btn')) byId('validate-dsl-btn').addEventListener('click', () => {
+        state.dslValidationMsg = `DAG Valid ✓ · ${state.nodes.length} nodes · 0 cycles · 1 END`;
+        showToast(state.dslValidationMsg);
+        render();
+      });
+
+      // Screen Builder
+      document.querySelectorAll('[data-add-block]').forEach(el => el.addEventListener('click', () => {
+        const id = 'b' + Date.now();
+        state.formBlocks.push({ id, label: el.dataset.addBlock, kind: el.dataset.addBlock, binding: 'field:loan_app.custom', visibleWhen: 'true', required: false });
+        state.selectedBlockId = id;
+        render();
+      }));
+      document.querySelectorAll('[data-sel-block]').forEach(el => el.addEventListener('click', e => {
+        if (e.target.tagName === 'BUTTON') return;
+        state.selectedBlockId = el.dataset.selBlock; render();
+      }));
+      document.querySelectorAll('[data-move-block]').forEach(el => el.addEventListener('click', () => {
+        const [i, dir] = el.dataset.moveBlock.split('|').map(Number);
+        const ni = i + dir;
+        if (ni < 0 || ni >= state.formBlocks.length) return;
+        const [item] = state.formBlocks.splice(i, 1);
+        state.formBlocks.splice(ni, 0, item);
+        render();
+      }));
+      document.querySelectorAll('[data-del-block]').forEach(el => el.addEventListener('click', () => {
+        state.formBlocks = state.formBlocks.filter(b => b.id !== el.dataset.delBlock);
+        render();
+      }));
+      const selBlk = state.formBlocks.find(b => b.id === state.selectedBlockId);
+      if (selBlk && byId('bp-label')) byId('bp-label').addEventListener('change', e => { selBlk.label = e.target.value; render(); });
+      if (selBlk && byId('bp-bind')) byId('bp-bind').addEventListener('change', e => { selBlk.binding = e.target.value; render(); });
+      if (selBlk && byId('bp-vis')) byId('bp-vis').addEventListener('change', e => { selBlk.visibleWhen = e.target.value; render(); });
+      if (selBlk && byId('bp-req')) byId('bp-req').addEventListener('change', e => { selBlk.required = e.target.checked; });
+
+      // Access Matrix
+      document.querySelectorAll('[data-fls]').forEach(el => el.addEventListener('click', () => {
+        const [field, role] = el.dataset.fls.split('|');
+        const order = ['HIDDEN', 'MASKED', 'READ_ONLY', 'EDITABLE'];
+        state.flsMatrix[field][role] = order[(order.indexOf(state.flsMatrix[field][role]) + 1) % 4];
+        logAudit('DESIGN', 'FLS_UPDATED', `${state.persona}@acme.local`, { field, role, permission: state.flsMatrix[field][role] });
+        showToast(`${role} on ${field.split('.')[1]} → ${state.flsMatrix[field][role]}`);
+        render();
+      }));
+      document.querySelectorAll('[data-abac]').forEach(el => el.addEventListener('change', () => { state.abacScopes[el.dataset.abac] = el.value; showToast(`ABAC ${el.dataset.abac} → ${el.value}`); }));
+      if (byId('toggle-sod')) byId('toggle-sod').addEventListener('click', () => { state.sodMode = state.sodMode === 'HARD_BLOCK' ? 'WARN_AUDIT' : 'HARD_BLOCK'; render(); });
+
+      // Notification Rules
+      if (byId('nr-event')) byId('nr-event').addEventListener('change', e => { state.notifEvent = e.target.value; render(); });
+      document.querySelectorAll('[data-nch]').forEach(el => el.addEventListener('click', () => { state.notifChannel = el.dataset.nch; render(); }));
+      if (byId('nr-subj')) byId('nr-subj').addEventListener('input', e => { state.notifSubject = e.target.value; });
+      if (byId('nr-subj')) byId('nr-subj').addEventListener('change', () => render());
+      if (byId('nr-body')) byId('nr-body').addEventListener('change', e => { state.notifBody = e.target.value; render(); });
+      if (byId('nr-mask')) byId('nr-mask').addEventListener('change', e => { state.notifMaskPii = e.target.checked; render(); });
+
+      // Archival Policy
+      document.querySelectorAll('[data-arch-state]').forEach(el => el.addEventListener('click', () => { state.archStates[el.dataset.archState] = !state.archStates[el.dataset.archState]; render(); }));
+      document.querySelectorAll('[data-arch-scope]').forEach(el => el.addEventListener('change', () => { state.archScopes[el.dataset.archScope] = el.checked; }));
+      if (byId('arch-days')) byId('arch-days').addEventListener('input', e => { state.archDays = Number(e.target.value); render(); });
+      if (byId('arch-cold')) byId('arch-cold').addEventListener('input', e => { state.archColdDays = Number(e.target.value); render(); });
+      if (byId('run-arch-sweep')) byId('run-arch-sweep').addEventListener('click', () => {
+        const activeStates = Object.entries(state.archStates).filter(([,v]) => v).map(([k]) => k);
+        let archived = 0, skippedHold = 0;
+        for (const c of state.cases) {
+          if (!c.archived && activeStates.includes(c.status) && (c.closedDaysAgo ?? -1) >= state.archDays) {
+            if (c.legalHold) { skippedHold++; continue; }
+            c.archived = true; c.archivePolicy = 'archival:loan_app_closed'; c.archivedAt = new Date().toISOString().slice(0,16) + 'Z';
+            archived++;
+          }
+        }
+        state.lastSweepSummary = `Sweep done: archived=${archived}, skippedLegalHold=${skippedHold}`;
+        logAudit('ARCHIVAL', 'ARCHIVAL_RUN_COMPLETED', 'archival-engine', { archived, skippedHold, retentionDays: state.archDays });
+        showToast(state.lastSweepSummary);
+        render();
+      });
+
+      // Dashboard Designer
+      document.querySelectorAll('[data-dash-role]').forEach(el => el.addEventListener('click', () => { state.dashboardRole = el.dataset.dashRole; render(); }));
+      if (byId('add-widget-btn')) byId('add-widget-btn').addEventListener('click', () => {
+        const w = byId('add-widget-sel').value;
+        (state.dashboardWidgets[state.dashboardRole] ||= []).push(w);
+        render();
+      });
+      document.querySelectorAll('[data-del-widget]').forEach(el => el.addEventListener('click', () => {
+        state.dashboardWidgets[state.dashboardRole].splice(Number(el.dataset.delWidget), 1);
+        render();
+      }));
+
+      // Publish PR
+      if (byId('open-pr-btn')) byId('open-pr-btn').addEventListener('click', () => {
+        const num = 142 + state.prs.length;
+        state.prs.unshift({ id: num, app: 'app:loan_origination', version: `v1.${state.prs.length + 2}.0`, branch: `release/loan-pr-${num}`, status: 'OPEN', checks: 'PASS', pkgSha: 'a1b2…c3d4', packaged: false });
+        logAudit('RELEASE', 'PR_OPENED', `${state.persona}@acme.local`, { pr: `#${num}` });
+        showToast(`Opened GitHub PR #${num} — jump to ALM #16 to sign!`);
+        state.screenId = 'alm-repos';
+        render();
+      });
+
+      // Workspace & Inbox
+      document.querySelectorAll('[data-inbox]').forEach(el => el.addEventListener('click', () => { state.inboxTab = el.dataset.inbox; render(); }));
+      if (byId('inbox-search')) byId('inbox-search').addEventListener('change', e => { state.inboxSearch = e.target.value; render(); });
+      document.querySelectorAll('[data-claim]').forEach(el => el.addEventListener('click', () => {
+        const c = state.cases.find(x => x.id === el.dataset.claim);
+        if (c) { c.assignee = state.persona; logAudit('TASK', 'TASK_CLAIMED', `${state.persona}@acme.local`, { caseId: c.id }); showToast(`Claimed ${c.id}`); render(); }
+      }));
+      document.querySelectorAll('[data-open-case]').forEach(el => el.addEventListener('click', () => {
+        const c = state.cases.find(x => x.id === el.dataset.openCase);
+        if (!c) return;
+        state.activeCaseId = c.id;
+        state.screenId = c.archived ? 'archived-case' : 'case-360';
+        render();
+      }));
+      if (byId('new-case-form')) byId('new-case-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = 'CASE-' + Math.random().toString(16).slice(2, 6).toUpperCase();
+        const title = byId('nc-title').value.trim();
+        const amt = byId('nc-amount').value.trim();
+        state.cases.unshift({
+          id, title, status: 'OPEN', stage: 'Maker Verification', owner: 'requestor', assignee: null, group: 'team:credit',
+          priority: 'MEDIUM', dueText: 'Due in 24h', createdDaysAgo: 0, closedDaysAgo: null, archived: false, legalHold: false,
+          release: 'v1.2.0', makerCompletedBy: null, aiReview: true, aiDecision: null, aiConfidence: 87, aiRisk: 'LOW',
+          data: { requested_amount: amt, tax_pan_number: 'NEWPZ1111A', internal_risk_note: '', credit_limit: amt, checker_override: '' },
+          comments: [{ author: `${state.persona}@acme.local`, text: 'Case created in prototype.', time: 'just now' }],
+          attachments: []
+        });
+        logAudit('CASE', 'CASE_CREATED', `${state.persona}@acme.local`, { caseId: id, title, amount: amt });
+        showToast(`Created ${id}`);
+        render();
+      });
+
+      // Case 360
+      const activeCase = state.cases.find(x => x.id === state.activeCaseId);
+      if (byId('case-picker')) byId('case-picker').addEventListener('change', e => { state.activeCaseId = e.target.value; render(); });
+      document.querySelectorAll('[data-case-field]').forEach(el => el.addEventListener('change', () => {
+        if (activeCase) { activeCase.data[el.dataset.caseField] = el.value; logAudit('CASE', 'FIELD_UPDATED', `${state.persona}@acme.local`, { caseId: activeCase.id, field: el.dataset.caseField }); showToast(`Updated ${el.dataset.caseField}`); }
+      }));
+      if (byId('toggle-hold') && activeCase) byId('toggle-hold').addEventListener('click', () => {
+        activeCase.legalHold = !activeCase.legalHold;
+        logAudit('SECURITY', activeCase.legalHold ? 'LEGAL_HOLD_ENABLED' : 'LEGAL_HOLD_RELEASED', `${state.persona}@acme.local`, { caseId: activeCase.id });
+        showToast(activeCase.legalHold ? 'Legal hold enabled (un-archivable)' : 'Legal hold released');
+        render();
+      });
+      if (byId('close-case-btn') && activeCase) byId('close-case-btn').addEventListener('click', () => {
+        if (activeCase.makerCompletedBy === state.persona) {
+          logAudit('SECURITY', 'SOD_VIOLATION_BLOCKED', `${state.persona}@acme.local`, { caseId: activeCase.id, mode: state.sodMode });
+          if (state.sodMode === 'HARD_BLOCK') { showToast('Blocked! Maker cannot approve Checker step (SOD_VIOLATION).'); render(); return; }
+        }
+        activeCase.status = 'APPROVED'; activeCase.stage = 'Closed'; activeCase.closedDaysAgo = 0;
+        logAudit('CASE', 'CASE_CLOSED', `${state.persona}@acme.local`, { caseId: activeCase.id, status: 'APPROVED' });
+        showToast(`${activeCase.id} approved & closed!`);
+        render();
+      });
+      if (byId('comment-form') && activeCase) byId('comment-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const txt = byId('comment-input').value.trim();
+        if (!txt) return;
+        activeCase.comments.push({ author: `${state.persona}@acme.local`, text: txt, time: 'just now' });
+        logAudit('HUMAN', 'COMMENT_ADDED', `${state.persona}@acme.local`, { caseId: activeCase.id });
+        render();
+      });
+      document.querySelectorAll('[data-ai]').forEach(el => el.addEventListener('click', () => {
+        if (!activeCase) return;
+        activeCase.aiDecision = el.dataset.ai;
+        logAudit('AGENT', `AI_PROPOSAL_${el.dataset.ai}`, `${state.persona}@acme.local`, { caseId: activeCase.id, confidence: activeCase.aiConfidence / 100 });
+        showToast(`Recorded AI decision: ${el.dataset.ai}`);
+        render();
+      }));
+
+      // Archived restore
+      document.querySelectorAll('[data-restore-case]').forEach(el => el.addEventListener('click', () => {
+        const c = state.cases.find(x => x.id === el.dataset.restoreCase);
+        if (c) {
+          c.archived = false; c.stage = 'Closed';
+          logAudit('ARCHIVAL', 'CASE_RESTORED', `${state.persona}@acme.local`, { caseId: c.id });
+          showToast(`Restored ${c.id} back to hot tables!`);
+          render();
+        }
+      }));
+
+      // Audit Explorer
+      document.querySelectorAll('[data-aud-cat]').forEach(el => el.addEventListener('click', () => { state.auditFilter = el.dataset.audCat; render(); }));
+      if (byId('aud-search')) byId('aud-search').addEventListener('change', e => { state.auditSearch = e.target.value; render(); });
+      document.querySelectorAll('[data-exp-aud]').forEach(el => el.addEventListener('click', () => { state.expandedAuditId = state.expandedAuditId === el.dataset.expAud ? null : el.dataset.expAud; render(); }));
+      if (byId('export-json')) byId('export-json').addEventListener('click', () => downloadBlob('verveops-audit.json', JSON.stringify(state.auditLog, null, 2), 'application/json'));
+      if (byId('export-csv')) byId('export-csv').addEventListener('click', () => {
+        const csv = 'time,category,event,actor,hash\n' + state.auditLog.map(a => `${a.time},${a.cat},${a.event},${a.actor},${a.hash}`).join('\n');
+        downloadBlob('verveops-audit.csv', csv, 'text/csv');
+      });
+
+      // ALM
+      document.querySelectorAll('[data-pkg-pr]').forEach(el => el.addEventListener('click', () => {
+        const pr = state.prs.find(p => String(p.id) === el.dataset.pkgPr);
+        if (pr) { pr.packaged = true; logAudit('RELEASE', 'PACKAGE_SIGNED', `${state.persona}@acme.local`, { pr: `#${pr.id}`, alg: 'Ed25519' }); showToast(`Signed .wfp.zip for PR #${pr.id} (Ed25519)`); render(); }
+      }));
+      document.querySelectorAll('[data-env]').forEach(el => el.addEventListener('click', () => { state.envTab = el.dataset.env; render(); }));
+      if (byId('add-binding-form')) byId('add-binding-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.bindings[state.envTab].push({ alias: byId('ab-alias').value.trim(), type: byId('ab-type').value, value: byId('ab-val').value.trim() });
+        logAudit('RELEASE', 'ENV_BINDING_UPSERTED', `${state.persona}@acme.local`, { env: state.envTab, alias: byId('ab-alias').value.trim() });
+        showToast(`Bound alias in ${state.envTab}`);
+        render();
+      });
+      if (byId('sim-smoke-fail')) byId('sim-smoke-fail').addEventListener('change', e => { state.simulateSmokeFail = e.target.checked; });
+      if (byId('approve-chg-btn')) byId('approve-chg-btn').addEventListener('click', () => {
+        const chg = state.changes[0];
+        chg.status = 'APPROVED'; chg.approvedBy = 'cab-chair@acme.local';
+        logAudit('RELEASE', 'CHG_APPROVED', 'cab-chair@acme.local', { chg: chg.chg });
+        showToast(`${chg.chg} approved by CAB!`);
+        render();
+      });
+      if (byId('promote-prod-btn')) byId('promote-prod-btn').addEventListener('click', () => {
+        const chg = state.changes[0];
+        if (chg.status !== 'APPROVED') { showToast(`Blocked! ${chg.chg} must be CAB-approved first.`); return; }
+        const prev = state.envActiveVersions.PROD;
+        if (state.simulateSmokeFail) {
+          chg.status = 'CLOSED_UNSUCCESSFUL';
+          state.deployments.unshift({ time: 'Just now', env: 'PROD', version: chg.version, action: 'ROLLBACK', status: 'ROLLED_BACK', chg: chg.chg });
+          logAudit('RELEASE', 'PROMOTION_ROLLED_BACK', `${state.persona}@acme.local`, { chg: chg.chg, restored: prev });
+          showToast(`Smoke test failed! Auto-rolled back to ${prev}.`);
+        } else {
+          state.envActiveVersions.PROD = chg.version;
+          chg.status = 'CLOSED_COMPLETE';
+          state.deployments.unshift({ time: 'Just now', env: 'PROD', version: chg.version, action: 'DEPLOY', status: 'SUCCEEDED', chg: chg.chg });
+          logAudit('RELEASE', 'PROMOTION_DEPLOYED', `${state.persona}@acme.local`, { chg: chg.chg, version: chg.version });
+          showToast(`PROD promoted to ${chg.version}! CHG closed complete.`);
+        }
+        render();
+      });
+      document.querySelectorAll('[data-rollback]').forEach(el => el.addEventListener('click', () => {
+        const ver = el.dataset.rollback;
+        state.envActiveVersions.PROD = ver;
+        state.deployments.unshift({ time: 'Just now', env: 'PROD', version: ver, action: 'ROLLBACK', status: 'SUCCEEDED', chg: 'MANUAL' });
+        logAudit('RELEASE', 'MANUAL_ROLLBACK', `${state.persona}@acme.local`, { target: ver });
+        showToast(`Rolled back PROD to ${ver}`);
+        render();
+      }));
+    }
+
+    function downloadBlob(name, content, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      showToast(`Downloaded ${name}`);
     }
 
     function closeDrawer() {
@@ -1126,15 +1562,27 @@
     document.getElementById('sidebar-backdrop').addEventListener('click', closeDrawer);
     document.getElementById('persona-select').addEventListener('change', e => { state.persona = e.target.value; render(); });
     document.getElementById('screen-search').addEventListener('input', e => renderNav(e.target.value));
-    document.getElementById('prev-screen').addEventListener('click', () => {
-      const i = SCREENS.findIndex(s => s.id === state.screenId);
-      if (i > 0) { state.screenId = SCREENS[i - 1].id; render(); }
-    });
-    document.getElementById('next-screen').addEventListener('click', () => {
-      const i = SCREENS.findIndex(s => s.id === state.screenId);
-      if (i < SCREENS.length - 1) { state.screenId = SCREENS[i + 1].id; render(); }
-    });
+    document.getElementById('reset-demo').addEventListener('click', () => { state = initialState(); state.initialFlsSnapshot = JSON.stringify(state.flsMatrix); render(); showToast('Prototype state reset!'); });
+    document.getElementById('prev-screen').addEventListener('click', () => { const i = SCREENS.findIndex(s => s.id === state.screenId); if (i > 0) { state.screenId = SCREENS[i - 1].id; render(); } });
+    document.getElementById('next-screen').addEventListener('click', () => { const i = SCREENS.findIndex(s => s.id === state.screenId); if (i < SCREENS.length - 1) { state.screenId = SCREENS[i + 1].id; render(); } });
 
+
+    (function initTheme(){
+      const saved = localStorage.getItem('vo-mockup-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const t = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('theme-toggle');
+      if (btn) {
+        btn.textContent = t === 'dark' ? 'Light' : 'Dark';
+        btn.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', cur);
+          localStorage.setItem('vo-mockup-theme', cur);
+          btn.textContent = cur === 'dark' ? 'Light' : 'Dark';
+        });
+      }
+    })();
     render();
   </script>
 </body>
