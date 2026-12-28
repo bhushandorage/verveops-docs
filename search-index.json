@@ -141,7 +141,7 @@
     "title": "11. Phased Delivery Roadmap",
     "section": "Architecture Blueprint (v5)",
     "url": "architecture-blueprint.html#11-phased-delivery-roadmap",
-    "snippet": "1. Phase 1 \u2014 Core Foundation, Metadata & Security"
+    "snippet": "1. Phase 1 \u2014 Core Foundation, Metadata & Security \u2014 \u2705 Completed (CI 52345268640)"
   },
   {
     "title": "Locked Implementation Decisions",

@@ -236,7 +236,7 @@
             </div>
             <div class="rounded-xl p-3.5 bg-[var(--card)] border border-[var(--border)]">
               <strong class="text-[var(--foreground)]">Note on Tool Versions:</strong>
-              <span class="text-[var(--muted-foreground)]"> VM has Maven 3.9.15, Node 22, pnpm 12, Docker 29, OpenJDK 21 — install <strong>JDK 25</strong> before Phase 1 builds.</span>
+              <span class="text-[var(--muted-foreground)]"> <strong>OpenJDK 25.0.5.1</strong>, Maven 3.9.15, Spring Boot 4.2.1, Temporal 1.42.0, Node 22, pnpm 12, Docker 29 active — CI green (Phases 1 &amp; 2).</span>
             </div>
           </div>
         </div>
@@ -995,7 +995,7 @@ deployment_history (
       </section>
 
       <!-- SLIDE 14: PHASED ROADMAP -->
-      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="Conclude with the immediate Phase 1 scaffolding plan: install JDK 25, spin up docker-compose (Postgres 17, Temporal, Keycloak, Mailpit, MinIO), build the Maven multi-module skeleton with Flyway RLS + audit_events + metadata-engine + policy-engine.">
+      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="Phases 1 and 2 are complete and verified green in Backend CI (runs 52345268640 and 52349615174, 21/21 tests passing). Next up is Phase 3: worker-agentic (Spring AI 2.1.1 + MCP + HITL modes) and release-manager (GitOps PR, .wfp.zip, ServiceNow stub).">
         <div class="slide-inner">
           <div class="rounded-3xl p-6 md:p-8 bg-[var(--card)] border border-[var(--border)] space-y-6">
             <div class="space-y-1">
@@ -1004,20 +1004,20 @@ deployment_history (
             </div>
 
             <div class="space-y-2.5 text-xs">
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-primary">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
                 <div class="md:col-span-3 font-bold text-sm">Phase 1 · Foundation</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]">docker-compose (PG 17, Temporal+UI, Keycloak, Mailpit, MinIO) · Maven + Java 25 + Boot 4 · Flyway RLS · <code class="font-mono text-[var(--code-foreground)]">metadata-engine</code>, <code class="font-mono text-[var(--code-foreground)]">policy-engine</code>, <code class="font-mono text-[var(--code-foreground)]">audit-framework</code></div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--primary)]">NEXT UP</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]">docker-compose (PG 17, Temporal+UI, Keycloak, Mailpit, MinIO) · Maven + Java 25 + Boot 4.2 · Flyway V1–V4 RLS · <code class="font-mono text-[var(--code-foreground)]">metadata-engine</code>, <code class="font-mono text-[var(--code-foreground)]">policy-engine</code>, <code class="font-mono text-[var(--code-foreground)]">audit-framework</code></div>
+                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52345268640)</div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
                 <div class="md:col-span-3 font-bold text-sm">Phase 2 · Case, Engine &amp; Archive</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">cases</code>, <code class="font-mono text-[var(--code-foreground)]">entity_records</code>, <code class="font-mono text-[var(--code-foreground)]">work_items</code> · Temporal <code class="font-mono text-[var(--code-foreground)]">DynamicWorkflow</code> · <code class="font-mono text-[var(--code-foreground)]">worker-auto</code> · <code class="font-mono text-[var(--code-foreground)]">notification-engine</code> · <code class="font-mono text-[var(--code-foreground)]">archival-engine</code> (<code class="font-mono text-[var(--code-foreground)]">arch_*</code>)</div>
-                <div class="md:col-span-2 md:text-right font-mono text-[var(--muted-foreground)]">Runtime</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]">Flyway V5–V7 · <code class="font-mono text-[var(--code-foreground)]">cases</code>, <code class="font-mono text-[var(--code-foreground)]">entity_records</code>, <code class="font-mono text-[var(--code-foreground)]">work_items</code> · Temporal <code class="font-mono text-[var(--code-foreground)]">DynamicWorkflow</code> · <code class="font-mono text-[var(--code-foreground)]">worker-auto</code> · <code class="font-mono text-[var(--code-foreground)]">notification-engine</code> · <code class="font-mono text-[var(--code-foreground)]">archival-engine</code> (<code class="font-mono text-[var(--code-foreground)]">arch_*</code>)</div>
+                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52349615174)</div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-primary">
                 <div class="md:col-span-3 font-bold text-sm">Phase 3 · AI &amp; GitOps ALM</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">worker-agentic</code> (Spring AI 2.0, MCP, budgets, HITL) · <code class="font-mono text-[var(--code-foreground)]">release-manager</code> (GitHub PR incl. <code class="font-mono text-[var(--code-foreground)]">archival/</code>, <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code>, GH OIDC, SNOW stub)</div>
-                <div class="md:col-span-2 md:text-right font-mono text-[var(--muted-foreground)]">Governance</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]"><code class="font-mono text-[var(--code-foreground)]">worker-agentic</code> (Spring AI 2.1, MCP, budgets, HITL) · <code class="font-mono text-[var(--code-foreground)]">release-manager</code> (GitHub PR incl. <code class="font-mono text-[var(--code-foreground)]">archival/</code>, <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code>, GH OIDC, SNOW stub)</div>
+                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--primary)]">NEXT UP</div>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border bg-[var(--content)] border-[var(--border)]">
                 <div class="md:col-span-3 font-bold text-sm">Phase 4 · MFE Portals</div>
@@ -1032,8 +1032,8 @@ deployment_history (
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs">
-              <div class="font-mono text-[var(--muted-foreground)]">Repo: <strong class="text-[var(--foreground)]">bhushandorage/verveops</strong> · Blueprint: <strong class="text-[var(--foreground)]">docs/architecture-blueprint.md</strong></div>
-              <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Ready to Scaffold Phase 1</span>
+              <div class="font-mono text-[var(--muted-foreground)]">Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong> · Blueprint: <strong class="text-[var(--foreground)]">docs/architecture-blueprint.md</strong></div>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Next: Phase 3 — AI &amp; GitOps ALM</span>
             </div>
           </div>
         </div>
