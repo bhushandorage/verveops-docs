@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerveOps — Phase 4 Screen Mockups (All 19 Screens)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f6f7fb; --content: #f1f3f9; --card: #ffffff; --sidebar: #ffffff;
+      --border: #dfe4ef; --card-border: #e5e9f2; --foreground: #0f172a;
+      --muted-foreground: #526078; --placeholder: #7a869a; --code-foreground: #4338ca;
+      --primary: #4f46e5; --primary-foreground: #ffffff;
+      --success: #059669; --warning: #d97706; --error: #dc2626;
+      --chart-1: #4f46e5; --chart-2: #0891b2; --chart-3: #d97706; --chart-4: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1020; --content: #11182c; --card: #151e34; --sidebar: #101729;
+        --border: #26324d; --card-border: #222d47; --foreground: #e6ecf8;
+        --muted-foreground: #96a4c0; --placeholder: #6b7a99; --code-foreground: #a5b4fc;
+        --primary: #6366f1; --primary-foreground: #ffffff;
+        --success: #10b981; --warning: #f59e0b; --error: #ef4444;
+        --chart-1: #818cf8; --chart-2: #22d3ee; --chart-3: #fbbf24; --chart-4: #a78bfa;
+      }
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    .nav-item.active {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+      font-weight: 600;
+    }
+    .nav-item {
+      border: 1px solid transparent;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-item:hover:not(.active) {
+      background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    }
+    .badge-ok { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 32%, transparent); }
+    .badge-warn { background: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent); }
+    .badge-err { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 32%, transparent); }
+    .badge-pri { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent); }
+    .badge-mut { background: color-mix(in srgb, var(--foreground) 7%, transparent); color: var(--muted-foreground); border: 1px solid var(--border); }
+    .flow-node {
+      transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+      cursor: pointer;
+    }
+    .flow-node:hover { transform: translateY(-1px); }
+    .flow-node.selected {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 600;
+    }
+    .tab-btn { border-bottom: 2px solid transparent; }
+    .screen-grid-bg {
+      background-image: radial-gradient(color-mix(in srgb, var(--foreground) 11%, transparent) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Top Shell Chrome -->
+  <header class="sticky top-0 z-30 h-14 bg-[var(--card)] border-b border-[var(--border)] px-3 sm:px-5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button id="drawer-toggle" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium bg-[var(--content)]">Screens</button>
+      <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm flex items-center justify-center shrink-0">V</div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm tracking-tight">VerveOps</span>
+          <span class="hidden sm:inline text-xs px-2 py-0.5 rounded-full badge-mut">MFE Mockups · 19 Screens</span>
+        </div>
+        <div id="topbar-breadcrumb" class="text-xs text-[var(--muted-foreground)] truncate">shell / Login &amp; Tenant Switcher</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <label class="hidden md:flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+        Persona
+        <select id="persona-select" class="bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs font-medium">
+          <option value="designer">Designer / BA</option>
+          <option value="requestor">Requestor</option>
+          <option value="maker" selected>Maker</option>
+          <option value="checker">Checker</option>
+          <option value="auditor">Auditor</option>
+          <option value="admin">Tenant Admin</option>
+        </select>
+      </label>
+      <span id="env-pill" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full badge-warn">UAT</span>
+      <button id="prev-screen" type="button" class="hidden sm:inline px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">← Prev</button>
+      <button id="next-screen" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Next →</button>
+    </div>
+  </header>
+
+  <div class="flex min-h-[calc(100vh-3.5rem)] relative">
+    <!-- Left Screen Gallery Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-14 z-20 h-[calc(100vh-3.5rem)] w-72 shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] overflow-y-auto p-3 space-y-3 -translate-x-full lg:translate-x-0 transition-transform duration-150">
+      <div>
+        <input id="screen-search" type="search" placeholder="Filter screens (e.g. archival, AI, FLS)..." class="w-full px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+      </div>
+      <div id="nav-groups" class="space-y-4"></div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="fixed inset-0 top-14 z-10 bg-black/40 hidden lg:hidden"></div>
+
+    <!-- Main Mockup Viewport -->
+    <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 space-y-4">
+      <!-- Screen Meta Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="meta-mfe" class="text-xs font-mono font-semibold px-2 py-0.5 rounded badge-pri">shell</span>
+            <span id="meta-route" class="text-xs font-mono text-[var(--muted-foreground)]">/login</span>
+            <span id="meta-index" class="text-xs font-mono text-[var(--muted-foreground)]">1 / 19</span>
+          </div>
+          <h1 id="meta-title" class="text-xl sm:text-2xl font-bold tracking-tight mt-1">Login &amp; Tenant Switcher</h1>
+          <p id="meta-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs px-2.5 py-1 rounded-full badge-mut">Interactive Wireframe</span>
+        </div>
+      </div>
+
+      <!-- Rendered Screen Container -->
+      <div id="screen-stage" class="min-w-0"></div>
+    </main>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--primary)] text-xs font-medium text-[var(--foreground)] shadow-lg"></div>
+
+  <script>
+    const SCREENS = [
+      // Shell
+      { id: 'login', mfe: 'shell', group: 'Host Shell', num: 1, title: 'Login & Tenant Switcher', route: '/login', desc: 'Keycloak OIDC + PKCE sign-in, tenant selector, environment picker, and role-aware bootstrap.' },
+      // mfe-studio
+      { id: 'studio-apps', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 2, title: 'Studio Apps Catalog', route: '/studio/apps', desc: 'Manage no-code apps, active release versions, draft changes, and jump into designers.' },
+      { id: 'data-modeler', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 3, title: 'Data Modeler', route: '/studio/apps/loan/data', desc: 'Define logical entities, fields, validations, PII flags, masking patterns, and terminal states.' },
+      { id: 'process-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 4, title: 'Visual Process & AI Flow Builder', route: '/studio/apps/loan/process', desc: 'Design Temporal DAGs with automatic, human, AI agent HITL, branch, parallel, and SLA nodes.' },
+      { id: 'screen-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 5, title: 'Screen / Form Builder', route: '/studio/apps/loan/screens', desc: 'Compose dynamic forms bound to entity fields with sections, repeating tables, and conditional rules.' },
+      { id: 'access-matrix', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 6, title: 'Access & User Types Matrix', route: '/studio/apps/loan/security', desc: 'Configure custom App User Types, Record ABAC scopes, Field FLS grid, and Maker–Checker SoD.' },
+      { id: 'notification-rules', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 7, title: 'Notification Rules Designer', route: '/studio/apps/loan/notifications', desc: 'Event-triggered Email & MS Teams Adaptive Card templates with live FLS-masked preview.' },
+      { id: 'archival-policies', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 8, title: 'Archival Policies Designer', route: '/studio/apps/loan/archival', desc: 'Configure terminal states, retention duration, arch_* child scopes, legal hold, and cold tiering.' },
+      { id: 'dashboard-designer', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 9, title: 'Landing Dashboard Designer', route: '/studio/apps/loan/dashboards', desc: 'Compose role-tailored landing page widget layouts for Requestors, Makers, Checkers, and Admins.' },
+      { id: 'publish-pr', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 10, title: 'Publish Draft & Open GitHub PR', route: '/studio/apps/loan/publish', desc: 'Validate canonical logical_key metadata, scan for UUIDs/secrets, and open a tenant GitOps PR.' },
+      // mfe-workspace
+      { id: 'workspace-home', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 11, title: 'Role-Based Landing Dashboard', route: '/workspace/home', desc: 'Live KPI widgets, SLA aging charts, priority queues, and AI review alerts tailored by role.' },
+      { id: 'inbox', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 12, title: 'Queue & Inbox Workbench', route: '/workspace/inbox', desc: 'Unified tabs for My Tasks, Team Queues, AI Review, Raised by Me, Completed, and Archived.' },
+      { id: 'case-360', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 13, title: 'Dynamic Case 360° View', route: '/workspace/cases/CASE-9A38', desc: 'Live FLS-enforced form, AI Proposal HITL card, comments, attachments, legal hold, and timeline.' },
+      { id: 'archived-case', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 14, title: 'Archived Case (Read-Only)', route: '/workspace/archived/CASE-4F12', desc: 'Immutable read-only rendering from arch_* mirrors via original_release_id with Admin Restore.' },
+      { id: 'audit-explorer', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 15, title: 'Tenant Audit Explorer', route: '/workspace/audit', desc: 'Filterable append-only audit trail across all 8 categories with SHA-256 chain & CSV/JSON export.' },
+      // mfe-alm
+      { id: 'alm-repos', mfe: 'mfe-alm', group: 'ALM & Governance', num: 16, title: 'GitOps Repos & Release PRs', route: '/alm/repos', desc: 'One GitHub repo per tenant status, open release PRs, validate-app checks, and .wfp.zip tags.' },
+      { id: 'alm-diff', mfe: 'mfe-alm', group: 'ALM & Governance', num: 17, title: 'Dry-Run Diff & Risk Viewer', route: '/alm/diff/1.1.0', desc: 'Structural diff, breaking-schema blockers, FLS widening warnings, archival guards, and risk score.' },
+      { id: 'alm-bindings', mfe: 'mfe-alm', group: 'ALM & Governance', num: 18, title: 'Environment Bindings Editor', route: '/alm/bindings', desc: 'Map logical aliases to env-specific URLs, secret refs, LLM/MCP endpoints, and Teams webhooks.' },
+      { id: 'alm-changes', mfe: 'mfe-alm', group: 'ALM & Governance', num: 19, title: 'ServiceNow CHG & Rollback Tracker', route: '/alm/changes', desc: 'DEV→QA→UAT→PROD promotion status, CAB approvals, change windows, smoke tests, and rollback.' }
+    ];
+
+    const state = {
+      screenId: 'process-builder',
+      persona: 'maker',
+      selectedNode: 'ai_credit',
+      flsMatrix: {
+        'field:loan_app.requested_amount': { requestor: 'EDITABLE', maker: 'READ_ONLY', checker: 'READ_ONLY', auditor: 'READ_ONLY' },
+        'field:loan_app.tax_pan_number': { requestor: 'EDITABLE', maker: 'MASKED', checker: 'READ_ONLY', auditor: 'MASKED' },
+        'field:loan_app.internal_risk_note': { requestor: 'HIDDEN', maker: 'EDITABLE', checker: 'READ_ONLY', auditor: 'READ_ONLY' },
+        'field:loan_app.credit_limit': { requestor: 'HIDDEN', maker: 'READ_ONLY', checker: 'EDITABLE', auditor: 'READ_ONLY' },
+        'field:loan_app.checker_override': { requestor: 'HIDDEN', maker: 'HIDDEN', checker: 'EDITABLE', auditor: 'READ_ONLY' }
+      },
+      inboxTab: 'my_tasks',
+      envTab: 'PROD',
+      notifChannel: 'TEAMS',
+      archDays: 90,
+      archColdDays: 730,
+      archStates: { APPROVED: true, REJECTED: true, CLOSED: true, CANCELLED: false },
+      archScopes: { workItems: true, entityRecords: true, caseComments: true, attachments: true, notificationLogs: true },
+      legalHold: false,
+      aiDecision: null
+    };
+
+    const NODE_INFO = {
+      start: { type: 'TRIGGER', label: 'Case Intake', queue: 'case-tq', detail: 'Triggered on Loan Application submit (idempotency_key protected). Emits CASE_CREATED outbox event.' },
+      auto_score: { type: 'AUTOMATIC', label: 'Pre-Screen Score', queue: 'auto-tq', detail: 'Handler: SCORE_CHECK · Retries: 3 (exp backoff 2s→60s) · Sets riskBand & autoEligible variables.' },
+      ai_credit: { type: 'AGENTIC (HITL)', label: 'AI Credit Assessment', queue: 'agentic-tq', detail: 'Mode: CONFIDENCE_GATED (threshold 0.85) · Model: llm:credit_model · MCP allowlist: [case.read, credit.lookup_score] · Budget: 4 steps, 8k tokens, $0.50 max.' },
+      maker: { type: 'HUMAN', label: 'Maker Verification', queue: 'case-tq', detail: 'Group: team:credit · Screen: screen:maker_verify · SLA: 24h (escalate team:credit_leads).' },
+      checker: { type: 'HUMAN', label: 'Checker Approval', queue: 'case-tq', detail: 'Group: team:checkers · SoD Rule: sod:loan_maker_checker (HARD_BLOCK if same user as Maker) · SLA: 12h.' },
+      branch: { type: 'BRANCH', label: 'Decision Gate', queue: 'case-tq', detail: 'SafeExpressionEvaluator: outcome == "APPROVED" → Approved END; else → Rejected END.' },
+      end_ok: { type: 'END', label: 'Closed — Approved', queue: '—', detail: 'Marks workflow_status=CLOSED, sets closed_at, triggers CASE_CLOSED Email/Teams alert & starts archival clock.' }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderNav(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const groups = {};
+      for (const s of SCREENS) {
+        if (q && !`${s.title} ${s.mfe} ${s.desc} ${s.route}`.toLowerCase().includes(q)) continue;
+        (groups[s.group] ||= []).push(s);
+      }
+      const el = document.getElementById('nav-groups');
+      el.innerHTML = Object.entries(groups).map(([g, list]) => `
+        <div class="space-y-1">
+          <div class="px-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] flex justify-between">
+            <span>${escapeHtml(g)}</span>
+            <span class="font-mono">${list.length}</span>
+          </div>
+          ${list.map(s => `
+            <button data-screen="${s.id}" type="button" class="nav-item w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-center gap-2 ${s.id === state.screenId ? 'active' : 'text-[var(--foreground)]'}">
+              <span class="w-5 h-5 rounded bg-[var(--content)] border border-[var(--border)] font-mono text-[11px] flex items-center justify-center shrink-0">${s.num}</span>
+              <span class="truncate">${escapeHtml(s.title)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `).join('') || '<div class="text-xs text-[var(--muted-foreground)] px-2">No matching screens</div>';
+
+      el.querySelectorAll('[data-screen]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.screenId = btn.dataset.screen;
+          closeDrawer();
+          render();
+        });
+      });
+    }
+
+    function render() {
+      const screen = SCREENS.find(s => s.id === state.screenId) || SCREENS[0];
+      const idx = SCREENS.indexOf(screen);
+      document.getElementById('topbar-breadcrumb').textContent = `${screen.mfe} / ${screen.title}`;
+      document.getElementById('meta-mfe').textContent = screen.mfe;
+      document.getElementById('meta-route').textContent = screen.route;
+      document.getElementById('meta-index').textContent = `${idx + 1} / ${SCREENS.length}`;
+      document.getElementById('meta-title').textContent = screen.title;
+      document.getElementById('meta-desc').textContent = screen.desc;
+      document.getElementById('prev-screen').disabled = idx === 0;
+      document.getElementById('next-screen').disabled = idx === SCREENS.length - 1;
+      document.getElementById('persona-select').value = state.persona;
+      document.getElementById('env-pill').textContent = state.envTab;
+
+      renderNav(document.getElementById('screen-search').value);
+      const stage = document.getElementById('screen-stage');
+      stage.innerHTML = (RENDERERS[screen.id] || (() => ''))();
+      wireStageEvents();
+    }
+
+    const flsClass = p => ({
+      EDITABLE: 'badge-ok',
+      READ_ONLY: 'badge-mut',
+      MASKED: 'badge-warn',
+      HIDDEN: 'badge-err'
+    }[p] || 'badge-mut');
+
+    const RENDERERS = {
+      // 1. Login & Tenant Switcher
+      'login': () => `
+        <div class="grid md:grid-cols-12 gap-5 items-stretch">
+          <div class="md:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-2">
+              <span class="text-xs font-mono px-2.5 py-1 rounded-full badge-pri">Keycloak 26 · OIDC + PKCE</span>
+              <h2 class="text-2xl font-bold tracking-tight pt-2">Sign in to VerveOps</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Single Sign-On establishes your tenant UUID, IdP groups, and App User Types — never passed from client headers.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="font-medium text-[var(--muted-foreground)]">Organization / Tenant</span>
+                <select class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                  <option>Acme FinServ (tenant:acme-in)</option>
+                  <option>Apex Logistics (tenant:apex-ops)</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="font-medium text-[var(--muted-foreground)]">Environment</span>
+                <select id="login-env" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                  <option>DEV</option><option>QA</option><option selected>UAT</option><option>PROD</option>
+                </select>
+              </label>
+            </div>
+            <div class="space-y-2.5">
+              <button data-goto="workspace-home" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">Continue with Enterprise SSO (OIDC)</button>
+              <button data-goto="studio-apps" class="w-full py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-semibold">Open Studio as Designer / BA</button>
+            </div>
+          </div>
+          <div class="md:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 space-y-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Demo Realm Users (verveops-realm.json)</div>
+            <div class="space-y-2 text-xs">
+              ${[
+                ['designer@acme.local', 'role:designer', 'Studio + GitOps PRs'],
+                ['requestor@acme.local', 'role:requestor', 'Submit & track own cases'],
+                ['maker@acme.local', 'role:maker', 'Verify docs & AI review'],
+                ['checker@acme.local', 'role:checker', 'Approve (SoD enforced)'],
+                ['auditor@acme.local', 'role:auditor', 'Read-only + audit export']
+              ].map(([e, r, d]) => `
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-mono font-medium">${e}</div>
+                    <div class="text-[var(--muted-foreground)]">${d}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded badge-mut font-mono shrink-0">${r}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 2. Studio Apps Catalog
+      'studio-apps': () => `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-full badge-pri font-medium">All Apps (3)</span>
+              <span class="px-3 py-1.5 rounded-full badge-mut">Published (2)</span>
+              <span class="px-3 py-1.5 rounded-full badge-mut">Draft Changes (1)</span>
+            </div>
+            <button data-toast="New App wizard opened" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">+ New Application</button>
+          </div>
+          <div class="grid md:grid-cols-3 gap-4">
+            ${[
+              ['SME Loan Origination', 'app:loan_origination', 'v1.2.0', 'Draft v1.3', '4 entities · 1 AI HITL · 1 archival rule', 'badge-warn', 'process-builder'],
+              ['Vendor Onboarding', 'app:vendor_kyc', 'v2.0.1', 'In Sync', '6 entities · 2 auto steps · 180d arch_*', 'badge-ok', 'data-modeler'],
+              ['IT Access Requests', 'app:access_req', 'v1.0.0', 'In Sync', '2 entities · Maker–Checker · 365d arch_*', 'badge-ok', 'access-matrix']
+            ].map(([name, key, ver, st, meta, cls, goto]) => `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-bold text-base">${name}</div>
+                    <span class="text-xs px-2 py-0.5 rounded-full ${cls} shrink-0">${st}</span>
+                  </div>
+                  <div class="text-xs font-mono text-[var(--muted-foreground)]">${key} · ${ver}</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">${meta}</p>
+                </div>
+                <div class="flex gap-2 pt-2 border-t border-[var(--border)]">
+                  <button data-goto="${goto}" class="flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Open Studio</button>
+                  <button data-goto="publish-pr" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium">Publish</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `,
+
+      // 3. Data Modeler
+      'data-modeler': () => `
+        <div class="grid lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Entities</span>
+              <button data-toast="Entity modal opened" class="text-xs font-semibold text-[var(--primary)]">+ Add</button>
+            </div>
+            ${[
+              ['Loan Application', 'entity:loan_app', '7 fields', true],
+              ['Applicant Company', 'entity:company', '5 fields', false],
+              ['Collateral Item', 'entity:collateral', '4 fields', false],
+              ['Credit Decision', 'entity:decision', '4 fields', false]
+            ].map(([n, k, c, active]) => `
+              <div class="p-2.5 rounded-xl border text-xs ${active ? 'badge-pri' : 'bg-[var(--content)] border-[var(--border)]'}">
+                <div class="font-semibold">${n}</div>
+                <div class="font-mono opacity-80">${k} · ${c}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="lg:col-span-9 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-bold text-base">Loan Application</h2>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded badge-mut">JSONB_RLS</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded badge-ok">schema v3</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap items-center gap-1.5">
+                  Terminal states:
+                  <span class="px-2 py-0.5 rounded badge-mut font-mono">APPROVED</span>
+                  <span class="px-2 py-0.5 rounded badge-mut font-mono">REJECTED</span>
+                  <span class="px-2 py-0.5 rounded badge-mut font-mono">CLOSED</span>
+                  <span class="px-2 py-0.5 rounded badge-mut font-mono">CANCELLED</span>
+                </div>
+              </div>
+              <button data-toast="Field definition added" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">+ Add Field</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3">Logical Key</th>
+                    <th class="py-2 px-3">Type</th>
+                    <th class="py-2 px-3">Required</th>
+                    <th class="py-2 px-3">Indexed</th>
+                    <th class="py-2 px-3">PII / Mask</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${[
+                    ['field:loan_app.requested_amount', 'MONEY', 'Yes', 'Yes', '—'],
+                    ['field:loan_app.tax_pan_number', 'STRING', 'Yes', 'No', 'PII · XXXX-{{last4}}'],
+                    ['field:loan_app.applicant_email', 'STRING', 'Yes', 'Yes', 'PII · m***@domain'],
+                    ['field:loan_app.business_sector', 'ENUM', 'Yes', 'Yes', '—'],
+                    ['field:loan_app.internal_risk_note', 'TEXT', 'No', 'No', '—'],
+                    ['field:loan_app.credit_limit', 'MONEY', 'No', 'No', '—'],
+                    ['field:loan_app.kyc_bundle_doc', 'ATTACHMENT_REF', 'Yes', 'No', '—']
+                  ].map(([k, t, r, i, p]) => `
+                    <tr>
+                      <td class="py-2.5 pr-3 font-mono font-medium">${k}</td>
+                      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded badge-mut font-mono">${t}</span></td>
+                      <td class="py-2.5 px-3">${r === 'Yes' ? '<span class="badge-ok px-2 py-0.5 rounded">Required</span>' : 'Optional'}</td>
+                      <td class="py-2.5 px-3">${i}</td>
+                      <td class="py-2.5 px-3">${p.startsWith('PII') ? `<span class="badge-warn px-2 py-0.5 rounded font-mono">${p}</span>` : p}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 4. Visual Process & AI Flow Builder
+      'process-builder': () => {
+        const info = NODE_INFO[state.selectedNode] || NODE_INFO.ai_credit;
+        const nodes = [
+          ['start', 'TRIGGER', 'Case Intake', 'badge-mut'],
+          ['auto_score', 'AUTOMATIC', 'Pre-Screen Score', 'badge-pri'],
+          ['ai_credit', 'AGENTIC HITL', 'AI Credit Assessment', 'badge-warn'],
+          ['maker', 'HUMAN', 'Maker Verification', 'badge-mut'],
+          ['checker', 'HUMAN · SoD', 'Checker Approval', 'badge-mut'],
+          ['branch', 'BRANCH', 'Decision Gate', 'badge-pri'],
+          ['end_ok', 'END', 'Closed — Approved', 'badge-ok']
+        ];
+        return `
+          <div class="grid lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)] text-xs">
+                <div class="font-mono font-semibold">process:loan_approval · v3 (Temporal DynamicWorkflow)</div>
+                <div class="flex gap-2">
+                  <span class="px-2 py-0.5 rounded badge-ok">DAG Valid ✓</span>
+                  <button data-toast="Workflow DSL validated (0 cycles, 0 unreachable nodes)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">Validate DSL</button>
+                </div>
+              </div>
+              <div class="screen-grid-bg rounded-xl border border-[var(--border)] p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                  ${nodes.map(([id, type, label, badge], i) => `
+                    <div class="flex items-center gap-2">
+                      <button type="button" data-node="${id}" class="flow-node text-left rounded-xl bg-[var(--card)] border-2 border-[var(--border)] px-3.5 py-2.5 min-w-[140px] ${state.selectedNode === id ? 'selected' : ''}">
+                        <div class="text-xs font-mono px-1.5 py-0.5 rounded inline-block ${badge}">${type}</div>
+                        <div class="text-xs font-bold mt-1.5">${label}</div>
+                      </button>
+                      ${i < nodes.length - 1 ? '<span class="text-[var(--muted-foreground)] font-bold">→</span>' : ''}
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-xs text-center text-[var(--muted-foreground)] mt-5">Click any node above to inspect its Temporal queue, SLA timer, SoD rule, or AI HITL guardrails →</p>
+              </div>
+            </div>
+            <div class="lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+              <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Node Inspector</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded badge-pri">${info.type}</span>
+              </div>
+              <div>
+                <div class="text-base font-bold">${info.label}</div>
+                <div class="text-xs font-mono text-[var(--muted-foreground)]">node_id: ${state.selectedNode} · queue: ${info.queue}</div>
+              </div>
+              <p class="text-xs leading-relaxed p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]">${info.detail}</p>
+              ${state.selectedNode === 'ai_credit' ? `
+                <div class="space-y-2 text-xs">
+                  <div class="font-semibold">HITL Execution Mode</div>
+                  <div class="grid grid-cols-3 gap-1.5 text-center">
+                    <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">Co-pilot</div>
+                    <div class="p-2 rounded-lg badge-pri font-semibold">Confidence</div>
+                    <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">Tool Gate</div>
+                  </div>
+                  <div class="flex justify-between pt-1 text-[var(--muted-foreground)]"><span>Max Tokens</span><span class="font-mono">8,000</span></div>
+                  <div class="flex justify-between text-[var(--muted-foreground)]"><span>Max Cost / Case</span><span class="font-mono">$0.50</span></div>
+                  <div class="flex justify-between text-[var(--muted-foreground)]"><span>Allowed MCP Tools</span><span class="font-mono">2 tools</span></div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      },
+
+      // 5. Screen / Form Builder
+      'screen-builder': () => `
+        <div class="grid lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2 text-xs">
+            <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Components Palette</div>
+            ${['Section Card', 'Tab Container', '2-Column Grid', 'Money Input', 'Masked PII Field', 'Dropdown / Lookup', 'Repeating Table', 'Attachment Dropzone', 'AI Proposal Card'].map(c => `
+              <div class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] font-medium cursor-grab">⋮⋮ ${c}</div>
+            `).join('')}
+          </div>
+          <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-[var(--border)] text-xs">
+              <span class="font-mono font-semibold">screen:checker_review</span>
+              <span class="badge-mut px-2 py-0.5 rounded">Bound: entity:loan_app</span>
+            </div>
+            <div class="rounded-xl border border-dashed border-[var(--primary)] p-4 space-y-3 bg-[var(--content)]">
+              <div class="text-xs font-bold">Section 1 · Applicant &amp; Request</div>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Requested Amount</div><div class="font-mono mt-0.5">₹ 75,000.00</div></div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Tax PAN (Masked PII)</div><div class="font-mono mt-0.5">XXXX-234F</div></div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] sm:col-span-2"><div class="text-[var(--muted-foreground)]">Business Sector (conditional)</div><div class="mt-0.5">Manufacturing · SME</div></div>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs flex justify-between items-center">
+                <span class="font-medium">AI Proposal Card (Read-Only)</span>
+                <span class="badge-warn px-2 py-0.5 rounded">92% Confidence</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+            <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Field Properties</div>
+            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Binding</span><input value="field:loan_app.tax_pan_number" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono" /></label>
+            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Visible When</span><input value="amount > 50000" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono" /></label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[var(--primary)]" /> Respect Server FLS Matrix</label>
+          </div>
+        </div>
+      `,
+
+      // 6. Access & User Types Matrix
+      'access-matrix': () => {
+        const roles = ['requestor', 'maker', 'checker', 'auditor'];
+        return `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-bold text-base">Field-Level Security (FLS) Matrix</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Click any permission pill to cycle: HIDDEN → MASKED → READ_ONLY → EDITABLE (synced live with Case 360°!)</p>
+                </div>
+                <span class="badge-pri px-2.5 py-1 rounded-full text-xs font-mono">Server-Enforced</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                      <th class="py-2 pr-3">Field Key</th>
+                      ${roles.map(r => `<th class="py-2 px-3 uppercase font-mono">${r}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    ${Object.entries(state.flsMatrix).map(([field, perms]) => `
+                      <tr>
+                        <td class="py-2.5 pr-3 font-mono font-medium">${field}</td>
+                        ${roles.map(r => `
+                          <td class="py-2.5 px-3">
+                            <button type="button" data-fls="${field}|${r}" class="px-2.5 py-1 rounded-lg font-mono font-semibold ${flsClass(perms[r])}">${perms[r]}</button>
+                          </td>
+                        `).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+                <div class="font-bold text-sm">Record-Level ABAC Scopes</div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:requestor</span><span class="font-mono badge-mut px-2 py-0.5 rounded">SELF_OWNED</span></div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:maker</span><span class="font-mono badge-mut px-2 py-0.5 rounded">QUEUE_MEMBER</span></div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:checker</span><span class="font-mono badge-mut px-2 py-0.5 rounded">ORG_UNIT</span></div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>role:auditor</span><span class="font-mono badge-pri px-2 py-0.5 rounded">TENANT_ALL_READ_ONLY</span></div>
+              </div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+                <div class="font-bold text-sm">Maker–Checker SoD Rules</div>
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+                  <div class="flex justify-between items-center"><span class="font-mono font-semibold">sod:loan_maker_checker</span><span class="badge-err px-2 py-0.5 rounded font-mono">HARD_BLOCK</span></div>
+                  <div class="text-[var(--muted-foreground)]">User who completed <strong>maker</strong> cannot execute <strong>checker</strong> on the same case. Violations emit SECURITY audit event.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // 7. Notification Rules Designer
+      'notification-rules': () => `
+        <div class="grid lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4 text-xs">
+            <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+              <span class="font-bold text-sm">Rule: notify:loan_closed_alert</span>
+              <span class="badge-ok px-2 py-0.5 rounded-full">Enabled</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="space-y-1"><span class="text-[var(--muted-foreground)]">Lifecycle Event</span><select class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><option>CASE_CREATED</option><option>TASK_ASSIGNED</option><option>SLA_BREACHED</option><option selected>CASE_CLOSED</option><option>CASE_ARCHIVED</option></select></label>
+              <div class="space-y-1"><span class="text-[var(--muted-foreground)]">Channel</span>
+                <div class="flex gap-2">
+                  <button type="button" data-nch="EMAIL" class="flex-1 py-1.5 rounded-lg border ${state.notifChannel === 'EMAIL' ? 'badge-pri font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">Email (SMTP)</button>
+                  <button type="button" data-nch="TEAMS" class="flex-1 py-1.5 rounded-lg border ${state.notifChannel === 'TEAMS' ? 'badge-pri font-semibold' : 'bg-[var(--content)] border-[var(--border)]'}">MS Teams</button>
+                </div>
+              </div>
+            </div>
+            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Subject Template</span><input value="Loan {{caseNumber}} is {{status}}" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono" /></label>
+            <label class="block space-y-1"><span class="text-[var(--muted-foreground)]">Body Template (PII auto-masked)</span><textarea rows="3" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-mono">Case {{caseNumber}} (PAN: {{tax_pan_number}}) reached terminal state {{status}}.</textarea></label>
+            <label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[var(--primary)]" /> Enforce FLS PII Masking before external delivery</label>
+          </div>
+          <div class="lg:col-span-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+            <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+              <span class="font-bold text-sm">Live Masked Preview</span>
+              <span class="badge-mut px-2 py-0.5 rounded font-mono">${state.notifChannel === 'TEAMS' ? 'Adaptive Card v1.5 (Stub)' : 'Mailpit SMTP'}</span>
+            </div>
+            ${state.notifChannel === 'TEAMS' ? `
+              <div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--primary)] border border-[var(--border)] p-4 space-y-2">
+                <div class="text-sm font-bold">Loan CASE-9A38 is APPROVED</div>
+                <p class="text-[var(--muted-foreground)]">Case CASE-9A38 (PAN: <strong class="font-mono text-[var(--foreground)]">XXXX-234F</strong>) reached terminal state APPROVED.</p>
+                <div class="pt-2"><span class="inline-block px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open Case in VerveOps</span></div>
+              </div>
+            ` : `
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 space-y-2 font-mono">
+                <div><span class="text-[var(--muted-foreground)]">From:</span> noreply@verveops.local</div>
+                <div><span class="text-[var(--muted-foreground)]">To:</span> requestor@acme.local</div>
+                <div><span class="text-[var(--muted-foreground)]">Subject:</span> Loan CASE-9A38 is APPROVED</div>
+                <hr class="border-[var(--border)]" />
+                <div class="font-sans">Case CASE-9A38 (PAN: <strong>XXXX-234F</strong>) reached terminal state APPROVED.</div>
+              </div>
+            `}
+          </div>
+        </div>
+      `,
+
+      // 8. Archival Policies Designer
+      'archival-policies': () => {
+        const activeStates = Object.entries(state.archStates).filter(([,v]) => v).map(([k]) => k);
+        const estEligible = Math.max(12, Math.round(420 / (Math.max(1, state.archDays) / 30)));
+        return `
+          <div class="grid lg:grid-cols-12 gap-4 text-xs">
+            <div class="lg:col-span-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                <div>
+                  <h2 class="text-base font-bold">archival:loan_app_closed</h2>
+                  <div class="text-[var(--muted-foreground)]">Moves closed records atomically to monthly-partitioned <span class="font-mono">arch_*</span> RLS mirror tables.</div>
+                </div>
+                <span class="badge-ok px-2.5 py-1 rounded-full font-semibold">5 Safety Guards Active</span>
+              </div>
+              <div class="space-y-2">
+                <div class="font-semibold">Eligible Terminal States (non-terminal blocked by validator)</div>
+                <div class="flex flex-wrap gap-2">
+                  ${Object.entries(state.archStates).map(([st, on]) => `
+                    <button type="button" data-arch-state="${st}" class="px-3 py-1.5 rounded-lg font-mono font-semibold border ${on ? 'badge-pri' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">${on ? '✓ ' : ''}${st}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <label class="space-y-1.5">
+                  <span class="font-semibold flex justify-between"><span>Archive After (days closed)</span><span class="font-mono text-[var(--primary)]">${state.archDays}d</span></span>
+                  <input id="arch-days" type="range" min="0" max="365" step="15" value="${state.archDays}" class="w-full accent-[var(--primary)]" />
+                </label>
+                <label class="space-y-1.5">
+                  <span class="font-semibold flex justify-between"><span>Cold S3/GCS Tier After</span><span class="font-mono text-[var(--primary)]">${state.archColdDays}d</span></span>
+                  <input id="arch-cold" type="range" min="90" max="1825" step="30" value="${state.archColdDays}" class="w-full accent-[var(--primary)]" />
+                </label>
+              </div>
+              <div class="space-y-2">
+                <div class="font-semibold">Related Child Data Scope (<span class="font-mono">arch_*</span>)</div>
+                <div class="grid sm:grid-cols-3 gap-2">
+                  ${Object.entries(state.archScopes).map(([k, on]) => `
+                    <label class="flex items-center gap-2 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+                      <input type="checkbox" data-arch-scope="${k}" ${on ? 'checked' : ''} class="accent-[var(--primary)]" />
+                      <span class="font-mono">${k}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+              <div class="font-bold text-sm">Policy Preview &amp; Preconditions</div>
+              <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-center">
+                <div class="text-3xl font-bold text-[var(--primary)] tabular-nums">~${estEligible}</div>
+                <div class="text-[var(--muted-foreground)] mt-1">estimated cases eligible tonight (02:30 UTC)</div>
+              </div>
+              <ul class="space-y-1.5 text-[var(--muted-foreground)]">
+                <li>✓ status IN (${activeStates.join(', ') || 'none'})</li>
+                <li>✓ NOW() - closed_at &gt;= ${state.archDays} days</li>
+                <li>✓ zero OPEN / CLAIMED / ESCALATED tasks</li>
+                <li>✓ Temporal workflow confirmed CLOSED</li>
+                <li>✓ legal_hold = false</li>
+              </ul>
+              <button data-toast="Dry-run archival policy check passed" class="w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Run Dry-Run Sweep</button>
+            </div>
+          </div>
+        `;
+      },
+
+      // 9. Landing Dashboard Designer
+      'dashboard-designer': () => `
+        <div class="space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-2">
+              <span class="px-3 py-1.5 rounded-lg badge-pri font-semibold">dashboard:checker_home</span>
+              <span class="px-3 py-1.5 rounded-lg badge-mut">Assigned: role:checker</span>
+            </div>
+            <button data-toast="Widget added to grid" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">+ Add Widget</button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${['KPI · Pending Approvals', 'KPI · SLA Breaches', 'Donut · AI Confidence Split', 'Bar · Team Queue Volume'].map(w => `
+              <div class="rounded-xl bg-[var(--card)] border-2 border-dashed border-[var(--border)] p-4 space-y-2">
+                <div class="flex justify-between items-center text-[var(--muted-foreground)]"><span>⋮⋮ ${w}</span><span class="font-mono">3×1</span></div>
+                <div class="h-12 rounded-lg bg-[var(--content)] border border-[var(--border)] flex items-center justify-center font-mono text-[var(--muted-foreground)]">Live Query Binding</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `,
+
+      // 10. Publish Draft & Open GitHub PR
+      'publish-pr': () => `
+        <div class="grid lg:grid-cols-12 gap-4 text-xs">
+          <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+            <h2 class="text-base font-bold">Pre-Flight Validation — app:loan_origination v1.3.0</h2>
+            <div class="space-y-2">
+              ${[
+                ['Canonical logical_key integrity', 'PASS', 'badge-ok'],
+                ['Zero raw DB UUIDs in exported JSON', 'PASS', 'badge-ok'],
+                ['Zero secret material detected', 'PASS', 'badge-ok'],
+                ['Archival policy states are terminal', 'PASS', 'badge-ok'],
+                ['Process DSL graph acyclic / reachable', 'PASS', 'badge-ok'],
+                ['FLS widening detected on tax_pan_number', 'WARNING', 'badge-warn']
+              ].map(([c, s, cls]) => `
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between items-center">
+                  <span>${c}</span><span class="px-2 py-0.5 rounded font-mono font-semibold ${cls}">${s}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-goto="alm-diff" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">Inspect Diff Report</button>
+              <button data-toast="Opened PR #142 in tenant-acme/verveops-apps" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Commit &amp; Open GitHub PR</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-2 font-mono">
+            <div class="font-sans font-bold text-sm mb-2">Canonical Export Tree</div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1 text-[var(--muted-foreground)]">
+              <div>├── manifest.json</div>
+              <div>├── dependencies.json</div>
+              <div>├── entities/loan_app.json</div>
+              <div>├── processes/loan_approval.json</div>
+              <div>├── screens/checker_review.json</div>
+              <div>├── dashboards/checker_home.json</div>
+              <div>├── security/fls_matrix.json</div>
+              <div>├── notifications/loan_closed.json</div>
+              <div>└── archival/loan_app_closed.json</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 11. Workspace Role-Based Landing Dashboard
+      'workspace-home': () => `
+        <div class="space-y-4 text-xs">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${[
+              ['Open Tasks', state.persona === 'checker' ? '14' : '8', '+2 today', 'badge-pri'],
+              ['SLA At Risk (< 4h)', '3', 'Escalates soon', 'badge-warn'],
+              ['AI Review Queue', '5', 'Confidence < 0.85', 'badge-warn'],
+              ['Archived (arch_*)', '1,284', 'Read-only', 'badge-mut']
+            ].map(([k, v, sub, cls]) => `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1">
+                <div class="text-[var(--muted-foreground)]">${k}</div>
+                <div class="text-2xl font-bold tabular-nums">${v}</div>
+                <span class="inline-block px-2 py-0.5 rounded-full ${cls}">${sub}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="font-bold text-sm">Priority Work Items (${state.persona})</div>
+              ${[
+                ['CASE-9A38', 'Acme SME Loan · ₹75,000', 'AI Review · 92% Conf.', 'badge-warn', 'case-360'],
+                ['CASE-9A41', 'Nova Retail Line · ₹1.4M', 'SLA 2h left', 'badge-err', 'case-360'],
+                ['CASE-4F12', 'Orbit Textiles (Closed 120d)', 'Archived arch_cases', 'badge-mut', 'archived-case']
+              ].map(([id, title, tag, cls, goto]) => `
+                <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-mono font-semibold">${id} <span class="font-sans font-normal text-[var(--muted-foreground)]">· ${title}</span></div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded ${cls}">${tag}</span>
+                    <button data-goto="${goto}" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="font-bold text-sm">Queue Volume by Stage</div>
+              ${[
+                ['Intake', 62, 'var(--chart-1)'],
+                ['AI Assessment', 38, 'var(--chart-2)'],
+                ['Maker Review', 84, 'var(--chart-3)'],
+                ['Checker Approval', 46, 'var(--chart-4)']
+              ].map(([lbl, pct, col]) => `
+                <div class="space-y-1">
+                  <div class="flex justify-between"><span>${lbl}</span><span class="font-mono">${pct}</span></div>
+                  <div class="h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${pct}%; background:${col}"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 12. Queue & Inbox Workbench
+      'inbox': () => {
+        const tabs = [
+          ['my_tasks', 'My Tasks (4)'],
+          ['team_queue', 'Team Queues (11)'],
+          ['ai_review', 'AI Review (5)'],
+          ['raised', 'Raised by Me (3)'],
+          ['completed', 'Completed (28)'],
+          ['archived', 'Archived Read-Only (1284)']
+        ];
+        return `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden text-xs">
+            <div class="flex overflow-x-auto whitespace-nowrap border-b border-[var(--border)] px-3 gap-1">
+              ${tabs.map(([id, lbl]) => `
+                <button type="button" data-inbox="${id}" class="tab-btn px-3 py-3 ${state.inboxTab === id ? 'active' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
+              `).join('')}
+            </div>
+            <div class="p-4 overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-3">Case</th><th class="py-2 px-3">Task / Stage</th><th class="py-2 px-3">Status</th><th class="py-2 px-3">SLA / Archived</th><th class="py-2 pl-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${state.inboxTab === 'archived' ? `
+                    <tr>
+                      <td class="py-3 pr-3 font-mono font-semibold">CASE-4F12</td>
+                      <td class="py-3 px-3">SME Loan — Closed Approved</td>
+                      <td class="py-3 px-3"><span class="badge-mut px-2 py-0.5 rounded">ARCHIVED · arch_cases</span></td>
+                      <td class="py-3 px-3 font-mono">120d closed</td>
+                      <td class="py-3 pl-3 text-right"><button data-goto="archived-case" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">View Read-Only</button></td>
+                    </tr>
+                  ` : `
+                    <tr>
+                      <td class="py-3 pr-3 font-mono font-semibold">CASE-9A38</td>
+                      <td class="py-3 px-3">${state.inboxTab === 'ai_review' ? 'AI Credit Review (HITL)' : 'Maker Verification'}</td>
+                      <td class="py-3 px-3"><span class="badge-warn px-2 py-0.5 rounded">CLAIMED</span></td>
+                      <td class="py-3 px-3 font-mono">Due in 6h</td>
+                      <td class="py-3 pl-3 text-right"><button data-goto="case-360" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open Case</button></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 pr-3 font-mono font-semibold">CASE-9A41</td>
+                      <td class="py-3 px-3">Checker Approval (SoD active)</td>
+                      <td class="py-3 px-3"><span class="badge-pri px-2 py-0.5 rounded">OPEN</span></td>
+                      <td class="py-3 px-3 font-mono text-[var(--error)]">Due in 2h</td>
+                      <td class="py-3 pl-3 text-right"><button data-toast="Task claimed and assigned to you" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">Claim</button></td>
+                    </tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      },
+
+      // 13. Dynamic Case 360° View
+      'case-360': () => {
+        const p = state.persona === 'designer' || state.persona === 'admin' ? 'checker' : state.persona;
+        const permOf = key => (state.flsMatrix[key] && state.flsMatrix[key][p]) || 'READ_ONLY';
+        const val = (key, raw, masked) => {
+          const perm = permOf(key);
+          if (perm === 'HIDDEN') return '<span class="text-[var(--error)] italic font-mono">[HIDDEN by FLS]</span>';
+          if (perm === 'MASKED') return `<span class="font-mono">${masked}</span> <span class="badge-warn px-1.5 py-0.5 rounded font-mono ml-1">MASKED</span>`;
+          if (perm === 'EDITABLE') return `<input value="${raw}" class="w-full px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--success)] font-mono" />`;
+          return `<span class="font-mono">${raw}</span> <span class="badge-mut px-1.5 py-0.5 rounded font-mono ml-1">READ_ONLY</span>`;
+        };
+        return `
+          <div class="space-y-4 text-xs">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-base font-bold">CASE-9A38</span>
+                  <span class="badge-warn px-2 py-0.5 rounded-full font-semibold">IN REVIEW</span>
+                  ${state.legalHold ? '<span class="badge-err px-2 py-0.5 rounded-full font-semibold">LEGAL HOLD (Un-archivable)</span>' : ''}
+                </div>
+                <div class="text-[var(--muted-foreground)] mt-1">Acme SME Loan · Persona: <strong class="text-[var(--foreground)]">${p}</strong> (switch Persona dropdown in topbar to see FLS change live!)</div>
+              </div>
+              <button type="button" id="toggle-hold" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">${state.legalHold ? 'Release Legal Hold' : 'Enable Legal Hold'}</button>
+            </div>
+            <div class="grid lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+                <div class="font-bold text-sm">Loan Application Data (FLS-Enforced)</div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Requested Amount</div>${val('field:loan_app.requested_amount', '75000', 'XXXX')}</div>
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Tax PAN Number</div>${val('field:loan_app.tax_pan_number', 'ABCDE1234F', 'XXXX-234F')}</div>
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Internal Risk Note</div>${val('field:loan_app.internal_risk_note', 'Stable cash flow', 'XXXX')}</div>
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="text-[var(--muted-foreground)]">Approved Credit Limit</div>${val('field:loan_app.credit_limit', '70000', 'XXXX')}</div>
+                </div>
+                <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-2">
+                  <button data-toast="Maker cannot self-approve Checker step (SOD_VIOLATION)" class="px-3 py-1.5 rounded-lg border border-[var(--error)] text-[var(--error)] font-semibold">Test SoD Block</button>
+                  <button data-toast="Task completed & routed to next stage" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Complete Task</button>
+                </div>
+              </div>
+              <div class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--primary)] p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm">AI Proposal Card (HITL)</span>
+                  <span class="badge-ok px-2 py-0.5 rounded-full font-mono font-semibold">92% · LOW RISK</span>
+                </div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">Recommendation: <strong>APPROVE up to ₹70,000</strong> based on strong Q4 bank balance and prime bureau band (715). Prompt hash: <span class="font-mono">8f3a…21c9</span> · Cost: <span class="font-mono">$0.02</span>.</p>
+                <div class="text-[var(--muted-foreground)]">Citations: <span class="font-mono badge-mut px-1.5 py-0.5 rounded">doc:bank_stmt_q4</span> <span class="font-mono badge-mut px-1.5 py-0.5 rounded">credit:score_715</span></div>
+                ${state.aiDecision ? `<div class="p-2.5 rounded-lg badge-ok font-semibold">✓ Recorded: ${state.aiDecision} (audited in AGENT category)</div>` : `
+                  <div class="grid grid-cols-3 gap-2 pt-1">
+                    <button data-ai="ACCEPTED" class="py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Accept</button>
+                    <button data-ai="EDITED_OVERRIDE" class="py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold">Override</button>
+                    <button data-ai="REJECTED" class="py-1.5 rounded-lg border border-[var(--error)] text-[var(--error)] font-semibold">Reject</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // 14. Archived Case (Read-Only)
+      'archived-case': () => `
+        <div class="space-y-4 text-xs">
+          <div class="rounded-2xl p-4 badge-mut flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-bold text-sm text-[var(--foreground)]">🗄 ARCHIVED CASE · READ-ONLY (arch_cases)</div>
+              <div class="font-mono">policy: archival:loan_app_closed · archived_at: 2026-12-20T02:30Z · original_release_id: v1.0.0</div>
+            </div>
+            <button data-toast="Admin restore moves CASE-4F12 back to hot tables & emits CASE_RESTORED audit" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Restore to Active Tables</button>
+          </div>
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 grid sm:grid-cols-3 gap-3 opacity-90">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Case Number</div><div class="font-mono font-bold mt-0.5">CASE-4F12</div></div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Terminal Status</div><div class="font-mono font-bold mt-0.5">APPROVED</div></div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Archived Children</div><div class="font-mono mt-0.5">2 tasks · 1 comment · 2 alerts</div></div>
+          </div>
+        </div>
+      `,
+
+      // 15. Tenant Audit Explorer
+      'audit-explorer': () => `
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${['ALL','DESIGN','CASE','TASK','HUMAN','AGENT','SECURITY','RELEASE','ARCHIVAL'].map(c => `<span class="px-2 py-0.5 rounded-full font-mono ${c==='ALL'?'badge-pri':'badge-mut'}">${c}</span>`).join('')}
+            </div>
+            <div class="flex gap-2">
+              <button data-toast="Exported tenant audit trail as CSV" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">Export CSV</button>
+              <button data-toast="Exported tenant audit trail as JSON" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">Export JSON</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-3">Time</th><th class="py-2 px-3">Category</th><th class="py-2 px-3">Event</th><th class="py-2 px-3">Actor</th><th class="py-2 pl-3">SHA-256 Chain</th></tr></thead>
+              <tbody class="divide-y divide-[var(--border)] font-mono">
+                <tr><td class="py-2 pr-3">17:52:45Z</td><td class="py-2 px-3"><span class="badge-pri px-2 py-0.5 rounded">RELEASE</span></td><td class="py-2 px-3">PROMOTION_ROLLED_BACK</td><td class="py-2 px-3">release-mgr@a</td><td class="py-2 pl-3">91ab…e402 ✓</td></tr>
+                <tr><td class="py-2 pr-3">17:52:08Z</td><td class="py-2 px-3"><span class="badge-warn px-2 py-0.5 rounded">AGENT</span></td><td class="py-2 px-3">CONFIDENCE_GATED</td><td class="py-2 px-3">llm:credit_model</td><td class="py-2 pl-3">4d22…81f0 ✓</td></tr>
+                <tr><td class="py-2 pr-3">17:40:27Z</td><td class="py-2 px-3"><span class="badge-err px-2 py-0.5 rounded">SECURITY</span></td><td class="py-2 px-3">SOD_VIOLATION_BLOCKED</td><td class="py-2 px-3">maker@a</td><td class="py-2 pl-3">c019…33a1 ✓</td></tr>
+                <tr><td class="py-2 pr-3">17:40:26Z</td><td class="py-2 px-3"><span class="badge-mut px-2 py-0.5 rounded">ARCHIVAL</span></td><td class="py-2 px-3">ARCHIVAL_RUN_COMPLETED</td><td class="py-2 px-3">archival-engine</td><td class="py-2 pl-3">7f99…0bc4 ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `,
+
+      // 16. GitOps Repos & Release PRs
+      'alm-repos': () => `
+        <div class="space-y-4 text-xs">
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Connected Tenant GitOps Repo (1 Repo / Tenant)</div>
+              <div class="text-base font-mono font-bold mt-1">github.com/tenant-acme/verveops-apps</div>
+              <div class="text-[var(--muted-foreground)]">branch: main · last synced commit: <span class="font-mono">73a8b91e</span></div>
+            </div>
+            <span class="badge-ok px-3 py-1 rounded-full font-semibold">Connected ✓</span>
+          </div>
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+            <div class="font-bold text-sm pb-2 border-b border-[var(--border)]">Open Release Pull Requests</div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+              <div><span class="font-mono font-bold">#142</span> · Release <span class="font-mono">app:loan_origination v1.3.0</span> <span class="badge-ok px-2 py-0.5 rounded ml-1">validate-app.yml ✓</span></div>
+              <button data-goto="alm-diff" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">View Diff</button>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // 17. Visual Dry-Run Diff & Risk Viewer
+      'alm-diff': () => `
+        <div class="space-y-4 text-xs">
+          <div class="grid sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Risk Score</div><div class="text-2xl font-bold text-[var(--warning)] mt-1">42 / 100</div></div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Blocking Errors</div><div class="text-2xl font-bold text-[var(--success)] mt-1">0</div></div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">FLS Warnings</div><div class="text-2xl font-bold text-[var(--warning)] mt-1">1</div></div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Archival Guards</div><div class="text-2xl font-bold text-[var(--success)] mt-1">Pass</div></div>
+          </div>
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+            <div class="font-bold text-sm pb-2 border-b border-[var(--border)]">Structural Diff (v1.2.0 → v1.3.0)</div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-mono">field:loan_app.business_sector</span><span class="badge-ok px-2 py-0.5 rounded font-mono">ADDED</span></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-mono">role:maker|field:loan_app.tax_pan_number</span><span class="badge-warn px-2 py-0.5 rounded font-mono">FLS WIDENING: HIDDEN → MASKED</span></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] flex justify-between"><span class="font-mono">archival:loan_app_closed</span><span class="badge-mut px-2 py-0.5 rounded font-mono">MODIFIED (90d → 120d)</span></div>
+          </div>
+        </div>
+      `,
+
+      // 18. Environment Bindings Editor
+      'alm-bindings': () => `
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden text-xs">
+          <div class="flex overflow-x-auto whitespace-nowrap border-b border-[var(--border)] px-3 gap-1">
+            ${['DEV','QA','UAT','PROD'].map(e => `<button type="button" data-env="${e}" class="tab-btn px-4 py-3 font-mono ${state.envTab === e ? 'active' : 'text-[var(--muted-foreground)]'}">${e}</button>`).join('')}
+          </div>
+          <div class="p-4 space-y-3 overflow-x-auto">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold">Aliases mapped for <span class="font-mono text-[var(--primary)]">${state.envTab}</span> (no raw secrets stored!)</span>
+              <span class="badge-ok px-2.5 py-0.5 rounded-full font-semibold">All Required Bound ✓</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2 pr-3">Alias Key</th><th class="py-2 px-3">Type</th><th class="py-2 px-3">Target / Ref</th></tr></thead>
+              <tbody class="divide-y divide-[var(--border)] font-mono">
+                <tr><td class="py-2.5 pr-3">llm:credit_model</td><td class="py-2.5 px-3"><span class="badge-pri px-2 py-0.5 rounded">LLM_MODEL</span></td><td class="py-2.5 px-3">vault://${state.envTab.toLowerCase()}/llm/vertex-gemini</td></tr>
+                <tr><td class="py-2.5 pr-3">teams:credit</td><td class="py-2.5 px-3"><span class="badge-mut px-2 py-0.5 rounded">TEAMS_WEBHOOK</span></td><td class="py-2.5 px-3">vault://${state.envTab.toLowerCase()}/teams/credit-desk</td></tr>
+                <tr><td class="py-2.5 pr-3">secret:core_bank_api</td><td class="py-2.5 px-3"><span class="badge-warn px-2 py-0.5 rounded">SECRET_REF</span></td><td class="py-2.5 px-3">vault://${state.envTab.toLowerCase()}/bank/token</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `,
+
+      // 19. ServiceNow CHG & Rollback Tracker
+      'alm-changes': () => `
+        <div class="space-y-4 text-xs">
+          <div class="grid md:grid-cols-4 gap-3">
+            ${[['DEV','v1.3.0','badge-ok'],['QA','v1.3.0','badge-ok'],['UAT','v1.2.0','badge-ok'],['PROD','v1.1.0 (CHG Gate)','badge-warn']].map(([e,v,c]) => `
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex justify-between items-center">
+                <div><div class="font-mono font-bold text-sm">${e}</div><div class="font-mono text-[var(--muted-foreground)]">${v}</div></div>
+                <span class="px-2 py-0.5 rounded-full ${c}">Active</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-mono text-base font-bold">CHG0010042 · NORMAL · PROD</div>
+                <div class="text-[var(--muted-foreground)]">Window: 2026-12-28 22:00 – 23:30 UTC · Approved by: cab-chair@acme.local (Mock ServiceNow Stub)</div>
+              </div>
+              <span class="badge-ok px-3 py-1 rounded-full font-semibold">APPROVED · Window Active</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap justify-between items-center gap-2">
+              <span class="font-mono">Deployment History · pkg sha256: 9f4c…e21a · smoke_test: PASS</span>
+              <button data-toast="One-click rollback flips apps.active_release_id back to v1.0.0" class="px-3 py-1.5 rounded-lg border border-[var(--error)] text-[var(--error)] font-semibold">One-Click Rollback</button>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    function wireStageEvents() {
+      document.querySelectorAll('[data-goto]').forEach(el => {
+        el.addEventListener('click', () => { state.screenId = el.dataset.goto; render(); });
+      });
+      document.querySelectorAll('[data-toast]').forEach(el => {
+        el.addEventListener('click', () => showToast(el.dataset.toast));
+      });
+      document.querySelectorAll('[data-node]').forEach(el => {
+        el.addEventListener('click', () => { state.selectedNode = el.dataset.node; render(); });
+      });
+      document.querySelectorAll('[data-fls]').forEach(el => {
+        el.addEventListener('click', () => {
+          const [field, role] = el.dataset.fls.split('|');
+          const order = ['HIDDEN', 'MASKED', 'READ_ONLY', 'EDITABLE'];
+          const cur = state.flsMatrix[field][role];
+          state.flsMatrix[field][role] = order[(order.indexOf(cur) + 1) % order.length];
+          render();
+          showToast(`${role} on ${field.split('.')[1]} → ${state.flsMatrix[field][role]}`);
+        });
+      });
+      document.querySelectorAll('[data-inbox]').forEach(el => {
+        el.addEventListener('click', () => { state.inboxTab = el.dataset.inbox; render(); });
+      });
+      document.querySelectorAll('[data-env]').forEach(el => {
+        el.addEventListener('click', () => { state.envTab = el.dataset.env; render(); });
+      });
+      document.querySelectorAll('[data-nch]').forEach(el => {
+        el.addEventListener('click', () => { state.notifChannel = el.dataset.nch; render(); });
+      });
+      document.querySelectorAll('[data-arch-state]').forEach(el => {
+        el.addEventListener('click', () => {
+          const k = el.dataset.archState;
+          state.archStates[k] = !state.archStates[k];
+          render();
+        });
+      });
+      document.querySelectorAll('[data-arch-scope]').forEach(el => {
+        el.addEventListener('change', () => { state.archScopes[el.dataset.archScope] = el.checked; });
+      });
+      const ad = document.getElementById('arch-days');
+      if (ad) ad.addEventListener('input', e => { state.archDays = Number(e.target.value); render(); });
+      const ac = document.getElementById('arch-cold');
+      if (ac) ac.addEventListener('input', e => { state.archColdDays = Number(e.target.value); render(); });
+      const holdBtn = document.getElementById('toggle-hold');
+      if (holdBtn) holdBtn.addEventListener('click', () => {
+        state.legalHold = !state.legalHold;
+        render();
+        showToast(state.legalHold ? 'Legal hold ENABLED — case excluded from archival' : 'Legal hold RELEASED');
+      });
+      document.querySelectorAll('[data-ai]').forEach(el => {
+        el.addEventListener('click', () => { state.aiDecision = el.dataset.ai; render(); showToast(`AI Proposal ${state.aiDecision}`); });
+      });
+    }
+
+    function closeDrawer() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('drawer-toggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    });
+    document.getElementById('sidebar-backdrop').addEventListener('click', closeDrawer);
+    document.getElementById('persona-select').addEventListener('change', e => { state.persona = e.target.value; render(); });
+    document.getElementById('screen-search').addEventListener('input', e => renderNav(e.target.value));
+    document.getElementById('prev-screen').addEventListener('click', () => {
+      const i = SCREENS.findIndex(s => s.id === state.screenId);
+      if (i > 0) { state.screenId = SCREENS[i - 1].id; render(); }
+    });
+    document.getElementById('next-screen').addEventListener('click', () => {
+      const i = SCREENS.findIndex(s => s.id === state.screenId);
+      if (i < SCREENS.length - 1) { state.screenId = SCREENS[i + 1].id; render(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
