@@ -1386,9 +1386,9 @@
     "snippet": "All production deployments (spring.profiles.active=prod) now require the following runtime settings and fail c"
   },
   {
-    "title": "3. Verified CI Evidence (on main @ c5e8b9d)",
+    "title": "3. Verified CI Evidence (on main @ 99c7233)",
     "section": "Security & Hardening Audit",
-    "url": "security-and-hardening.html#3-verified-ci-evidence-on-main-c5e8b9d",
+    "url": "security-and-hardening.html#3-verified-ci-evidence-on-main-99c7233",
     "snippet": "Security & Hardening Audit"
   },
   {
