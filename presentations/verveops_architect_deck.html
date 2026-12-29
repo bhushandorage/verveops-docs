@@ -228,7 +228,7 @@
           <div class="grid sm:grid-cols-3 gap-3 text-xs">
             <div class="rounded-xl p-3.5 bg-[var(--card)] border border-[var(--border)]">
               <strong class="text-[var(--foreground)]">Note on Messaging Queue:</strong>
-              <span class="text-[var(--muted-foreground)]"> Temporal replaces RabbitMQ/Kafka for internal task retries &amp; DLQs. Add Kafka/Redpanda in Phase 5 only if external event fan-out/metering demands it.</span>
+              <span class="text-[var(--muted-foreground)]"> Temporal replaces RabbitMQ/Kafka for internal task retries &amp; DLQs. External event fan-out/brokers (Kafka, RabbitMQ, SQS, SFTP) live in <code class="font-mono">integration-hub</code> (Phase 9).</span>
             </div>
             <div class="rounded-xl p-3.5 bg-[var(--card)] border border-[var(--border)]">
               <strong class="text-[var(--foreground)]">Note on Local Dev Stubs:</strong>
@@ -995,45 +995,48 @@ deployment_history (
       </section>
 
       <!-- SLIDE 14: PHASED ROADMAP -->
-      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="All 5 phases are complete and verified green in CI (Backend 52434879054 — 40/40 tests passing including Phase5HardeningIT on PG 17; Frontend 52433458015 — all Vite 8 Module Federation MFEs with Google Material Design 3). Ready for staging qualification (k6, live SNOW/Teams cutover, Playwright E2E).">
+      <section class="slide hero-grid" data-title="Delivery Roadmap & Release Baseline" data-notes="All 12 phases (Phases 0–11) are complete and CI-green, tagged as v0.1.0-ga-baseline on private repo bhushandorage/verveops. Backend CI 52472471917 passed 61/61 tests across 12 Maven modules plus docker-smoke. Frontend CI 52473889574 built all 5 Vite 8 Module Federation MFEs wired to VerveOpsApiClient.">
         <div class="slide-inner">
-          <div class="rounded-3xl p-6 md:p-8 bg-[var(--card)] border border-[var(--border)] space-y-6">
+          <div class="rounded-3xl p-6 md:p-8 bg-[var(--card)] border border-[var(--border)] space-y-5">
             <div class="space-y-1">
-              <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Execution Plan</div>
-              <h2 class="text-3xl font-bold tracking-tight">5-Phase Engineering Roadmap</h2>
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Execution Plan · v0.1.0-ga-baseline</div>
+              <h2 class="text-3xl font-bold tracking-tight">Full 11-Phase Engineering Roadmap</h2>
             </div>
 
-            <div class="space-y-2.5 text-xs">
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
-                <div class="md:col-span-3 font-bold text-sm">Phase 1 · Foundation</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]">docker-compose (PG 17, Temporal+UI, Keycloak, Mailpit, MinIO) · Maven + Java 25 + Boot 4.2 · Flyway V1–V4 RLS · <code class="font-mono text-[var(--code-foreground)]">metadata-engine</code>, <code class="font-mono text-[var(--code-foreground)]">policy-engine</code>, <code class="font-mono text-[var(--code-foreground)]">audit-framework</code></div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52345268640)</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2">
+                <div><strong>Phases 1–5 · Core Platform &amp; Hardening</strong><div class="text-[var(--muted-foreground)] mt-0.5">PG 17 RLS (V1–V9), Temporal <code class="font-mono">DynamicWorkflow</code>, <code class="font-mono">arch_*</code>, AI HITL, GitOps ALM, M3 MFEs &amp; KMS</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">40/40 ✓</span>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
-                <div class="md:col-span-3 font-bold text-sm">Phase 2 · Case, Engine &amp; Archive</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]">Flyway V5–V7 · <code class="font-mono text-[var(--code-foreground)]">cases</code>, <code class="font-mono text-[var(--code-foreground)]">entity_records</code>, <code class="font-mono text-[var(--code-foreground)]">work_items</code> · Temporal <code class="font-mono text-[var(--code-foreground)]">DynamicWorkflow</code> · <code class="font-mono text-[var(--code-foreground)]">worker-auto</code> · <code class="font-mono text-[var(--code-foreground)]">notification-engine</code> · <code class="font-mono text-[var(--code-foreground)]">archival-engine</code> (<code class="font-mono text-[var(--code-foreground)]">arch_*</code>)</div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52349615174)</div>
+              <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2">
+                <div><strong>Phase 6 · Runtime &amp; Bug Fixes</strong><div class="text-[var(--muted-foreground)] mt-0.5">Fail-closed SSRF, un-nested SLA alert, Prom <code class="font-mono">:9091</code>, GitHub/LLM adapters, standalone workers</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">CI 52453116428 ✓</span>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
-                <div class="md:col-span-3 font-bold text-sm">Phase 3 · AI &amp; GitOps ALM</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]">Flyway V8 · <code class="font-mono text-[var(--code-foreground)]">worker-agentic</code> (MCP allowlist, budgets, 3 HITL modes) · <code class="font-mono text-[var(--code-foreground)]">release-manager</code> (Ed25519 <code class="font-mono text-[var(--code-foreground)]">.wfp.zip</code>, diff guard, SNOW mock stub, auto-rollback)</div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52351706649)</div>
+              <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2">
+                <div><strong>Phase 7 · IAM, KMS, 4-Eye &amp; Cache</strong><div class="text-[var(--muted-foreground)] mt-0.5">V10 LDAPS + DB-RBAC, envelope DEKs, 4-eye/6-eye dual control, L1/L2 cache + Valkey 8</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">CI 52455739881 ✓</span>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
-                <div class="md:col-span-3 font-bold text-sm">Phase 4 · MFE Portals</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]">Google M3 <code class="font-mono text-[var(--code-foreground)]">@verveops/design-system</code> &amp; <code class="font-mono text-[var(--code-foreground)]">renderer</code> · Vite 8 Module Federation: <code class="font-mono text-[var(--code-foreground)]">shell</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-studio</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-workspace</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-alm</code></div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52433458015)</div>
+              <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2">
+                <div><strong>Phase 8 · Static Data, SLA &amp; mfe-admin</strong><div class="text-[var(--muted-foreground)] mt-0.5">V11 FX/holidays, <code class="font-mono">BusinessClock</code> (2nd/4th Sat), <code class="font-mono">EscalationLadder</code>, PKCE S256 (UAT Pilot)</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">55/55 · MFE ✓</span>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
-                <div class="md:col-span-3 font-bold text-sm">Phase 5 · Hardening</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]">Flyway V9 · Live SNOW/Teams adapters · Temporal fairness/namespaces · SQL Views/DDL · Cold JSONL archive · AES-256-GCM DEKs &amp; hash verifier · Dockerfile, Prom/Grafana, k6 &amp; runbook</div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52434879054)</div>
+              <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2">
+                <div><strong>Phase 9 · Integration Hub &amp; Lifecycle</strong><div class="text-[var(--muted-foreground)] mt-0.5">V12 <code class="font-mono">integration-hub</code> (HMAC/CB/DLP/MQ/Files), legacy transformers &amp; Exit Pack ZIP</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">59/59 · MFE ✓</span>
+              </div>
+              <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2">
+                <div><strong>Phase 10 · Ops, K8s/KEDA &amp; Whale Cells</strong><div class="text-[var(--muted-foreground)] mt-0.5">V13 <code class="font-mono">btree_gin</code>, PII JSON logs, xMatters/Geneos/Email, OTel, K8s/KEDA, Trivy/SBOM</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">60/60 ✓</span>
+              </div>
+              <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2 md:col-span-2">
+                <div><strong>Phase 11 · Analytics/FinOps &amp; Flagship AI Copilots</strong><div class="text-[var(--muted-foreground)] mt-0.5">V14 pseudonymized rollups (cohort &lt;5 suppression, whale flags), <code class="font-mono">usageBeacon.ts</code>, Prompt-to-App DRAFT sandbox (<code class="font-mono">mfe-studio</code>) &amp; Verve AI Assistant Confirmation Cards (<code class="font-mono">mfe-workspace</code>)</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">61/61 · MFE ✓</span>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs">
-              <div class="font-mono text-[var(--muted-foreground)]">Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong> · Runbook: <strong class="text-[var(--foreground)]">docs/operations-runbook.md</strong></div>
-              <span class="px-3 py-1.5 rounded-lg bg-[var(--success)] text-white font-semibold">All 5 Phases Complete ✓ (40/40 Backend · MFE Green)</span>
+              <div class="font-mono text-[var(--muted-foreground)]">Release: <strong class="text-[var(--foreground)]">v0.1.0-ga-baseline</strong> · Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong></div>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--success)] text-white font-semibold">All 12 Phases Complete ✓ (61/61 Backend · 5 MFEs Green)</span>
             </div>
           </div>
         </div>
@@ -1162,22 +1165,22 @@ deployment_history (
 
       // Slide 3: Interactive Component Inspector
       const compInfo = {
-        mfe: { name: 'MFE Shell (Host)', layer: 'Presentation', proto: 'HTTPS · Module Federation', scale: 'Static CDN / Edge', iso: 'Tenant context & auth bootstrap; zero business logic.', notes: 'Loads mfe-studio, mfe-workspace, and mfe-alm dynamically via versioned remoteEntry manifests.' },
-        studio: { name: 'mfe-studio', layer: 'Presentation', proto: 'REST + JSON Schemas', scale: 'Independent CDN deploy', iso: 'Admin/Designer RBAC only; never bundled into end-user path.', notes: 'Contains Data Modeler, React Flow Process Builder, Screen Builder, Access Matrix, Notifications & Dashboard Designer.' },
-        workspace: { name: 'mfe-workspace', layer: 'Presentation', proto: 'REST + SSE live updates', scale: 'Independent CDN deploy', iso: 'Uses shared packages/renderer; server enforces all FLS/ABAC.', notes: 'Renders role-specific landing dashboards, My Tasks/Team/AI Review queues, and Case 360° views.' },
-        keycloak: { name: 'Keycloak (IdP)', layer: 'Identity', proto: 'OIDC / OAuth2 / SAML', scale: 'HA cluster (PG backed)', iso: 'Realm/org mapping per tenant; MFA & SSO federation.', notes: 'Issues short-lived JWTs carrying sub, tenant_id, and IdP groups mapped to app_user_types.' },
-        api: { name: 'platform-api', layer: 'Control Plane', proto: 'REST / SSE / OIDC deploy', scale: 'Stateless horizontal pods', iso: 'Isolated from slow LLM calls & webhook connector spikes.', notes: 'Hosts Studio APIs, Workspace Inbox/Case APIs, ALM Deploy API (GH OIDC), and ITSM webhook callback endpoint.' },
-        policy: { name: 'policy-engine', layer: 'Security Core', proto: 'In-process Java library', scale: 'Scales w/ API & workers', iso: 'Single enforcement point for UI, exports, notifications & AI.', notes: 'Compiles ABAC WHERE clauses, strips/masks FLS fields, rejects unauthorized writes, enforces Maker ≠ Checker SoD.' },
-        metadata: { name: 'metadata-engine', layer: 'Control Plane', proto: 'In-process + PG JSONB', scale: 'Cached immutable releases', iso: 'Draft mutations never touch active published app_releases.', notes: 'Validates entities/fields/screens/dashboards using immutable logical_key references and emits app_releases.' },
+        mfe: { name: 'MFE Shell (Host)', layer: 'Presentation', proto: 'HTTPS · Module Federation · PKCE S256', scale: 'Static CDN / Nginx', iso: 'Tenant context & OIDC auth bootstrap; zero business logic.', notes: 'Loads mfe-studio, mfe-workspace, mfe-alm, and mfe-admin dynamically via versioned remoteEntry manifests.' },
+        studio: { name: 'mfe-studio', layer: 'Presentation', proto: 'REST + JSON Schemas', scale: 'Independent CDN deploy', iso: 'Admin/Designer RBAC only; never bundled into end-user path.', notes: 'Contains Data Modeler, React Flow Process Builder, Screen Builder, Access Matrix, Notifications, Archival & Prompt-to-App AI DRAFT builder.' },
+        workspace: { name: 'mfe-workspace', layer: 'Presentation', proto: 'REST + SSE + sendBeacon', scale: 'Independent CDN deploy', iso: 'Uses shared packages/renderer; server enforces all FLS/ABAC.', notes: 'Renders landing dashboards, Queues, Case 360°, Archived Cases, Audit Explorer & Verve AI Assistant Confirmation Cards.' },
+        keycloak: { name: 'Keycloak (IdP)', layer: 'Identity', proto: 'OIDC / PKCE / LDAPS 636', scale: 'HA cluster (PG backed)', iso: 'READ_ONLY LDAPS federation; DB-RBAC resolves roles server-side.', notes: 'Issues minimal JWTs (sub, tenant_id, groups); RbacRoleResolver loads authoritative roles from PostgreSQL V10.' },
+        api: { name: 'platform-api', layer: 'Control Plane', proto: 'REST / SSE / :9091 Metrics', scale: 'HPA + Cell Router', iso: 'TenantCellRouter (AbstractRoutingDataSource) + TenantQuotaGuard.', notes: 'Hosts Studio, Workspace, Admin, Integrations, Lifecycle, Analytics/FinOps & AI Copilot APIs with PII-redacting JSON logs.' },
+        policy: { name: 'policy-engine', layer: 'Security Core', proto: 'In-process Java library', scale: 'Scales w/ API & workers', iso: 'Single enforcement point for UI, exports, notifications & AI.', notes: 'Compiles ABAC WHERE clauses, strips/masks FLS fields, enforces Maker ≠ Checker SoD & 4-eye/6-eye DualControlService.' },
+        metadata: { name: 'metadata-engine', layer: 'Control Plane', proto: 'In-process + PG JSONB', scale: 'L1/L2 Valkey Cached', iso: 'Draft mutations never touch active published app_releases.', notes: 'Validates entities/fields/screens/dashboards using immutable logical_key references and emits app_releases.' },
         release: { name: 'release-manager', layer: 'ALM / GitOps', proto: 'GitHub API + SNOW SPI', scale: 'Triggered per release', iso: 'Zero secrets in bundles; OIDC tokens for target env deploy.', notes: 'Exports canonical JSON PRs, builds signed .wfp.zip, runs diff/impact guards, gates PROD on ServiceNow CHG window.' },
-        temporal: { name: 'Temporal Cluster (Go)', layer: 'Orchestration', proto: 'gRPC (mTLS optional)', scale: 'Sharded history/matching', iso: 'Task Queue Fairness (std) or Namespace-per-tenant (ent).', notes: 'Persists durable event history, SLA timers, retries & human await states. MIT licensed.' },
-        wauto: { name: 'worker-auto', layer: 'Data Plane', proto: 'Temporal Poll + HTTP', scale: 'HPA on queue backlog', iso: 'Deterministic HTTP/webhook/transform pool; retry w/ backoff.', notes: 'Executes AUTOMATIC Activities and emits idempotent audit events via Activity Interceptor.' },
-        wagent: { name: 'worker-agentic', layer: 'Data Plane (AI)', proto: 'Temporal Poll + MCP/LLM', scale: 'Isolated GPU/API pool', iso: 'Hard token/cost/step budgets; PolicyEngine wraps MCP tools.', notes: 'Runs Spring AI 2.0 agentic steps and pauses for HITL review via Temporal Signals/Updates.' },
-        notif: { name: 'notification-engine', layer: 'Event Comms', proto: 'Outbox Relay + Adapters', scale: 'Stateless worker pods', iso: 'Async off hot path; FLS masks PII before sending externally.', notes: 'Local dev uses Mailpit SMTP + MS Teams Adaptive Card mock stub; swap live Graph/Webhooks in Phase 5.' },
-        postgres: { name: 'PostgreSQL 17+', layer: 'Persistence', proto: 'JDBC + PgBouncer', scale: 'Read replicas / partitions', iso: 'Mandatory RLS (SET LOCAL app.tenant_id) + real SQL keys.', notes: 'Stores metadata, entity_records JSONB, cases, work_items, outbox_events, and Temporal persistence (small scale).' },
-        audit: { name: 'audit_events (PG)', layer: 'Compliance', proto: 'Append-only SQL + S3', scale: 'Monthly range partitions', iso: 'RLS-isolated + unique idempotency_key + optional hash chain.', notes: 'Unifies DESIGN, CASE, TASK, HUMAN, AGENT, SECURITY & RELEASE events. Cold archive Parquet/JSONL to S3/GCS.' },
-        obj: { name: 'S3 / GCS / MinIO', layer: 'Storage', proto: 'S3 API (Object Lock)', scale: 'Elastic cloud storage', iso: 'Per-tenant key prefix + SSE/KMS encryption.', notes: 'Holds case attachments, large LLM docs (URI refs only in Temporal), signed .wfp.zip, and cold audit archives.' },
-        ext: { name: 'GitHub & ServiceNow', layer: 'External ALM', proto: 'HTTPS / Webhooks / OIDC', scale: 'SaaS / Tenant-owned', iso: '1 GitOps repo per tenant; ServiceNow mock stub first.', notes: 'Full audit link from git_commit_sha → PR → GH Actions Run → CHG number → deployment_history.' }
+        temporal: { name: 'Temporal Cluster (Go)', layer: 'Orchestration', proto: 'gRPC (mTLS optional)', scale: 'KEDA ScaledObject lag', iso: 'Task Queue Fairness (std) or Namespace-per-tenant (ent).', notes: 'Persists durable event history, BusinessClock SLA timers, retries & human await states. MIT licensed.' },
+        wauto: { name: 'worker-auto', layer: 'Data Plane', proto: 'Temporal Poll + HTTPS', scale: 'KEDA auto-tq (max 40)', iso: 'Fail-closed allowlist + SSRF guard; retry w/ backoff.', notes: 'Standalone Docker worker executing AUTOMATIC Activities and emitting idempotent audit events.' },
+        wagent: { name: 'worker-agentic', layer: 'Data Plane (AI)', proto: 'Temporal Poll + MCP/LLM', scale: 'KEDA capped by LLM RPM', iso: 'Hard token/cost/step budgets; PolicyEngine wraps MCP tools.', notes: 'Runs OpenAI-compatible / Spring AI 2.1 agentic steps and pauses for HITL review via Temporal Signals/Updates.' },
+        notif: { name: 'notification & Ops Alerts', layer: 'Event Comms', proto: 'Outbox + Out-of-Band', scale: 'Stateless worker pods', iso: 'Ops alerts (xMatters/Geneos/Email) bypass PG completely.', notes: 'Business comms use Mailpit/MS Teams adapters; SRE P1/P2/P3 alerts route via Alertmanager & OpsAlertDispatcher.' },
+        postgres: { name: 'PostgreSQL 17+', layer: 'Persistence', proto: 'JDBC + PgBouncer', scale: 'Cell Routing + btree_gin', iso: 'Mandatory RLS (V1–V14) + tenant-prefixed GIN index.', notes: 'Stores metadata, entity_records JSONB, cases, work_items, DB-RBAC, FX/calendars, integrations, cells & AI/FinOps tables.' },
+        audit: { name: 'audit_events (PG)', layer: 'Compliance', proto: 'Append-only SQL + S3', scale: 'Monthly range partitions', iso: 'RLS-isolated + unique idempotency_key + SHA-256 hash chain.', notes: 'Unifies DESIGN, CASE, TASK, HUMAN, AGENT, SECURITY, RELEASE & ARCHIVAL events. Verified inside Exit Pack ZIPs.' },
+        obj: { name: 'S3 / GCS / MinIO', layer: 'Storage', proto: 'S3 API (Object Lock)', scale: 'Elastic cloud storage', iso: 'Per-tenant prefix + KMS envelope DEKs (crypto-shreddable).', notes: 'Holds attachments, signed .wfp.zip, Exit Packs, and COMPLIANCE Object Lock cold audit/arch_* archives.' },
+        ext: { name: 'GitHub, SNOW & Hub', layer: 'External Systems', proto: 'HTTPS / HMAC / MQ / SFTP', scale: 'CircuitBreaker + DLQ', iso: 'Secret-ref aliases only (vault://, env:, kms://).', notes: 'integration-hub governs HMAC-SHA256 webhooks (±5m), DLP masking, Kafka/RabbitMQ/SFTP SPIs, ClamAV & GitOps/SNOW.' }
       };
 
       const insp = document.getElementById('arch-inspector');

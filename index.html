@@ -48,6 +48,7 @@
         <span class="pill ok">Phase 9 · CI Green (52469877837, 59/59 + MFE 52460054141) ✓</span>
         <span class="pill ok">Phase 10 · GA Baseline (52470993196, 60/60 + K8s/KEDA) ✓</span>
         <span class="pill ok">Phase 11 · Complete (52472471917, 61/61 + AI/FinOps) ✓</span>
+        <span class="pill ok">Release · v0.1.0-ga-baseline (MFE 52473889574) ✓</span>
       </div>
       <h1>VerveOps Documentation</h1>
       <p>Multi-tenant, metadata-driven case &amp; agentic workflow platform. Build processes, dynamic screens, field/record access policies, notifications, and archival rules once in Studio—promote safely through GitHub GitOps and ServiceNow change gates.</p>
@@ -69,7 +70,7 @@
       <a class="card" href="architecture-blueprint.html">
         <div class="card-eyebrow">Architecture · v5</div>
         <h3>Architecture Blueprint</h3>
-        <p>Two-portal vision (Studio + Workspace), hybrid JSONB + RLS tenancy, Temporal DynamicWorkflow, Spring AI 2.0 HITL, DIY audit_events, arch_* archival &amp; GitOps/ServiceNow ALM.</p>
+        <p>Two-portal vision (Studio + Workspace + Admin), hybrid JSONB + RLS tenancy, Temporal DynamicWorkflow, Spring AI 2.1 HITL, DIY audit_events, arch_* archival &amp; GitOps/ServiceNow ALM.</p>
       </a>
       <a class="card" href="metadata-spec.html">
         <div class="card-eyebrow">Specification · v1</div>
@@ -77,19 +78,19 @@
         <p>Immutable logical_key grammar and 12 validated JSON schemas for entities, fields, screens, dashboards, processes, ABAC/FLS/SoD policies, notifications, archival &amp; manifests.</p>
       </a>
       <a class="card" href="implementation-plan.html">
-        <div class="card-eyebrow">Execution · Phases 0–5</div>
+        <div class="card-eyebrow">Execution · Phases 0–11</div>
         <h3>Master Implementation Plan</h3>
-        <p>Step-by-step engineering plan, exit criteria, cross-cutting security/isolation quality gates, and live phase completion tracker.</p>
+        <p>Step-by-step engineering plan, exit criteria, cross-cutting security/isolation quality gates, and full phase completion tracker through v0.1.0-ga-baseline.</p>
       </a>
       <a class="card" href="branch-protection.html">
         <div class="card-eyebrow">Governance &amp; DevOps</div>
         <h3>Branch Protection &amp; CI/CD</h3>
-        <p>Rulesets, required checks (backend-verify, validate-app.yml), GitHub Environments, OIDC deploys, and ServiceNow CHG gating for tenant GitOps repos.</p>
+        <p>Rulesets, required checks (backend-verify, docker-smoke, frontend-verify), CODEOWNERS, PR template, GitHub Environments, OIDC deploys, and ServiceNow CHG gating.</p>
       </a>
       <a class="card" href="operations-runbook.html">
         <div class="card-eyebrow">Operations &amp; SRE</div>
         <h3>Operations Runbook</h3>
-        <p>SLOs, incident playbooks, PITR DR, cold archive rehydration, GDPR crypto-shredding, Prometheus/Grafana dashboards, k6 load testing &amp; live SNOW/Teams cutover.</p>
+        <p>SLOs, incident playbooks, PITR DR, cold archive rehydration, GDPR crypto-shredding, xMatters/Geneos/Email alerting, whale-cell promotion, k6 &amp; E2E smoke tests.</p>
       </a>
       <a class="card" href="industrialization-assessment.html">
         <div class="card-eyebrow">Audit · 17 Sections</div>
@@ -97,9 +98,9 @@
         <p>Codebase-verified readiness scorecard covering LDAPS + DB-RBAC, integration hub, autoscaling, caching, SLA/calendars/escalations, 4-eye dual control, whale cells, lifecycle, xMatters/Geneos alerting, analytics &amp; AI copilots.</p>
       </a>
       <a class="card" href="industrialization-plan.html">
-        <div class="card-eyebrow">Execution · Phases 6–11</div>
+        <div class="card-eyebrow">Execution · Phases 6–11 ✓</div>
         <h3>Industrialization Master Plan</h3>
-        <p>All 17 assessment sections grouped into 6 engineering tracks and sequenced by priority/dependencies across Phases 6–11 (V10–V14), with quick-win fixes, UAT Pilot &amp; Enterprise GA exit gates.</p>
+        <p>All 17 assessment sections grouped into 6 engineering tracks and completed across Phases 6–11 (V10–V14), tagged as v0.1.0-ga-baseline.</p>
       </a>
     </div>
 
@@ -115,7 +116,7 @@
       <a class="card" href="presentations/verveops_architect_deck.html" target="_blank" rel="noopener">
         <div class="card-eyebrow">14 Slides · Architects &amp; Engineering</div>
         <h3>Architects &amp; Engineering Deck ↗</h3>
-        <p>ADRs, interactive component inspector, Maven + Vite MFE topology, Temporal sequence, PolicyEngine pipeline, audit_events DDL, arch_* archival &amp; GitOps/ServiceNow CI/CD.</p>
+        <p>ADRs, interactive component inspector, 12-module Maven + 5-MFE topology, Temporal sequence, PolicyEngine, V1–V14 RLS schema, arch_* archival &amp; full Phase 0–11 roadmap.</p>
       </a>
     </div>
 
@@ -126,10 +127,10 @@
           <thead><tr><th>Layer</th><th>Technology</th><th>Role</th></tr></thead>
           <tbody>
             <tr><td><strong>Backend</strong></td><td>Java 25 · Maven · Spring Boot 4.2.1</td><td>12-module reactor, virtual threads, Jackson 3, Jakarta EE 11</td></tr>
-            <tr><td><strong>Orchestration</strong></td><td>Temporal Java SDK 1.42.0 (MIT)</td><td>DynamicWorkflow DAG interpreter, SLA timers, crash-safe retries</td></tr>
-            <tr><td><strong>AI / Agentic</strong></td><td>Spring AI 2.1.1 + MCP</td><td>Isolated worker-agentic pool, tool allowlists, budgets &amp; HITL gates</td></tr>
-            <tr><td><strong>Database</strong></td><td>PostgreSQL 17+ (RLS + JSONB)</td><td>Non-superuser app role, monthly-partitioned audit_events &amp; arch_* mirrors</td></tr>
-            <tr><td><strong>Identity</strong></td><td>Keycloak 26 (OIDC / SSO)</td><td>JWT auth, tenant claims, IdP group mapping to app user types</td></tr>
+            <tr><td><strong>Orchestration</strong></td><td>Temporal Java SDK 1.42.0 (MIT)</td><td>DynamicWorkflow DAG interpreter, BusinessClock SLA timers, crash-safe retries</td></tr>
+            <tr><td><strong>AI / Agentic</strong></td><td>Spring AI 2.1.1 + MCP</td><td>Isolated worker-agentic pool, Prompt-to-App DRAFT sandbox &amp; Verve AI Assistant</td></tr>
+            <tr><td><strong>Database</strong></td><td>PostgreSQL 17+ (RLS + btree_gin)</td><td>Flyway V1–V14, tenant-prefixed GIN, monthly-partitioned audit_events &amp; arch_* mirrors</td></tr>
+            <tr><td><strong>Identity</strong></td><td>Keycloak 26 (OIDC PKCE + LDAPS)</td><td>Minimal JWT claims + authoritative PostgreSQL DB-RBAC &amp; 4-eye/6-eye dual control</td></tr>
             <tr><td><strong>Frontend</strong></td><td>React + TS Micro-Frontends</td><td>Vite Module Federation (shell, mfe-studio, mfe-workspace, mfe-alm, mfe-admin)</td></tr>
             <tr><td><strong>ALM &amp; ITSM</strong></td><td>GitHub GitOps + ServiceNow SPI</td><td>1 repo/tenant, signed .wfp.zip releases, OIDC deploy &amp; CHG window gate</td></tr>
           </tbody>

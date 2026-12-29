@@ -270,16 +270,16 @@
     "snippet": "verveops/"
   },
   {
-    "title": "11. Phased Delivery Roadmap",
+    "title": "11. Phased Delivery Roadmap (v0.1.0-ga-baseline \u2014 All 12 Phases Complete)",
     "section": "Architecture Blueprint (v5)",
-    "url": "architecture-blueprint.html#11-phased-delivery-roadmap",
+    "url": "architecture-blueprint.html#11-phased-delivery-roadmap-v010-ga-baseline-all-12-phases-complete",
     "snippet": "1. Phase 1 \u2014 Core Foundation, Metadata & Security \u2014 \u2705 Completed (CI 52345268640)"
   },
   {
     "title": "Locked Implementation Decisions",
     "section": "Architecture Blueprint (v5)",
     "url": "architecture-blueprint.html#locked-implementation-decisions",
-    "snippet": "- Platform & Repository: VerveOps \u2014 private GitHub repo at bhushandorage/verveops"
+    "snippet": "- Platform & Repository: VerveOps \u2014 private GitHub repo at bhushandorage/verveops (v0.1.0-ga-baseline; public "
   },
   {
     "title": "1. Immutable logical_key Grammar",
@@ -852,10 +852,10 @@
     "snippet": "Goal: Unlock product intelligence, billing visibility, and transformative natural-language UX \u2014 safely built a"
   },
   {
-    "title": "4. Suggested Immediate Starting Action",
+    "title": "4. Completion Status & Release Baseline",
     "section": "Industrialization Master Plan (Phases 6\u201311)",
-    "url": "industrialization-plan.html#4-suggested-immediate-starting-action",
-    "snippet": "Start Phase 6 right away with the Day 1\u20132 Quick-Win PR:"
+    "url": "industrialization-plan.html#4-completion-status-release-baseline",
+    "snippet": "All 6 industrialization phases (Phases 6\u201311, V10\u2013V14) are complete and CI-green, tagged as v0.1.0-ga-baseline "
   },
   {
     "title": "1. Platform Repository (bhushandorage/verveops)",
@@ -882,9 +882,9 @@
     "snippet": "Operations Runbook"
   },
   {
-    "title": "2. Production Stack Launch",
+    "title": "2. Production & Local E2E Stack Launch",
     "section": "Operations Runbook",
-    "url": "operations-runbook.html#2-production-stack-launch",
+    "url": "operations-runbook.html#2-production-local-e2e-stack-launch",
     "snippet": "Operations Runbook"
   },
   {
@@ -900,10 +900,10 @@
     "snippet": "1. Freeze write access for the affected tenant_id (keep read-only forensic access)."
   },
   {
-    "title": "3.2 Noisy-Neighbor Temporal Backlog Spike",
+    "title": "3.2 Noisy-Neighbor Temporal Backlog Spike / Whale-Tenant Promotion",
     "section": "Operations Runbook",
-    "url": "operations-runbook.html#32-noisy-neighbor-temporal-backlog-spike",
-    "snippet": "1. Inspect Temporal Task Queue Backlog by task_queue and tenant_id."
+    "url": "operations-runbook.html#32-noisy-neighbor-temporal-backlog-spike-whale-tenant-promotion",
+    "snippet": "1. Inspect Temporal Task Queue Backlog by task_queue and tenant_id, plus finops_metering_monthly.whale_alert_f"
   },
   {
     "title": "3.3 Live ServiceNow / MS Teams Webhook Outage",
@@ -924,22 +924,22 @@
     "snippet": "1. Locate the export manifest in cold_archive_exports by (tenant_id, source_table, partition_month)."
   },
   {
-    "title": "6. GDPR Crypto-Shredding (Right to Erasure)",
+    "title": "6. GDPR Crypto-Shredding & Tenant Offboarding",
     "section": "Operations Runbook",
-    "url": "operations-runbook.html#6-gdpr-crypto-shredding-right-to-erasure",
-    "snippet": "1. Confirm no active legal_hold exists on the tenant's cases (cases / arch_cases)."
+    "url": "operations-runbook.html#6-gdpr-crypto-shredding-tenant-offboarding",
+    "snippet": "1. Confirm zero active legal_hold rows exist in cases and arch_cases (POST /api/v1/lifecycle/offboarding/exit-"
   },
   {
-    "title": "7. Live ServiceNow & MS Teams Cutover Checklist",
+    "title": "7. Live Integration & Out-of-Band Alerting Cutover Checklist",
     "section": "Operations Runbook",
-    "url": "operations-runbook.html#7-live-servicenow-ms-teams-cutover-checklist",
-    "snippet": "- [ ] Provision HTTPS-only ServiceNow Table API OAuth app (least-privilege change_request read/create/patch)."
+    "url": "operations-runbook.html#7-live-integration-out-of-band-alerting-cutover-checklist",
+    "snippet": "- [ ] Provision HTTPS-only ServiceNow Table API OAuth app, VERVEOPS_SNOW_, VERVEOPS_TEAMS_, and VERVEOPS_GITHU"
   },
   {
-    "title": "8. Staging Verification Notes",
+    "title": "8. Staging Qualification Notes",
     "section": "Operations Runbook",
-    "url": "operations-runbook.html#8-staging-verification-notes",
-    "snippet": "- Load Test: Execute infra/loadtest/verveops-k6.js against a live staging stack before GA sign-off."
+    "url": "operations-runbook.html#8-staging-qualification-notes",
+    "snippet": "- Load Test: Execute infra/loadtest/verveops-k6.js against a live staging stack to verify KEDA scale-out/in an"
   },
   {
     "title": "Product & End-User Deck",
