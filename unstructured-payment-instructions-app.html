@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Instructions App (SWIFT/OCR) · VerveOps Docs</title>
+  <meta name="description" content="VerveOps — Multi-tenant metadata-driven case & agentic workflow platform documentation." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-base="./">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Toggle Menu">Menu</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">V</span>
+        <span>VerveOps</span>
+      </a>
+      <span class="version-pill">Docs v5</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="search-open" class="icon-btn search-trigger" type="button" aria-label="Search docs">
+        <span class="search-label">Search docs...</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">Dark</button>
+      <a class="icon-btn" href="https://github.com/bhushandorage/verveops-docs" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="layout ">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div class="nav-group"><div class="nav-group-title">Home</div><a class="nav-link" href="index.html"><span>Overview</span></a></div><div class="nav-group"><div class="nav-group-title">Guides</div><a class="nav-link" href="developer-designer-guide.html"><span>Developer &amp; Designer Guide</span></a><a class="nav-link" href="windows-dev-setup.html"><span>Windows Developer Setup</span></a><a class="nav-link" href="bank-customer-onboarding-app.html"><span>Bank Onboarding App (Reference)</span></a><a class="nav-link active" href="unstructured-payment-instructions-app.html"><span>Payment Instructions App (SWIFT/OCR)</span></a></div><div class="nav-group"><div class="nav-group-title">Core Docs</div><a class="nav-link" href="architecture-blueprint.html"><span>Architecture Blueprint (v5)</span></a><a class="nav-link" href="metadata-spec.html"><span>Metadata Specification (v1)</span></a><a class="nav-link" href="database-schema.html"><span>Database Schema (V1–V15)</span></a></div><div class="nav-group"><div class="nav-group-title">Delivery</div><a class="nav-link" href="implementation-plan.html"><span>Implementation Plan (Phases 0–5)</span></a><a class="nav-link" href="branch-protection.html"><span>Branch Protection &amp; CI/CD</span></a></div><div class="nav-group"><div class="nav-group-title">Industrialization</div><a class="nav-link" href="industrialization-assessment.html"><span>Industrialization Assessment (17 Sections)</span></a><a class="nav-link" href="industrialization-plan.html"><span>Industrialization Master Plan (Phases 6–11)</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-link" href="operations-runbook.html"><span>Operations Runbook</span></a></div><div class="nav-group"><div class="nav-group-title">Presentations</div><a class="nav-link" href="presentations/verveops_product_user_deck.html" target="_blank" rel="noopener"><span>Product &amp; End-User Deck</span><span class="nav-ext">↗</span></a><a class="nav-link" href="presentations/verveops_architect_deck.html" target="_blank" rel="noopener"><span>Architects &amp; Engineering Deck</span><span class="nav-ext">↗</span></a><a class="nav-link" href="mockups/verveops_screen_mockups.html" target="_blank" rel="noopener"><span>Interactive Mockups &amp; Tour (23)</span><span class="nav-ext">↗</span></a></div>
+    </nav>
+
+    <main class="content">
+      <article class="prose"><h1 id="reference-app-unstructured-payment-instructions-swift-orchestration-appunstructuredpaymentinstructions">Reference App: Unstructured Payment Instructions &amp; SWIFT Orchestration (<code>app:unstructured_payment_instructions</code>)</h1><p>Enterprise reference application stored in <a href="../apps/unstructured_payment_instructions/manifest.json"><code>apps/unstructured_payment_instructions/</code></a> orchestrating <strong>unstructured payment instructions</strong> received as <strong>email-attached PDFs</strong> or <strong>fax images</strong> end-to-end:</p><p><strong>Email Gateway API → ClamAV Scan → AI Vision OCR Extraction → Human Validation &amp; Correction → 4-Eye Checker (High Value / Low OCR Confidence) → SWIFT <code>MT103</code> / ISO 20022 <code>pacs.008</code> Conversion → Payment Engine Dispatch → Async Callback (<code>WAIT</code> Signal) → Exception Repair &amp; Retry Loop → Upstream Notification &amp; Close.</strong></p><blockquote><p><strong>Security &amp; Portability Guarantee:</strong> Contains <strong>16 SHA-256-verified JSON artifacts</strong>, <strong>zero raw UUIDs</strong>, <strong>zero plaintext secrets</strong>, <code>storageMode: &quot;DEDICATED_SCHEMA&quot;</code>, <code>FORCE ROW LEVEL SECURITY</code> (<code>V15</code>), per-tenant <strong>AES-256-GCM envelope encryption</strong>, <strong>SHA-256 <code>blind_indexes</code></strong>, and immutable <strong><code>UETR</code> idempotency</strong> to prevent duplicate payment dispatch on retries.</p></blockquote><hr /><h2 id="1-end-to-end-orchestration-flow-processunstructuredpaymentflow">1. End-to-End Orchestration Flow (<code>process:unstructured_payment_flow</code>)</h2><p>Runs deterministically on Temporal via VerveOps&#x27; <code>DynamicWorkflow</code> interpreter — durable <code>WAIT</code> signals consume zero worker threads while waiting hours for the Payment Processing System callback.</p><div class="mermaid">flowchart TD
+    A[&quot;email_api_intake (TRIGGER · API_WEBHOOK)&lt;br/&gt;Email Processing System → PDF / Fax Image&quot;] --&gt; S[&quot;malware_and_format_scan (AUTOMATIC)&lt;br/&gt;ClamAV + PDF/TIFF integrity&quot;]
+    S --&gt; AI[&quot;ai_ocr_extract (AGENTIC · COPILOT_DRAFT)&lt;br/&gt;llm:vision_ocr_model · MCP: ocr_extractor, bic_lookup&quot;]
+    AI --&gt; M[&quot;maker_ocr_validate (HUMAN · 4h SLA)&lt;br/&gt;role:payment_maker · Side-by-side PDF &amp; AI_PROPOSAL_CARD&quot;]
+    M -- &quot;REJECT&quot; --&gt; NR[&quot;notify_upstream_rejected (AUTOMATIC)&quot;]
+    M -- &quot;SUBMIT&quot; --&gt; G{&quot;high_value_gate (BRANCH)&lt;br/&gt;amount &gt;= 1,000,000 OR ocr_confidence &lt; 85?&quot;}
+    G -- &quot;Yes (4-Eye Required)&quot; --&gt; C[&quot;checker_dual_control (HUMAN · 2h SLA)&lt;br/&gt;role:payment_checker · SoD HARD_BLOCK&quot;]
+    C -- &quot;RETURN_TO_MAKER&quot; --&gt; M
+    C -- &quot;REJECT&quot; --&gt; NR
+    C -- &quot;APPROVE&quot; --&gt; SW[&quot;swift_format_convert (AUTOMATIC)&lt;br/&gt;MT103 / ISO 20022 pacs.008 + immutable UETR&quot;]
+    G -- &quot;No&quot; --&gt; SW
+    SW --&gt; DP[&quot;dispatch_to_payment_system (AUTOMATIC)&lt;br/&gt;POST /v1/payments/submit (X-Idempotency-UETR)&quot;]
+    DP --&gt; W[&quot;await_payment_result (WAIT · 24h timeout)&lt;br/&gt;Temporal Signal: paymentResultCallback&quot;]
+    W -- &quot;Timeout&quot; --&gt; EX[&quot;exception_repair (HUMAN · 4h SLA)&lt;br/&gt;role:payment_ops_specialist&quot;]
+    W --&gt; OB{&quot;payment_outcome_branch (BRANCH)&quot;}
+    OB -- &quot;SUCCESS&quot; --&gt; NS[&quot;notify_upstream_success (AUTOMATIC)&quot;]
+    OB -- &quot;FAILED &amp; retry_count &lt; max_retry_count&quot; --&gt; EX
+    OB -- &quot;Max Retries / Fatal&quot; --&gt; NF[&quot;notify_upstream_failed (AUTOMATIC)&quot;]
+    EX -- &quot;RETRY&quot; --&gt; SW
+    EX -- &quot;ESCALATE_CHECKER&quot; --&gt; C
+    EX -- &quot;CANCEL&quot; --&gt; NF
+    NS --&gt; ES([&quot;END: SETTLED&quot;])
+    NF --&gt; EF([&quot;END: FAILED&quot;])
+    NR --&gt; ER([&quot;END: REJECTED&quot;])</div><h3 id="critical-banking-design-safeguards">Critical Banking Design Safeguards</h3><ul><li><strong>Zero Blind STP on Unstructured Input:</strong> <code>ai_ocr_extract</code> uses <code>hitlMode: &quot;COPILOT_DRAFT&quot;</code> — every fax/PDF extraction <strong>always</strong> pauses for human verification before SWIFT generation.</li><li><strong>Duplicate Payment Protection:</strong> <code>source_message_id</code> prevents duplicate case intake from email retries; immutable <strong><code>uetr</code></strong> is passed in <code>X-Idempotency-UETR</code> to the Payment Processing System.</li><li><strong>Four-Eye Dual Control (<code>HARD_BLOCK</code>):</strong> High-value (<code>amount &gt;= 1,000,000</code>) or low-confidence (<code>ocr_confidence &lt; 85%</code>) instructions require a distinct <code>role:payment_checker</code> who did <strong>not</strong> execute <code>maker_ocr_validate</code> or <code>exception_repair</code>.</li><li><strong>Guaranteed Upstream Closure:</strong> Every terminal branch (<code>SETTLED</code>, <code>FAILED</code>, <code>REJECTED</code>) calls <code>conn:email_source_callback_api</code> with <code>maxAttempts: 5</code> exponential backoff so the originating email processing system never hangs.</li><li><strong>Bounded Repair Loop:</strong> Failed payments loop through <code>exception_repair</code> → <code>swift_format_convert</code> only while <code>retry_count &lt; max_retry_count</code> (default <code>3</code>), or escalate back to <code>checker_dual_control</code> if amount/beneficiary changed during repair.</li></ul><hr /><h2 id="2-entity-field-schema-entitypaymentinstruction-28-fields">2. Entity &amp; Field Schema (<code>entity:payment_instruction</code>, 28 Fields)</h2><p>Stored with <strong><code>storageMode: &quot;DEDICATED_SCHEMA&quot;</code></strong> — when <code>tenant_&lt;slug&gt;.payment_instruction</code> is provisioned, <code>Tier3RecordRouter</code> stores encrypted customer account/IBAN payloads exclusively in the dedicated table, leaving only a zero-PII pointer stub + SHA-256 <code>blind_indexes</code> in shared <code>entity_records</code>.</p><div class="table-wrap"><table><thead><tr><th>Group</th><th>Fields (<code>field:payment_instruction.*</code>)</th><th>Type / Constraint</th><th>Masking / Notes</th></tr></thead><tbody><tr><td><strong>Upstream Intake</strong></td><td><code>source_system</code>, <code>source_message_id</code>, <code>source_channel</code>, <code>sender_email</code>, <code>raw_attachment_ref</code></td><td><code>STRING</code>, <code>ENUM</code> (<code>EMAIL_PDF</code>/<code>FAX_IMAGE</code>), <code>ATTACHMENT_REF</code></td><td><code>sender_email</code> masked <code>{{first1}}***@***</code>; attachment ClamAV-scanned</td></tr><tr><td><strong>AI OCR Output</strong></td><td><code>ocr_confidence</code>, <code>ocr_field_highlights</code></td><td><code>DECIMAL</code> (<code>0..100</code>), <code>JSON</code></td><td>Drives low-confidence 4-eye gate (<code>&lt; 85</code>)</td></tr><tr><td><strong>Payment Parties</strong></td><td><code>ordering_customer_name</code>, <code>ordering_account</code>, <code>beneficiary_name</code>, <code>beneficiary_account</code>, <code>beneficiary_bic</code></td><td><code>STRING</code>, BIC regex <code>^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$</code></td><td>Accounts/IBANs masked <code>XXXXXXXX{{last4}}</code> for Checker &amp; Auditor</td></tr><tr><td><strong>Value &amp; Terms</strong></td><td><code>amount</code>, <code>currency</code>, <code>value_date</code>, <code>charges_bearer</code>, <code>remittance_info</code></td><td><code>MONEY</code>, <code>ENUM</code> (<code>INR</code>/<code>USD</code>/<code>EUR</code>/<code>GBP</code>/<code>SGD</code>/<code>AED</code>), <code>DATE</code>, <code>ENUM</code> (<code>OUR</code>/<code>BEN</code>/<code>SHA</code>)</td><td>Amount <code>&gt;= 1,000,000</code> triggers 4-eye Checker</td></tr><tr><td><strong>SWIFT &amp; Engine</strong></td><td><code>swift_format</code>, <code>uetr</code>, <code>swift_payload_ref</code>, <code>payment_engine_ref</code>, <code>payment_status</code></td><td><code>ENUM</code> (<code>MT103</code>/<code>PACS008</code>), <code>STRING</code>, <code>ATTACHMENT_REF</code>, <code>ENUM</code></td><td><code>uetr</code> enforces idempotent dispatch</td></tr><tr><td><strong>Exception &amp; Retry</strong></td><td><code>exception_code</code>, <code>exception_detail</code>, <code>retry_count</code>, <code>max_retry_count</code>, <code>repair_notes</code>, <code>upstream_notified</code></td><td><code>STRING</code>, <code>TEXT</code>, <code>INTEGER</code> (<code>0..5</code>), <code>BOOLEAN</code></td><td>Surfaces engine errors &amp; tracks retry budget</td></tr></tbody></table></div><hr /><h2 id="3-integration-payloads-api-contracts">3. Integration Payloads (API Contracts)</h2><h3 id="31-upstream-email-processing-system-verveops-intake-post-apiv1cases">3.1 Upstream Email Processing System → VerveOps Intake (<code>POST /api/v1/cases</code>)</h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;appKey&quot;: &quot;app:unstructured_payment_instructions&quot;,
+  &quot;processKey&quot;: &quot;process:unstructured_payment_flow&quot;,
+  &quot;entityKey&quot;: &quot;entity:payment_instruction&quot;,
+  &quot;idempotencyKey&quot;: &quot;msg-20261229-9941&quot;,
+  &quot;data&quot;: {
+    &quot;source_system&quot;: &quot;EMAIL_GW_PROD&quot;,
+    &quot;source_message_id&quot;: &quot;msg-20261229-9941&quot;,
+    &quot;source_channel&quot;: &quot;EMAIL_PDF&quot;,
+    &quot;sender_email&quot;: &quot;treasury@clientcorp.example&quot;,
+    &quot;raw_attachment_ref&quot;: &quot;att:wire_instruction_9941.pdf&quot;,
+    &quot;max_retry_count&quot;: 3,
+    &quot;retry_count&quot;: 0
+  }
+}</code></pre></div><h3 id="32-payment-processing-system-verveops-async-callback-paymentresultcallback-signal">3.2 Payment Processing System → VerveOps Async Callback (<code>paymentResultCallback</code> Signal)</h3><p><strong>Success outcome:</strong></p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;uetr&quot;: &quot;f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;,
+  &quot;payment_engine_ref&quot;: &quot;PAYENG-20261229-77821&quot;,
+  &quot;payment_status&quot;: &quot;SUCCESS&quot;,
+  &quot;settled_at&quot;: &quot;2026-12-29T15:18:42Z&quot;
+}</code></pre></div><p><strong>Failure outcome (routes to <code>exception_repair</code>):</strong></p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;uetr&quot;: &quot;f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;,
+  &quot;payment_engine_ref&quot;: &quot;PAYENG-20261229-77821&quot;,
+  &quot;payment_status&quot;: &quot;FAILED&quot;,
+  &quot;exception_code&quot;: &quot;RC01&quot;,
+  &quot;exception_detail&quot;: &quot;Invalid beneficiary bank BIC &#x27;NWBKGB2OXXX&#x27; — check OCR digit O vs 0&quot;
+}</code></pre></div><h3 id="33-verveops-original-email-system-terminal-callback-post-v1callbackspayment-status">3.3 VerveOps → Original Email System Terminal Callback (<code>POST /v1/callbacks/payment-status</code>)</h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;source_message_id&quot;: &quot;msg-20261229-9941&quot;,
+  &quot;case_number&quot;: &quot;CASE-8A41D2E9&quot;,
+  &quot;uetr&quot;: &quot;f47ac10b-58cc-4372-a567-0e02b2c3d479&quot;,
+  &quot;final_status&quot;: &quot;SETTLED&quot;,
+  &quot;payment_engine_ref&quot;: &quot;PAYENG-20261229-77821&quot;,
+  &quot;retry_count&quot;: 1,
+  &quot;completed_at&quot;: &quot;2026-12-29T15:42:10Z&quot;
+}</code></pre></div><hr /><h2 id="4-common-payment-exception-remediation-matrix">4. Common Payment Exception &amp; Remediation Matrix</h2><div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th><th>Typical Unstructured Root Cause</th><th>Ops Action in <code>screen:payment_exception_repair</code></th></tr></thead><tbody><tr><td><strong><code>RC01</code></strong></td><td>Invalid Bank Identifier (BIC)</td><td>OCR misread <code>0</code> vs <code>O</code> or truncated 11-char BIC</td><td>Correct <code>beneficiary_bic</code> → <code>RETRY</code> (regenerates SWIFT)</td></tr><tr><td><strong><code>AC04</code></strong></td><td>Closed Beneficiary Account</td><td>Outdated PDF letterhead / old bank account</td><td>Verify with client, update account → <code>ESCALATE_CHECKER</code></td></tr><tr><td><strong><code>AM04</code></strong></td><td>Insufficient Funds</td><td>Missing intraday liquidity / wrong debit account</td><td>Adjust <code>ordering_account</code> or <code>value_date</code> → <code>RETRY</code></td></tr><tr><td><strong><code>FF01</code></strong></td><td>SWIFT Format / Field 70 Error</td><td>Non-SWIFT characters or line &gt; 35 chars in PDF</td><td>Sanitize <code>remittance_info</code> / switch format → <code>RETRY</code></td></tr><tr><td><strong><code>TIMEOUT</code></strong></td><td>No callback within 24h</td><td>Payment gateway delay / dropped MQ message</td><td>Check <code>payment_engine_ref</code> status before retrying (prevents double pay!)</td></tr></tbody></table></div><hr /><h2 id="5-security-roles-fls-archival">5. Security, Roles, FLS &amp; Archival</h2><div class="table-wrap"><table><thead><tr><th>Persona (<code>role:*</code>)</th><th>Scope (<code>record-access.json</code>)</th><th>Key Permissions</th></tr></thead><tbody><tr><td><code>role:upstream_ingestor</code></td><td><code>SELF_OWNED</code> (<code>CREATE</code>, <code>READ</code>)</td><td>API intake only; <code>repair_notes</code> <code>HIDDEN</code></td></tr><tr><td><code>role:payment_maker</code></td><td><code>QUEUE_MEMBER</code> (<code>READ</code>, <code>UPDATE</code>)</td><td>Corrects OCR fields; <code>sender_email</code> <code>MASKED</code>, <code>uetr</code> <code>READ_ONLY</code></td></tr><tr><td><code>role:payment_checker</code></td><td><code>QUEUE_MEMBER</code> (<code>READ</code>, <code>UPDATE</code>)</td><td>4-eye approval (<code>HARD_BLOCK</code> SoD vs Maker &amp; Ops); accounts <code>MASKED</code></td></tr><tr><td><code>role:payment_ops_specialist</code></td><td><code>ATTRIBUTE_RULE</code> (<code>payment_status == &#x27;FAILED&#x27;</code>)</td><td>Repairs exception fields &amp; triggers <code>RETRY</code> / <code>ESCALATE_CHECKER</code></td></tr><tr><td><code>role:payment_auditor</code></td><td><code>TENANT_ALL_READ_ONLY</code> (<code>READ</code>)</td><td>Full read-only audit; ordering/beneficiary accounts <code>MASKED</code></td></tr></tbody></table></div><ul><li><strong>Archival Policy (<code>archival:payment_instructions_closed</code>):</strong> Terminal states (<code>SETTLED</code>, <code>FAILED</code>, <code>REJECTED</code>, <code>CANCELLED</code>) move hot → <code>arch_*</code> after <strong><code>90</code> days</strong>, and cold <code>JSONL</code> archive after <strong><code>2555</code> days (7 years)</strong> with <code>respectLegalHold: true</code>.</li><li><strong>Notifications:</strong> <code>notif:payment_exception_assigned</code> &amp; <code>notif:payment_sla_breach</code> dispatch over Email + MS Teams with <strong><code>maskRestrictedFields: true</code></strong>.</li></ul><hr /><h2 id="6-one-click-import-onboardingbundleimporter">6. One-Click Import (<code>OnboardingBundleImporter</code>)</h2><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">curl -sS -X POST &quot;http://localhost:8080/api/v1/lifecycle/onboarding/import-bundle&quot; \
+  -H &quot;Authorization: Bearer $ADMIN_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;bundlePath&quot;: &quot;apps/unstructured_payment_instructions&quot;,
+    &quot;targetEnv&quot;: &quot;DEV&quot;,
+    &quot;seedIndiaBankCalendar&quot;: true
+  }&#x27; | jq .</code></pre></div><p>Verified automatically by <strong><code>Phase18UnstructuredPaymentsBundleIT</code></strong> on Testcontainers PostgreSQL 17 (<code>verveops_app</code> <code>NOBYPASSRLS</code>, <code>envelope</code> KMS mode, <code>DEDICATED_SCHEMA</code> routing, <code>16/16</code> SHA-256 checks).</p><h3 id="related-docs">Related Docs</h3><ul><li><a href="bank-customer-onboarding-app.html">Bank Customer Onboarding Reference App</a></li><li><a href="metadata-spec.html">Canonical Metadata Specification (<code>v1</code>)</a></li><li><a href="database-schema.html">Database Schema Reference (<code>V1</code>–<code>V15</code>)</a></li></ul></article>
+      <div class="pager"><a href="bank-customer-onboarding-app.html"><div class="pager-label">← Previous</div><div class="pager-title">Bank Onboarding App (Reference)</div></a><a class="next" href="architecture-blueprint.html"><div class="pager-label">Next →</div><div class="pager-title">Architecture Blueprint (v5)</div></a></div>
+    </main>
+
+    <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a class="" href="#1-end-to-end-orchestration-flow-processunstructuredpaymentflow">1. End-to-End Orchestration Flow (process:unstructured_payment_flow)</a><a class="toc-h3" href="#critical-banking-design-safeguards">Critical Banking Design Safeguards</a><a class="" href="#2-entity-field-schema-entitypaymentinstruction-28-fields">2. Entity &amp; Field Schema (entity:payment_instruction, 28 Fields)</a><a class="" href="#3-integration-payloads-api-contracts">3. Integration Payloads (API Contracts)</a><a class="toc-h3" href="#31-upstream-email-processing-system-verveops-intake-post-apiv1cases">3.1 Upstream Email Processing System → VerveOps Intake (POST /api/v1/cases)</a><a class="toc-h3" href="#32-payment-processing-system-verveops-async-callback-paymentresultcallback-signal">3.2 Payment Processing System → VerveOps Async Callback (paymentResultCallback Signal)</a><a class="toc-h3" href="#33-verveops-original-email-system-terminal-callback-post-v1callbackspayment-status">3.3 VerveOps → Original Email System Terminal Callback (POST /v1/callbacks/payment-status)</a><a class="" href="#4-common-payment-exception-remediation-matrix">4. Common Payment Exception &amp; Remediation Matrix</a><a class="" href="#5-security-roles-fls-archival">5. Security, Roles, FLS &amp; Archival</a><a class="" href="#6-one-click-import-onboardingbundleimporter">6. One-Click Import (OnboardingBundleImporter)</a><a class="toc-h3" href="#related-docs">Related Docs</a></aside>
+  </div>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <input id="search-input" class="search-input" type="search" placeholder="Search architecture, metadata, archival, policies, roadmap..." />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  const els = Array.from(document.querySelectorAll('.mermaid'));
+  els.forEach((el) => { el.dataset.src = el.textContent; });
+  window.__renderMermaid = async (theme) => {
+    mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'default', securityLevel: 'loose' });
+    for (const el of els) {
+      el.removeAttribute('data-processed');
+      el.textContent = el.dataset.src;
+    }
+    await mermaid.run({ nodes: els });
+  };
+  window.mermaid = mermaid;
+  window.__renderMermaid(document.documentElement.getAttribute('data-theme') || 'light');
+</script>
+</body>
+</html>

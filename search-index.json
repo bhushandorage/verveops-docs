@@ -414,6 +414,72 @@
     "snippet": "- [Windows Local Developer Setup Guide](windows-dev-setup.md)"
   },
   {
+    "title": "1. End-to-End Orchestration Flow (process:unstructured_payment_flow)",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#1-end-to-end-orchestration-flow-processunstructuredpaymentflow",
+    "snippet": "Runs deterministically on Temporal via VerveOps' DynamicWorkflow interpreter \u2014 durable WAIT signals consume ze"
+  },
+  {
+    "title": "Critical Banking Design Safeguards",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#critical-banking-design-safeguards",
+    "snippet": "- Zero Blind STP on Unstructured Input: ai_ocr_extract uses hitlMode: \"COPILOT_DRAFT\" \u2014 every fax/PDF extracti"
+  },
+  {
+    "title": "2. Entity & Field Schema (entity:payment_instruction, 28 Fields)",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#2-entity-field-schema-entitypaymentinstruction-28-fields",
+    "snippet": "Stored with storageMode: \"DEDICATED_SCHEMA\" \u2014 when tenant_<slug>.payment_instruction is provisioned, Tier3Reco"
+  },
+  {
+    "title": "3. Integration Payloads (API Contracts)",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#3-integration-payloads-api-contracts",
+    "snippet": "Payment Instructions App (SWIFT/OCR)"
+  },
+  {
+    "title": "3.1 Upstream Email Processing System \u2192 VerveOps Intake (POST /api/v1/cases)",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#31-upstream-email-processing-system-verveops-intake-post-apiv1cases",
+    "snippet": "{"
+  },
+  {
+    "title": "3.2 Payment Processing System \u2192 VerveOps Async Callback (paymentResultCallback Signal)",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#32-payment-processing-system-verveops-async-callback-paymentresultcallback-signal",
+    "snippet": "Success outcome:"
+  },
+  {
+    "title": "3.3 VerveOps \u2192 Original Email System Terminal Callback (POST /v1/callbacks/payment-status)",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#33-verveops-original-email-system-terminal-callback-post-v1callbackspayment-status",
+    "snippet": "{"
+  },
+  {
+    "title": "4. Common Payment Exception & Remediation Matrix",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#4-common-payment-exception-remediation-matrix",
+    "snippet": "Payment Instructions App (SWIFT/OCR)"
+  },
+  {
+    "title": "5. Security, Roles, FLS & Archival",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#5-security-roles-fls-archival",
+    "snippet": "Payment Instructions App (SWIFT/OCR)"
+  },
+  {
+    "title": "6. One-Click Import (OnboardingBundleImporter)",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#6-one-click-import-onboardingbundleimporter",
+    "snippet": "curl -sS -X POST \"http://localhost:8080/api/v1/lifecycle/onboarding/import-bundle\" \\"
+  },
+  {
+    "title": "Related Docs",
+    "section": "Payment Instructions App (SWIFT/OCR)",
+    "url": "unstructured-payment-instructions-app.html#related-docs",
+    "snippet": "- [Bank Customer Onboarding Reference App](bank-customer-onboarding-app.md)"
+  },
+  {
     "title": "1. High-Level Platform Architecture",
     "section": "Architecture Blueprint (v5)",
     "url": "architecture-blueprint.html#1-high-level-platform-architecture",
