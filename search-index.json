@@ -373,51 +373,489 @@
   },
   {
     "title": "Phase 0 \u2014 Environment & Toolchain Readiness",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-0-environment-toolchain-readiness",
     "snippet": "- [x] 0.1 Install & configure JDK 25: Installed openjdk-25-jdk-headless (25.0.5.1), set JAVA_HOME=/usr/lib/jvm"
   },
   {
     "title": "Phase 1 \u2014 Core Foundation, Metadata, Policy & Audit Core",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-1-core-foundation-metadata-policy-audit-core",
     "snippet": "Goal: Runnable local stack, multi-module Maven Spring Boot 4 backend, strict tenant isolation via PostgreSQL R"
   },
   {
     "title": "Phase 2 \u2014 Case Runtime, Queue/Inbox, Temporal Engine, Notifications & arch_* Archival",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-2-case-runtime-queueinbox-temporal-engine-notifications-arch-archival",
     "snippet": "Goal: End-to-end executable cases combining AUTOMATIC, HUMAN, BRANCH, PARALLEL, and WAIT/SLA steps, full Queue"
   },
   {
     "title": "Phase 3 \u2014 Agentic HITL Lane & GitOps / ServiceNow ALM",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-3-agentic-hitl-lane-gitops-servicenow-alm",
     "snippet": "Goal: Governed AI agent execution using Spring AI 2.0 + MCP tools with human-in-the-loop controls, plus full o"
   },
   {
     "title": "Phase 4 \u2014 Micro-Frontend Portals (shell + mfe-studio + mfe-workspace + mfe-alm)",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-4-micro-frontend-portals-shell-mfe-studio-mfe-workspace-mfe-alm",
     "snippet": "Goal: Deliver both end-user and designer experiences plus Release Governance as independently deployable Vite "
   },
   {
     "title": "Phase 5 \u2014 Enterprise Scale, Live Integrations & Production Hardening",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-5-enterprise-scale-live-integrations-production-hardening",
     "snippet": "Goal: Production-ready multi-region/enterprise posture, swapping mock adapters for live enterprise integration"
   },
   {
     "title": "Cross-Cutting Quality Gates (Applied Every Phase)",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#cross-cutting-quality-gates-applied-every-phase",
-    "snippet": "Implementation Plan"
+    "snippet": "Implementation Plan (Phases 0\u20135)"
   },
   {
     "title": "Phase Progress Tracker",
-    "section": "Implementation Plan",
+    "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-progress-tracker",
-    "snippet": "Implementation Plan"
+    "snippet": "Implementation Plan (Phases 0\u20135)"
+  },
+  {
+    "title": "1. Readiness Scorecard (Codebase-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#1-readiness-scorecard-codebase-verified",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "2. P0 Blockers (Must Close Before Any Live Pilot)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#2-p0-blockers-must-close-before-any-live-pilot",
+    "snippet": "1. Swap Hardwired Stubs in VerveOpsConfig.java:"
+  },
+  {
+    "title": "3. P1 Gaps (Must Close Before Enterprise GA / Multi-Tenant Scale)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#3-p1-gaps-must-close-before-enterprise-ga-multi-tenant-scale",
+    "snippet": "- Supply Chain & CI Hardening: Build & smoke-test backend/Dockerfile in CI; add Trivy container scan, CodeQL/S"
+  },
+  {
+    "title": "4. Recommended 3-Wave Industrialization Plan",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#4-recommended-3-wave-industrialization-plan",
+    "snippet": "flowchart LR"
+  },
+  {
+    "title": "5. Deep-Dive: LDAP Authentication + DB-Based RBAC Authorization",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#5-deep-dive-ldap-authentication-db-based-rbac-authorization",
+    "snippet": "- Authentication: SecurityConfig.java enforces OAuth2 JWT via Keycloak 26. infra/keycloak/verveops-realm.json "
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- Authentication: SecurityConfig.java enforces OAuth2 JWT via Keycloak 26. infra/keycloak/verveops-realm.json "
+  },
+  {
+    "title": "Target Industrialized Architecture (Recommended Hybrid)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#target-industrialized-architecture-recommended-hybrid",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "6. Deep-Dive: External Upstream & Downstream Connectivity (API, Queues, File Exchange)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#6-deep-dive-external-upstream-downstream-connectivity-api-queues-file-exchange",
+    "snippet": "- Outbound HTTP (AutoTaskActivitiesImpl.java): Only HTTP_REST exists with plain HttpClient. Critical security "
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- Outbound HTTP (AutoTaskActivitiesImpl.java): Only HTTP_REST exists with plain HttpClient. Critical security "
+  },
+  {
+    "title": "Target Industrialized Architecture (integration-hub / connector-spi)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#target-industrialized-architecture-integration-hub-connector-spi",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "7. Deep-Dive: Need-Based Auto-Scaling of Services",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#7-deep-dive-need-based-auto-scaling-of-services",
+    "snippet": "- No autoscaling manifests exist (zero Kubernetes HPA, KEDA ScaledObject, PDB, or Terraform). Only static Dock"
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- No autoscaling manifests exist (zero Kubernetes HPA, KEDA ScaledObject, PDB, or Terraform). Only static Dock"
+  },
+  {
+    "title": "Target Service-by-Service Auto-Scaling Blueprint (Kubernetes + KEDA)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#target-service-by-service-auto-scaling-blueprint-kubernetes-keda",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "8. Feature Addition (Non-Industrialization): Prompt-to-App Draft Builder",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#8-feature-addition-non-industrialization-prompt-to-app-draft-builder",
+    "snippet": "> [!NOTE]"
+  },
+  {
+    "title": "Why It Fits VerveOps Naturally",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#why-it-fits-verveops-naturally",
+    "snippet": "Because every VerveOps app is canonical JSON metadata (docs/metadata-spec.md) rather than bespoke code, the pl"
+  },
+  {
+    "title": "End-to-End Flow",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#end-to-end-flow",
+    "snippet": "flowchart LR"
+  },
+  {
+    "title": "Guardrails & Safety Rules (Must-Have from Day 1)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#guardrails-safety-rules-must-have-from-day-1",
+    "snippet": "1. Strict DRAFT-only sandbox: Generated apps save into a DRAFT workspace only \u2014 zero direct writes to GitOps m"
+  },
+  {
+    "title": "Suggested Phased Scope",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#suggested-phased-scope",
+    "snippet": "- v1 (MVP): Prompt \u2192 generate full DRAFT (entity, process, screens, roles/ABAC/FLS/SoD, notifications, archiva"
+  },
+  {
+    "title": "9. Deep-Dive: Multi-Tier Caching Strategy (L1 Caffeine + L2 Valkey/Redis)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#9-deep-dive-multi-tier-caching-strategy-l1-caffeine-l2-valkeyredis",
+    "snippet": "- Zero caching implemented across backend/ and infra/ (no Redis, Valkey, Caffeine, Hazelcast, or @Cacheable)."
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- Zero caching implemented across backend/ and infra/ (no Redis, Valkey, Caffeine, Hazelcast, or @Cacheable)."
+  },
+  {
+    "title": "Recommended 2-Tier Architecture",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#recommended-2-tier-architecture",
+    "snippet": "flowchart LR"
+  },
+  {
+    "title": "What to Cache vs. What to NEVER Cache",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-to-cache-vs-what-to-never-cache",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "Mandatory Multi-Tenant & SRE Guardrails",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#mandatory-multi-tenant-sre-guardrails",
+    "snippet": "1. Strict Tenant-Namespaced Keys: Enforce a single centralized key builder:"
+  },
+  {
+    "title": "10. Deep-Dive: SLA Engine, Business-Hours & Holiday Calendars, and Enterprise Scheduler",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#10-deep-dive-sla-engine-business-hours-holiday-calendars-and-enterprise-scheduler",
+    "snippet": "- VerveOpsDynamicWorkflow.java:252\u2013300 only uses a naive wall-clock timer (Duration.ofSeconds(slaSeconds) insi"
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- VerveOpsDynamicWorkflow.java:252\u2013300 only uses a naive wall-clock timer (Duration.ofSeconds(slaSeconds) insi"
+  },
+  {
+    "title": "How These Three Systems Connect",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#how-these-three-systems-connect",
+    "snippet": "flowchart LR"
+  },
+  {
+    "title": "Target Schema & Metadata (RLS-Enforced + GitOps Portable)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#target-schema-metadata-rls-enforced-gitops-portable",
+    "snippet": "All definitions carry immutable logical_key names (calendar:india_mumbai_bank, sla:loan_checker_16bh, schedule"
+  },
+  {
+    "title": "Critical Engineering Design Rules (Temporal + Cache Safe)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#critical-engineering-design-rules-temporal-cache-safe",
+    "snippet": "1. Never compute business dates inside deterministic workflow code! Run BusinessClock.addBusinessDuration(star"
+  },
+  {
+    "title": "SLA Breach & Multi-Level Escalation Handling",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#sla-breach-multi-level-escalation-handling",
+    "snippet": "- Current gap caught in code: VerveOpsDynamicWorkflow.java:283\u2013304 only supports one single escalateToGroupKey"
+  },
+  {
+    "title": "11. Deep-Dive: 4-Eye Checks / Dual Control (Runtime Cases + Admin Governance)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#11-deep-dive-4-eye-checks-dual-control-runtime-cases-admin-governance",
+    "snippet": "- Good foundation: PolicyEngine.enforceSoD(...) exists and IS called in CaseRuntimeService.java:302 on human t"
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- Good foundation: PolicyEngine.enforceSoD(...) exists and IS called in CaseRuntimeService.java:302 on human t"
+  },
+  {
+    "title": "Target Dual-Control Architecture",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#target-dual-control-architecture",
+    "snippet": "- Shared RLS table (approval_requests): Any sensitive runtime or admin mutation creates a PENDING_APPROVAL pay"
+  },
+  {
+    "title": "12. Deep-Dive: Scaling a Specific \"Whale\" Tenant Independently (Millions vs. Hundreds of Cases)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#12-deep-dive-scaling-a-specific-whale-tenant-independently-millions-vs-hundreds-of-cases",
+    "snippet": "Partially designed in code, NOT yet operational. You have strong building blocks, but one million-case tenant "
+  },
+  {
+    "title": "Short Verdict (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#short-verdict-code-verified",
+    "snippet": "Partially designed in code, NOT yet operational. You have strong building blocks, but one million-case tenant "
+  },
+  {
+    "title": "What Is Already Ready vs. What Will Bottleneck Today",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-is-already-ready-vs-what-will-bottleneck-today",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "Recommended Target: Silo\u2013Pool Hybrid (Cell Architecture)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#recommended-target-silopool-hybrid-cell-architecture",
+    "snippet": "flowchart TD"
+  },
+  {
+    "title": "Concrete Industrialization Actions for Whale-Tenant Support",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#concrete-industrialization-actions-for-whale-tenant-support",
+    "snippet": "1. Add a tenant_routing_map control-plane table (tenant_id \u2192 tier, db_cluster_ref, temporal_namespace, task_qu"
+  },
+  {
+    "title": "13. Deep-Dive: Tenant Lifecycle \u2014 Onboarding, Legacy Data Migration (Bespoke Transformers) & Offboarding",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#13-deep-dive-tenant-lifecycle-onboarding-legacy-data-migration-bespoke-transformers-offboarding",
+    "snippet": "- V1__core_tenancy.sql:18 only tracks status IN ('ACTIVE', 'SUSPENDED') on tenants."
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- V1__core_tenancy.sql:18 only tracks status IN ('ACTIVE', 'SUSPENDED') on tenants."
+  },
+  {
+    "title": "Target Tenant State Machine",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#target-tenant-state-machine",
+    "snippet": "stateDiagram-v2"
+  },
+  {
+    "title": "A. Fresh Tenant Onboarding (Automated Provisioning Workflow)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#a-fresh-tenant-onboarding-automated-provisioning-workflow",
+    "snippet": "Run onboarding as a durable, idempotent Temporal workflow (TenantOnboardingWorkflow) triggered via Platform Ad"
+  },
+  {
+    "title": "B. Migrating From Legacy Apps (Bespoke Pluggable Transformer Framework)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#b-migrating-from-legacy-apps-bespoke-pluggable-transformer-framework",
+    "snippet": "Because every incoming tenant's legacy data (ServiceNow, Pega, Camunda, Flowable, Jira, Excel/CSV, mainframe d"
+  },
+  {
+    "title": "C. Clean Tenant Offboarding (Complete Data + Audit Exit Pack & Verified Purge)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#c-clean-tenant-offboarding-complete-data-audit-exit-pack-verified-purge",
+    "snippet": "Regulated customers will always ask: \"If we leave, can you hand us ALL our data and audit history in a usable "
+  },
+  {
+    "title": "14. Deep-Dive: Observability, Service Health Monitoring & Ops Alerting (xMatters / ITRS Geneos / Email)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#14-deep-dive-observability-service-health-monitoring-ops-alerting-xmatters-itrs-geneos-email",
+    "snippet": "- infra/observability/prometheus.yml and grafana-dashboard.json exist as starter configs, and docker-compose.p"
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- infra/observability/prometheus.yml and grafana-dashboard.json exist as starter configs, and docker-compose.p"
+  },
+  {
+    "title": "Target Architecture (Decoupled Out-of-Band Monitoring & Alerting)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#target-architecture-decoupled-out-of-band-monitoring-alerting",
+    "snippet": "flowchart LR"
+  },
+  {
+    "title": "1. The Three Observability Pillars",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#1-the-three-observability-pillars",
+    "snippet": "- Metrics (Prometheus / Micrometer): Emit http_server_requests, JVM/virtual-threads, HikariCP/PgBouncer satura"
+  },
+  {
+    "title": "2. Service Health Monitoring & Synthetic Probes",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#2-service-health-monitoring-synthetic-probes",
+    "snippet": "- Split Liveness vs. Readiness (/actuator/health/liveness vs. /readiness):"
+  },
+  {
+    "title": "3. Multi-Channel Ops Alerting (xMatters, ITRS Geneos, Email)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#3-multi-channel-ops-alerting-xmatters-itrs-geneos-email",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "15. Deep-Dive: User Analytics, App Usage & FinOps Metering",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#15-deep-dive-user-analytics-app-usage-finops-metering",
+    "snippet": "- AgenticTaskExecutor.java emits AGENT telemetry (prompt hash, tokens, cost, tools, confidence, outcome) into "
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- AgenticTaskExecutor.java emits AGENT telemetry (prompt hash, tokens, cost, tools, confidence, outcome) into "
+  },
+  {
+    "title": "Why Analytics Must Be Decoupled From the Hot Path & audit_events",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#why-analytics-must-be-decoupled-from-the-hot-path-auditevents",
+    "snippet": "- Never run heavy analytics queries on live transactional tables (cases, work_items) or pollute audit_events w"
+  },
+  {
+    "title": "Three Distinct Analytics Audiences",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#three-distinct-analytics-audiences",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "Privacy, Multi-Tenancy & Compliance Guardrails",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#privacy-multi-tenancy-compliance-guardrails",
+    "snippet": "1. Zero PII & strict consent: Capture hashed/pseudonymized user_ref (never email, PAN, typed form values, or s"
+  },
+  {
+    "title": "16. Deep-Dive: Static / Reference Data Management & Admin Console (mfe-admin)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#16-deep-dive-static-reference-data-management-admin-console-mfe-admin",
+    "snippet": "- Only app-scoped app_user_types, record_access_rules, field_access_rules, and sod_rules exist in V3__policy_r"
+  },
+  {
+    "title": "What Exists Today (Code-Verified)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#what-exists-today-code-verified",
+    "snippet": "- Only app-scoped app_user_types, record_access_rules, field_access_rules, and sod_rules exist in V3__policy_r"
+  },
+  {
+    "title": "A. Static / Reference Data Management (RDM)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#a-static-reference-data-management-rdm",
+    "snippet": "Support two inheritance scopes so every tenant stays accurate without duplicating global standards:"
+  },
+  {
+    "title": "B. Admin Console (mfe-admin) \u2014 Permissions, Role Grouping & Governance",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#b-admin-console-mfe-admin-permissions-role-grouping-governance",
+    "snippet": "Split administrative authority cleanly \u2014 never create one omnipotent \"God Admin\" role:"
+  },
+  {
+    "title": "17. Feature Addition (Non-Industrialization): Verve AI Assistant (Natural-Language Search & Action Copilot)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#17-feature-addition-non-industrialization-verve-ai-assistant-natural-language-search-action-copilot",
+    "snippet": "> [!NOTE]"
+  },
+  {
+    "title": "Example User Interactions",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#example-user-interactions",
+    "snippet": "- Search & Triage: \"Show all SLA-breached loan cases above \u20b925L in Mumbai pending Checker approval.\""
+  },
+  {
+    "title": "Architecture (Reuses Existing McpToolGateway & PolicyEngine)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#architecture-reuses-existing-mcptoolgateway-policyengine",
+    "snippet": "flowchart LR"
+  },
+  {
+    "title": "Concrete Tool Catalog (Built on Existing CaseController, InboxController & McpToolGateway)",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#concrete-tool-catalog-built-on-existing-casecontroller-inboxcontroller-mcptoolgateway",
+    "snippet": "Industrialization Assessment (17 Sections)"
+  },
+  {
+    "title": "Non-Negotiable Security, Privacy & Governance Guardrails",
+    "section": "Industrialization Assessment (17 Sections)",
+    "url": "industrialization-assessment.html#non-negotiable-security-privacy-governance-guardrails",
+    "snippet": "1. Zero Privilege Escalation: Assistant acts strictly as the signed-in user \u2014 never via a superuser/service to"
+  },
+  {
+    "title": "1. Workstream Grouping (All 17 Sections Mapped)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#1-workstream-grouping-all-17-sections-mapped",
+    "snippet": "Every single section from the assessment maps to one primary Engineering Track based on the skill set and code"
+  },
+  {
+    "title": "2. Phase Dependency Flow & Timeline",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#2-phase-dependency-flow-timeline",
+    "snippet": "(Estimated timeline assumes a focused 3\u20135 engineer squad running Tracks A\u2013F with parallel backend/frontend/SRE"
+  },
+  {
+    "title": "3. Detailed Phased Execution Plan",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#3-detailed-phased-execution-plan",
+    "snippet": "Goal: Turn the CI-verified foundation into a real, stub-free, runnable multi-service stack with zero known sec"
+  },
+  {
+    "title": "Phase 6 \u2014 Stabilize, Fix Bugs & Boot Real Runtime (P0 \u00b7 Weeks 1\u20132)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#phase-6-stabilize-fix-bugs-boot-real-runtime-p0-weeks-12",
+    "snippet": "Goal: Turn the CI-verified foundation into a real, stub-free, runnable multi-service stack with zero known sec"
+  },
+  {
+    "title": "Phase 7 \u2014 Identity, KMS, 4-Eye Dual Control & Caching (P0 \u00b7 Weeks 3\u20134)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#phase-7-identity-kms-4-eye-dual-control-caching-p0-weeks-34",
+    "snippet": "Goal: Lock down enterprise authentication, authoritative DB-RBAC, cryptographic key durability, dual control, "
+  },
+  {
+    "title": "Phase 8 \u2014 Static Data, Calendars, SLA/Escalations, Scheduler & Live MFEs (P1 \u00b7 Weeks 5\u20137)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#phase-8-static-data-calendars-slaescalations-scheduler-live-mfes-p1-weeks-57",
+    "snippet": "Goal: Complete the enterprise business core and connect all frontend portals to live authenticated APIs \u2014 unlo"
+  },
+  {
+    "title": "Phase 9 \u2014 Integration Hub & Tenant Lifecycle (P1 \u00b7 Weeks 8\u201310)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#phase-9-integration-hub-tenant-lifecycle-p1-weeks-810",
+    "snippet": "Goal: Connect VerveOps safely to real enterprise upstream/downstream systems and make onboarding, legacy migra"
+  },
+  {
+    "title": "Phase 10 \u2014 Observability, Ops Alerting, Autoscaling, Whale Cells & GA Hardening (P1 \u00b7 Weeks 11\u201313)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#phase-10-observability-ops-alerting-autoscaling-whale-cells-ga-hardening-p1-weeks-1113",
+    "snippet": "Goal: Meet regulated Enterprise GA standards for SRE visibility, on-call alerting, elastic scaling, whale-tena"
+  },
+  {
+    "title": "Phase 11 \u2014 Analytics, FinOps & Flagship AI Copilots (P2 \u00b7 Weeks 14\u201316+)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#phase-11-analytics-finops-flagship-ai-copilots-p2-weeks-1416",
+    "snippet": "Goal: Unlock product intelligence, billing visibility, and transformative natural-language UX \u2014 safely built a"
+  },
+  {
+    "title": "4. Suggested Immediate Starting Action",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#4-suggested-immediate-starting-action",
+    "snippet": "Start Phase 6 right away with the Day 1\u20132 Quick-Win PR:"
   },
   {
     "title": "1. Platform Repository (bhushandorage/verveops)",
