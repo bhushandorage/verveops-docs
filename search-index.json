@@ -816,9 +816,9 @@
     "snippet": "Goal: Turn the CI-verified foundation into a real, stub-free, runnable multi-service stack with zero known sec"
   },
   {
-    "title": "Phase 6 \u2014 Stabilize, Fix Bugs & Boot Real Runtime (P0 \u00b7 Weeks 1\u20132)",
+    "title": "Phase 6 \u2014 Stabilize, Fix Bugs & Boot Real Runtime (P0 \u00b7 Weeks 1\u20132) \u2014 \u2705 Completed (CI 52453116428, **46/46 tests** + docker-smoke green)",
     "section": "Industrialization Master Plan (Phases 6\u201311)",
-    "url": "industrialization-plan.html#phase-6-stabilize-fix-bugs-boot-real-runtime-p0-weeks-12",
+    "url": "industrialization-plan.html#phase-6-stabilize-fix-bugs-boot-real-runtime-p0-weeks-12-completed-ci-52453116428-4646-tests-docker-smoke-green",
     "snippet": "Goal: Turn the CI-verified foundation into a real, stub-free, runnable multi-service stack with zero known sec"
   },
   {
