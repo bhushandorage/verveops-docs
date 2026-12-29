@@ -995,12 +995,12 @@ deployment_history (
       </section>
 
       <!-- SLIDE 14: PHASED ROADMAP -->
-      <section class="slide hero-grid" data-title="Delivery Roadmap & Release Baseline" data-notes="All 12 phases (Phases 0–11) are complete and CI-green, tagged as v0.1.0-ga-baseline on private repo bhushandorage/verveops. Backend CI 52472471917 passed 61/61 tests across 12 Maven modules plus docker-smoke. Frontend CI 52473889574 built all 5 Vite 8 Module Federation MFEs wired to VerveOpsApiClient.">
+      <section class="slide hero-grid" data-title="Delivery Roadmap & Release Baseline" data-notes="All 16 phases (Phases 0–15) are complete and CI-green, tagged as v0.2.0 on private repo bhushandorage/verveops. Includes Full-Stack E2E Smoke CI (52519819467), Live Connectors & Copilot LLM wiring (52523092237, +11 contract tests), and k6/Chaos verification (52524975326, +7 chaos tests; k6 smoke 52526255430: 443 reqs, 0% errors, 9.64 ms p95).">
         <div class="slide-inner">
           <div class="rounded-3xl p-6 md:p-8 bg-[var(--card)] border border-[var(--border)] space-y-5">
             <div class="space-y-1">
-              <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Execution Plan · v0.1.0-ga-baseline</div>
-              <h2 class="text-3xl font-bold tracking-tight">Full 11-Phase Engineering Roadmap</h2>
+              <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Execution Plan · v0.2.0</div>
+              <h2 class="text-3xl font-bold tracking-tight">Full 16-Phase Engineering Roadmap</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
@@ -1025,18 +1025,18 @@ deployment_history (
                 <span class="font-mono font-bold text-[var(--success)] shrink-0">59/59 · MFE ✓</span>
               </div>
               <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2">
-                <div><strong>Phase 10 · Ops, K8s/KEDA &amp; Whale Cells</strong><div class="text-[var(--muted-foreground)] mt-0.5">V13 <code class="font-mono">btree_gin</code>, PII JSON logs, xMatters/Geneos/Email, OTel, K8s/KEDA, Trivy/SBOM</div></div>
-                <span class="font-mono font-bold text-[var(--success)] shrink-0">60/60 ✓</span>
+                <div><strong>Phase 10–11 · Ops, KEDA, Analytics &amp; AI</strong><div class="text-[var(--muted-foreground)] mt-0.5">V13–V14 <code class="font-mono">btree_gin</code>, xMatters/Geneos, Trivy/SBOM, FinOps &amp; AI Copilots</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">61/61 · MFE ✓</span>
               </div>
               <div class="p-3 rounded-xl border tint-success flex justify-between items-start gap-2 md:col-span-2">
-                <div><strong>Phase 11 · Analytics/FinOps &amp; Flagship AI Copilots</strong><div class="text-[var(--muted-foreground)] mt-0.5">V14 pseudonymized rollups (cohort &lt;5 suppression, whale flags), <code class="font-mono">usageBeacon.ts</code>, Prompt-to-App DRAFT sandbox (<code class="font-mono">mfe-studio</code>) &amp; Verve AI Assistant Confirmation Cards (<code class="font-mono">mfe-workspace</code>)</div></div>
-                <span class="font-mono font-bold text-[var(--success)] shrink-0">61/61 · MFE ✓</span>
+                <div><strong>Phases 12–15 · Post-GA Qualification &amp; Release v0.2.0</strong><div class="text-[var(--muted-foreground)] mt-0.5">TS 7.1.2, Playwright (<code class="font-mono">5/5</code> + <code class="font-mono">3/3</code> full-stack Compose), live <code class="font-mono">CopilotLlmClient</code>, Valkey RESP2, Kafka/SFTP/ClamAV, HTTP wire tests (<code class="font-mono">+11/11</code>), chaos drills (<code class="font-mono">+7/7</code>) &amp; k6 smoke (<code class="font-mono">443 reqs, 0% err, 9.64ms p95</code>)</div></div>
+                <span class="font-mono font-bold text-[var(--success)] shrink-0">v0.2.0 ✓</span>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs">
-              <div class="font-mono text-[var(--muted-foreground)]">Release: <strong class="text-[var(--foreground)]">v0.1.0-ga-baseline</strong> · Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong></div>
-              <span class="px-3 py-1.5 rounded-lg bg-[var(--success)] text-white font-semibold">All 12 Phases Complete ✓ (61/61 Backend · 5 MFEs Green)</span>
+              <div class="font-mono text-[var(--muted-foreground)]">Release: <strong class="text-[var(--foreground)]">v0.2.0</strong> · Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong></div>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--success)] text-white font-semibold">All Phases 0–15 Complete ✓ (Full-Stack E2E · k6 · Chaos Green)</span>
             </div>
           </div>
         </div>

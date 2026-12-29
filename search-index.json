@@ -342,16 +342,16 @@
     "snippet": "verveops/"
   },
   {
-    "title": "11. Phased Delivery Roadmap (v0.1.0-ga-baseline \u2014 All 12 Phases Complete)",
+    "title": "11. Phased Delivery Roadmap (v0.2.0 \u2014 All 16 Phases Complete)",
     "section": "Architecture Blueprint (v5)",
-    "url": "architecture-blueprint.html#11-phased-delivery-roadmap-v010-ga-baseline-all-12-phases-complete",
+    "url": "architecture-blueprint.html#11-phased-delivery-roadmap-v020-all-16-phases-complete",
     "snippet": "1. Phase 1 \u2014 Core Foundation, Metadata & Security \u2014 \u2705 Completed (CI 52345268640)"
   },
   {
     "title": "Locked Implementation Decisions",
     "section": "Architecture Blueprint (v5)",
     "url": "architecture-blueprint.html#locked-implementation-decisions",
-    "snippet": "- Platform & Repository: VerveOps \u2014 private GitHub repo at bhushandorage/verveops (v0.1.0-ga-baseline; public "
+    "snippet": "- Platform & Repository: VerveOps \u2014 private GitHub repo at bhushandorage/verveops (v0.2.0; public docs at bhus"
   },
   {
     "title": "1. Immutable logical_key Grammar",
@@ -495,31 +495,31 @@
     "title": "Post-GA Wave \u2014 Phases 12\u201315 (Qualification, Live Wiring & v0.2.0)",
     "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#post-ga-wave-phases-1215-qualification-live-wiring-v020",
-    "snippet": "Completed Since v0.1.0-ga-baseline (main @ 7172d25):"
+    "snippet": "Completed Since v0.1.0-ga-baseline:"
   },
   {
-    "title": "Phase 12 \u2014 Full-Stack E2E Smoke CI (P1) \u2014 \u23f3 Planned",
+    "title": "Phase 12 \u2014 Full-Stack E2E Smoke CI (P1) \u2014 \u2705 Completed (PR #13, 018f8b6)",
     "section": "Implementation Plan (Phases 0\u20135)",
-    "url": "implementation-plan.html#phase-12-full-stack-e2e-smoke-ci-p1-planned",
-    "snippet": "Goal: Automate end-to-end verification of the entire containerized stack in GitHub Actions so frontend, backen"
+    "url": "implementation-plan.html#phase-12-full-stack-e2e-smoke-ci-p1-completed-pr-13-018f8b6",
+    "snippet": "- [x] 12.1 Full-stack workflow (.github/workflows/e2e-fullstack.yml): Triggers on PR/push path matches, nightl"
   },
   {
-    "title": "Phase 13 \u2014 Real Connector & Live AI Provider Wiring (P1) \u2014 \u23f3 Planned",
+    "title": "Phase 13 \u2014 Real Connector & Live AI Provider Wiring (P1) \u2014 \u2705 Completed (PR #14, 30e4318)",
     "section": "Implementation Plan (Phases 0\u20135)",
-    "url": "implementation-plan.html#phase-13-real-connector-live-ai-provider-wiring-p1-planned",
-    "snippet": "Goal: Swap mock/offline stubs for opt-in, env-configured live adapters behind existing SPIs and @ConditionalOn"
+    "url": "implementation-plan.html#phase-13-real-connector-live-ai-provider-wiring-p1-completed-pr-14-30e4318",
+    "snippet": "- [x] 13.1 Live LLM wiring for Copilots: Added CopilotLlmClient SPI + OpenAiCompatibleCopilotClient (HTTPS-onl"
   },
   {
-    "title": "Phase 14 \u2014 Performance, Load & Chaos Verification (P1) \u2014 \u23f3 Planned",
+    "title": "Phase 14 \u2014 Performance, Load & Chaos Verification (P1) \u2014 \u2705 Completed (PR #15, 2d31cba)",
     "section": "Implementation Plan (Phases 0\u20135)",
-    "url": "implementation-plan.html#phase-14-performance-load-chaos-verification-p1-planned",
-    "snippet": "Goal: Quantify multi-tenant isolation, latency SLOs, autoscaling guardrails, and failure-recovery resilience u"
+    "url": "implementation-plan.html#phase-14-performance-load-chaos-verification-p1-completed-pr-15-2d31cba",
+    "snippet": "- [x] 14.1 Multi-tenant k6 load & whale-cell suite: Upgraded infra/loadtest/verveops-k6.js (PROFILE=smoke|full"
   },
   {
-    "title": "Phase 15 \u2014 Release v0.2.0 & Docs Portal Sync (P2) \u2014 \u23f3 Planned",
+    "title": "Phase 15 \u2014 Release v0.2.0 & Docs Portal Sync (P2) \u2014 \u2705 Completed",
     "section": "Implementation Plan (Phases 0\u20135)",
-    "url": "implementation-plan.html#phase-15-release-v020-docs-portal-sync-p2-planned",
-    "snippet": "Goal: Ship a verified v0.2.0 release tag and bring the public documentation portal and HTML decks fully in syn"
+    "url": "implementation-plan.html#phase-15-release-v020-docs-portal-sync-p2-completed",
+    "snippet": "- [x] 15.1 Platform docs, site/build.py & HTML decks update: Updated architecture-blueprint.md, implementation"
   },
   {
     "title": "1. Readiness Scorecard (Codebase-Verified)",
@@ -960,10 +960,10 @@
     "snippet": "All 6 industrialization phases (Phases 6\u201311, V10\u2013V14) are complete and CI-green, tagged as v0.1.0-ga-baseline "
   },
   {
-    "title": "5. Post-GA Qualification & Release Wave (Phases 12\u201315)",
+    "title": "5. Post-GA Qualification & Release Wave (Phases 12\u201315) \u2014 \u2705 Completed (v0.2.0)",
     "section": "Industrialization Master Plan (Phases 6\u201311)",
-    "url": "industrialization-plan.html#5-post-ga-qualification-release-wave-phases-1215",
-    "snippet": "Continuing directly from main (7172d25), the remaining staging qualification, live wiring, resilience testing,"
+    "url": "industrialization-plan.html#5-post-ga-qualification-release-wave-phases-1215-completed-v020",
+    "snippet": "Continuing directly from v0.1.0-ga-baseline, all 4 Post-GA qualification, live wiring, resilience testing, and"
   },
   {
     "title": "1. Platform Repository (bhushandorage/verveops)",
@@ -1050,6 +1050,12 @@
     "snippet": "- Load Test: Execute infra/loadtest/verveops-k6.js against a live staging stack to verify KEDA scale-out/in an"
   },
   {
+    "title": "9. Phase 14 \u2014 Load, Chaos & DR Verification Runbook",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#9-phase-14-load-chaos-dr-verification-runbook",
+    "snippet": "- Automated CI Smoke Load Test (.github/workflows/loadtest-k6.yml):"
+  },
+  {
     "title": "Product & End-User Deck",
     "section": "Presentations",
     "url": "presentations/verveops_product_user_deck.html",
@@ -1062,7 +1068,7 @@
     "snippet": "Interactive HTML slide deck"
   },
   {
-    "title": "Phase 4 Screen Mockups (19)",
+    "title": "Interactive Mockups & Tour (23)",
     "section": "Presentations",
     "url": "mockups/verveops_screen_mockups.html",
     "snippet": "Interactive HTML slide deck"
