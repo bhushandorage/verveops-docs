@@ -7,62 +7,103 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f6f7fb; --content: #f1f3f9; --card: #ffffff; --sidebar: #ffffff;
-      --border: #dfe4ef; --card-border: #e5e9f2; --foreground: #0f172a;
-      --muted-foreground: #526078; --placeholder: #7a869a; --code-foreground: #4338ca;
-      --primary: #4f46e5; --primary-foreground: #ffffff;
-      --success: #059669; --warning: #d97706; --error: #dc2626;
-      --chart-1: #4f46e5; --chart-2: #0891b2; --chart-3: #d97706; --chart-4: #7c3aed;
+      --background: #f8f9fa; --content: #f1f3f4; --card: #ffffff; --sidebar: #ffffff;
+      --border: #dadce0; --card-border: #e8eaed; --foreground: #202124;
+      --muted-foreground: #5f6368; --placeholder: #80868b; --code-foreground: #1967d2;
+      --primary: #1a73e8; --primary-foreground: #ffffff;
+      --primary-container: #e8f0fe; --on-primary-container: #1967d2;
+      --success: #1e8e3e; --success-container: #e6f4ea;
+      --warning: #b06000; --warning-container: #fef7e0;
+      --error: #d93025; --error-container: #fce8e6;
+      --chart-1: #4285f4; --chart-2: #34a853; --chart-3: #fbbc04; --chart-4: #ea4335;
+      --chart-5: #12b5cb; --chart-6: #9334e6;
+      --g-bar: linear-gradient(90deg, #4285f4 0%, #4285f4 25%, #ea4335 25%, #ea4335 50%, #fbbc04 50%, #fbbc04 75%, #34a853 75%, #34a853 100%);
+      --m3-elev: 0 1px 2px rgba(60, 64, 67, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.05);
     }
     html[data-theme="dark"] {
-      --background: #0b1020; --content: #11182c; --card: #151e34; --sidebar: #101729;
-      --border: #26324d; --card-border: #222d47; --foreground: #e6ecf8;
-      --muted-foreground: #96a4c0; --placeholder: #6b7a99; --code-foreground: #a5b4fc;
-      --primary: #6366f1; --primary-foreground: #ffffff;
-      --success: #10b981; --warning: #f59e0b; --error: #ef4444;
-      --chart-1: #818cf8; --chart-2: #22d3ee; --chart-3: #fbbf24; --chart-4: #a78bfa;
+      --background: #131314; --content: #1e1f20; --card: #202124; --sidebar: #1b1c1e;
+      --border: #3c4043; --card-border: #2d2f31; --foreground: #e8eaed;
+      --muted-foreground: #9aa0a6; --placeholder: #80868b; --code-foreground: #8ab4f8;
+      --primary: #8ab4f8; --primary-foreground: #041e49;
+      --primary-container: #004a77; --on-primary-container: #c2e7ff;
+      --success: #81c995; --success-container: #133d21;
+      --warning: #fdd663; --warning-container: #402c00;
+      --error: #f28b82; --error-container: #4c1a16;
+      --chart-1: #8ab4f8; --chart-2: #81c995; --chart-3: #fdd663; --chart-4: #f28b82;
+      --chart-5: #78d9ec; --chart-6: #c58af9;
+      --m3-elev: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
     }
+    body { font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   </style>
   <style>
     * { box-sizing: border-box; }
+    html.dark body.m3-theme {
+      --primary: #8ab4f8;
+      --primary-foreground: #041e49;
+      --primary-container: #004a77;
+      --on-primary-container: #c2e7ff;
+      --success: #81c995;
+      --success-container: #133d21;
+      --warning: #fdd663;
+      --warning-container: #402c00;
+      --error: #f28b82;
+      --error-container: #4c1a16;
+      --chart-1: #8ab4f8;
+      --chart-2: #81c995;
+      --chart-3: #fdd663;
+      --chart-4: #f28b82;
+      --chart-5: #78d9ec;
+      --chart-6: #c58af9;
+      --m3-elev: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .google-accent-bar { height: 3px; width: 100%; background: var(--g-bar); }
+    .nav-item {
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      transition: background 150ms cubic-bezier(.2,0,0,1), color 150ms cubic-bezier(.2,0,0,1);
+    }
     .nav-item.active {
-      background: color-mix(in srgb, var(--primary) 14%, transparent);
-      color: var(--primary);
-      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
       font-weight: 600;
     }
-    .nav-item { border: 1px solid transparent; transition: background 140ms ease, color 140ms ease, border-color 140ms ease; }
-    .nav-item:hover:not(.active) { background: color-mix(in srgb, var(--foreground) 5%, transparent); }
-    .badge-ok { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 32%, transparent); }
-    .badge-warn { background: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent); }
-    .badge-err { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 32%, transparent); }
-    .badge-pri { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent); }
-    .badge-mut { background: color-mix(in srgb, var(--foreground) 7%, transparent); color: var(--muted-foreground); border: 1px solid var(--border); }
-    .flow-node { transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease; cursor: pointer; }
-    .flow-node:hover { transform: translateY(-1px); }
+    .nav-item:hover:not(.active) { background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+    .badge-ok { background: var(--success-container); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 24%, transparent); }
+    .badge-warn { background: var(--warning-container); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 24%, transparent); }
+    .badge-err { background: var(--error-container); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 24%, transparent); }
+    .badge-pri { background: var(--primary-container); color: var(--on-primary-container); border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent); }
+    .badge-mut { background: color-mix(in srgb, var(--foreground) 6%, transparent); color: var(--muted-foreground); border: 1px solid var(--border); }
+    .m3-card, main .rounded-2xl { box-shadow: var(--m3-elev); }
+    .flow-node { transition: transform 140ms cubic-bezier(.2,0,0,1), border-color 140ms ease, box-shadow 140ms ease; cursor: pointer; }
+    .flow-node:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(26,115,232,0.16); }
     .flow-node.selected { border-color: var(--primary) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
-    .tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
-    .tab-btn { border-bottom: 2px solid transparent; }
+    .tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); font-weight: 600; }
+    .tab-btn { border-bottom: 3px solid transparent; transition: color 140ms ease, background 140ms ease; }
+    .tab-btn:hover:not(.active) { background: color-mix(in srgb, var(--foreground) 4%, transparent); }
     .screen-grid-bg { background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
-    .field-input { width: 100%; padding: 0.45rem 0.65rem; border-radius: 0.5rem; background: var(--content); color: var(--foreground); border: 1px solid var(--border); font-size: 0.75rem; }
-    .field-input:focus { outline: none; border-color: var(--primary); }
-    .btn-pri { background: var(--primary); color: var(--primary-foreground); font-weight: 600; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 0.75rem; cursor: pointer; }
-    .btn-pri:hover { opacity: 0.92; }
-    .btn-sec { background: var(--content); color: var(--foreground); border: 1px solid var(--border); font-weight: 500; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 0.75rem; cursor: pointer; }
-    .btn-sec:hover { border-color: var(--primary); }
-    .btn-err { background: color-mix(in srgb, var(--error) 10%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 40%, transparent); font-weight: 600; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 0.75rem; cursor: pointer; }
+    .field-input { width: 100%; padding: 0.48rem 0.75rem; border-radius: 0.5rem; background: var(--content); color: var(--foreground); border: 1px solid var(--border); font-size: 0.75rem; transition: border-color 120ms ease, box-shadow 120ms ease; }
+    .field-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent); }
+    .btn-pri { background: var(--primary); color: var(--primary-foreground); font-weight: 600; border-radius: 9999px; padding: 0.48rem 1rem; font-size: 0.75rem; cursor: pointer; box-shadow: 0 1px 2px rgba(26,115,232,0.28); transition: filter 120ms ease, box-shadow 120ms ease; }
+    .btn-pri:hover { filter: brightness(0.95); box-shadow: 0 2px 6px rgba(26,115,232,0.34); }
+    .btn-sec { background: var(--card); color: var(--on-primary-container); border: 1px solid var(--border); font-weight: 500; border-radius: 9999px; padding: 0.45rem 0.95rem; font-size: 0.75rem; cursor: pointer; transition: background 120ms ease, border-color 120ms ease; }
+    .btn-sec:hover { background: var(--primary-container); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+    .btn-err { background: var(--error-container); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); font-weight: 600; border-radius: 9999px; padding: 0.45rem 0.95rem; font-size: 0.75rem; cursor: pointer; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <header class="sticky top-0 z-30 h-14 bg-[var(--card)] border-b border-[var(--border)] px-3 sm:px-5 flex items-center justify-between gap-2">
+<body class="m3-theme bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] shadow-sm">
+    <div class="google-accent-bar"></div>
+    <div class="h-14 px-3 sm:px-5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
       <button id="drawer-toggle" type="button" class="lg:hidden btn-sec px-2.5 py-1.5">Screens</button>
-      <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm flex items-center justify-center shrink-0">V</div>
+      <div class="w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center shrink-0" style="background: var(--g-bar); padding: 2px;">
+        <span class="w-full h-full rounded-full bg-[var(--card)] text-[var(--primary)] flex items-center justify-center font-bold">V</span>
+      </div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <span class="font-bold text-sm tracking-tight">VerveOps</span>
-          <span class="hidden sm:inline text-xs px-2 py-0.5 rounded-full badge-ok">Interactive Prototype</span>
+          <span class="hidden sm:inline text-xs px-2.5 py-0.5 rounded-full badge-pri">Material Design 3</span>
         </div>
         <div id="topbar-breadcrumb" class="text-xs text-[var(--muted-foreground)] truncate"></div>
       </div>
@@ -85,6 +126,7 @@
       <button id="reset-demo" type="button" class="hidden sm:inline btn-sec px-2.5 py-1" title="Reset prototype state">Reset</button>
       <button id="prev-screen" type="button" class="hidden sm:inline btn-sec px-2.5 py-1">← Prev</button>
       <button id="next-screen" type="button" class="btn-pri px-2.5 py-1">Next →</button>
+    </div>
     </div>
   </header>
 
@@ -1572,12 +1614,14 @@
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const t = saved || (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.toggle('dark', t === 'dark');
       const btn = document.getElementById('theme-toggle');
       if (btn) {
         btn.textContent = t === 'dark' ? 'Light' : 'Dark';
         btn.addEventListener('click', () => {
           const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', cur);
+          document.documentElement.classList.toggle('dark', cur === 'dark');
           localStorage.setItem('vo-mockup-theme', cur);
           btn.textContent = cur === 'dark' ? 'Light' : 'Dark';
         });
