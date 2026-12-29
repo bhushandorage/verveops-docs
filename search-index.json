@@ -372,6 +372,12 @@
     "snippet": "Configured in [archival/customer_onboarding_closed.json](../apps/bank_customer_onboarding/archival/customer_on"
   },
   {
+    "title": "7.1 Enterprise Hardening Controls (Litmus-Test Verified)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#71-enterprise-hardening-controls-litmus-test-verified",
+    "snippet": "Bank Onboarding App (Reference)"
+  },
+  {
     "title": "8. Local Run, Masked Case 360\u00b0 & GitOps Promotion",
     "section": "Bank Onboarding App (Reference)",
     "url": "bank-customer-onboarding-app.html#8-local-run-masked-case-360-gitops-promotion",
