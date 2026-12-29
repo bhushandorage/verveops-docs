@@ -210,6 +210,204 @@
     "snippet": "- [ ] Every entity, field, process, screen, role, and rule uses clean logical_key names (zero raw UUIDs)."
   },
   {
+    "title": "1. Locked Toolchain Versions",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#1-locked-toolchain-versions",
+    "snippet": "Windows Developer Setup"
+  },
+  {
+    "title": "2. Step-by-Step Setup (Option A \u2014 WSL 2 Recommended)",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#2-step-by-step-setup-option-a-wsl-2-recommended",
+    "snippet": "Windows Developer Setup"
+  },
+  {
+    "title": "2.1 Install WSL 2, Ubuntu 24.04 & Docker Desktop *(PowerShell as Administrator)*",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#21-install-wsl-2-ubuntu-2404-docker-desktop-powershell-as-administrator",
+    "snippet": "wsl --install -d Ubuntu-24.04"
+  },
+  {
+    "title": "2.2 Install Java 25, Maven, Node 22, pnpm & Git Tools *(Inside Ubuntu WSL 2)*",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#22-install-java-25-maven-node-22-pnpm-git-tools-inside-ubuntu-wsl-2",
+    "snippet": "> [!IMPORTANT]"
+  },
+  {
+    "title": "2.3 Clone Repo, Configure Line Endings & Install PR Guard Hook",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#23-clone-repo-configure-line-endings-install-pr-guard-hook",
+    "snippet": "mkdir -p ~/src && cd ~/src"
+  },
+  {
+    "title": "3. Native Windows Setup (Option B \u2014 PowerShell Without WSL 2)",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#3-native-windows-setup-option-b-powershell-without-wsl-2",
+    "snippet": "If corporate policy restricts WSL 2, install native tools via winget:"
+  },
+  {
+    "title": "4. Booting the Local Environment",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#4-booting-the-local-environment",
+    "snippet": "Windows Developer Setup"
+  },
+  {
+    "title": "4.1 Mode 1 \u2014 Infrastructure in Docker + Fast Live Reload Locally *(Daily Development)*",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#41-mode-1-infrastructure-in-docker-fast-live-reload-locally-daily-development",
+    "snippet": "Start PostgreSQL 17, Valkey 8, Temporal (+ UI), Keycloak 26, Mailpit, and MinIO:"
+  },
+  {
+    "title": "4.2 Mode 2 \u2014 Full Containerized Stack (Mirrors CI e2e-fullstack.yml)",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#42-mode-2-full-containerized-stack-mirrors-ci-e2e-fullstackyml",
+    "snippet": "docker compose -f infra/docker-compose.yml -f infra/docker-compose.e2e.yml up -d --build \\"
+  },
+  {
+    "title": "4.3 Local Service Port Map",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#43-local-service-port-map",
+    "snippet": "Windows Developer Setup"
+  },
+  {
+    "title": "5. Building & Running Tests Locally",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#5-building-running-tests-locally",
+    "snippet": "Windows Developer Setup"
+  },
+  {
+    "title": "Backend (Java 25 + Maven 12-Module Reactor)",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#backend-java-25-maven-12-module-reactor",
+    "snippet": "cd backend"
+  },
+  {
+    "title": "Frontend (Node 22 + pnpm + TypeScript 7.1.2 + Playwright)",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#frontend-node-22-pnpm-typescript-712-playwright",
+    "snippet": "cd frontend"
+  },
+  {
+    "title": "Load Test (k6)",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#load-test-k6",
+    "snippet": "docker run --rm --network host \\"
+  },
+  {
+    "title": "6. Windows-Specific Troubleshooting Cheat Sheet",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#6-windows-specific-troubleshooting-cheat-sheet",
+    "snippet": "Windows Developer Setup"
+  },
+  {
+    "title": "7. IDE Setup Tips",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#7-ide-setup-tips",
+    "snippet": "- VS Code (with WSL 2): Run code . from inside Ubuntu WSL (~/src/verveops). Recommended extensions:"
+  },
+  {
+    "title": "8. Contributing a Core Feature (PR Workflow)",
+    "section": "Windows Developer Setup",
+    "url": "windows-dev-setup.html#8-contributing-a-core-feature-pr-workflow",
+    "snippet": "Direct pushes to main are blocked by our local .git/hooks/pre-push hook. Follow this workflow for every change"
+  },
+  {
+    "title": "1. Bundle Layout (apps/bank_customer_onboarding/)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#1-bundle-layout-appsbankcustomeronboarding",
+    "snippet": "apps/bank_customer_onboarding/"
+  },
+  {
+    "title": "2. End-to-End Onboarding Workflow",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#2-end-to-end-onboarding-workflow",
+    "snippet": "The process definition (process:customer_onboarding_flow) runs deterministically on Temporal via VerveOps' Dyn"
+  },
+  {
+    "title": "Key Orchestration Highlights",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#key-orchestration-highlights",
+    "snippet": "- Parallel Screening (parallel_screening): Fires aml_screening and sanctions_check concurrently with maxAttemp"
+  },
+  {
+    "title": "3. Entity & Field Schema (entity:customer_onboarding)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#3-entity-field-schema-entitycustomeronboarding",
+    "snippet": "Stored in entity_records using JSONB_RLS storage mode (see [Database Schema Reference](database-schema.md)) wi"
+  },
+  {
+    "title": "4. Security Model: Personas, ABAC & FLS Matrix",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#4-security-model-personas-abac-fls-matrix",
+    "snippet": "Bank Onboarding App (Reference)"
+  },
+  {
+    "title": "Record-Level Access (security/record-access.json)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#record-level-access-securityrecord-accessjson",
+    "snippet": "Bank Onboarding App (Reference)"
+  },
+  {
+    "title": "Field-Level Security (security/field-access.json)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#field-level-security-securityfield-accessjson",
+    "snippet": "Bank Onboarding App (Reference)"
+  },
+  {
+    "title": "5. Indian Bank SLA Calendar (calendar:india_mumbai_bank)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#5-indian-bank-sla-calendar-calendarindiamumbaibank",
+    "snippet": "All human task SLA timers (16h Maker, 8h Checker, 24h Senior EDD) pause outside business hours, on national/Ma"
+  },
+  {
+    "title": "6. Environment Bindings (dependencies.json)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#6-environment-bindings-dependenciesjson",
+    "snippet": "The bundle declares 16 aliases resolved per environment via env_bindings (never stored in Git):"
+  },
+  {
+    "title": "7. Archival & 7-Year Retention Policy",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#7-archival-7-year-retention-policy",
+    "snippet": "Configured in [archival/customer_onboarding_closed.json](../apps/bank_customer_onboarding/archival/customer_on"
+  },
+  {
+    "title": "8. Local Run, Masked Case 360\u00b0 & GitOps Promotion",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#8-local-run-masked-case-360-gitops-promotion",
+    "snippet": "Follow the [Windows Developer Setup Guide](windows-dev-setup.md) (or Docker Compose on Linux/macOS) to boot Po"
+  },
+  {
+    "title": "8.1 Start Local Environment",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#81-start-local-environment",
+    "snippet": "Follow the [Windows Developer Setup Guide](windows-dev-setup.md) (or Docker Compose on Linux/macOS) to boot Po"
+  },
+  {
+    "title": "8.2 Verify Bundle Checksums & Schema",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#82-verify-bundle-checksums-schema",
+    "snippet": "Validate the bundle locally before pushing to a tenant GitOps repository:"
+  },
+  {
+    "title": "8.3 Create & Inspect a Masked Case 360\u00b0 (Sample curl)",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#83-create-inspect-a-masked-case-360-sample-curl",
+    "snippet": "After importing the bundle into your tenant workspace and authenticating via Keycloak:"
+  },
+  {
+    "title": "8.4 Promote Through GitOps & ServiceNow CHG",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#84-promote-through-gitops-servicenow-chg",
+    "snippet": "1. Copy apps/bank_customer_onboarding/ into the tenant GitOps repository (<org>/<tenant>-verveops-apps)."
+  },
+  {
+    "title": "Related Docs",
+    "section": "Bank Onboarding App (Reference)",
+    "url": "bank-customer-onboarding-app.html#related-docs",
+    "snippet": "- [Windows Local Developer Setup Guide](windows-dev-setup.md)"
+  },
+  {
     "title": "1. High-Level Platform Architecture",
     "section": "Architecture Blueprint (v5)",
     "url": "architecture-blueprint.html#1-high-level-platform-architecture",

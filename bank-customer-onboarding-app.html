@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Onboarding App (Reference) · VerveOps Docs</title>
+  <meta name="description" content="VerveOps — Multi-tenant metadata-driven case & agentic workflow platform documentation." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-base="./">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Toggle Menu">Menu</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">V</span>
+        <span>VerveOps</span>
+      </a>
+      <span class="version-pill">Docs v5</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="search-open" class="icon-btn search-trigger" type="button" aria-label="Search docs">
+        <span class="search-label">Search docs...</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">Dark</button>
+      <a class="icon-btn" href="https://github.com/bhushandorage/verveops-docs" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="layout ">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div class="nav-group"><div class="nav-group-title">Home</div><a class="nav-link" href="index.html"><span>Overview</span></a></div><div class="nav-group"><div class="nav-group-title">Guides</div><a class="nav-link" href="developer-designer-guide.html"><span>Developer &amp; Designer Guide</span></a><a class="nav-link" href="windows-dev-setup.html"><span>Windows Developer Setup</span></a><a class="nav-link active" href="bank-customer-onboarding-app.html"><span>Bank Onboarding App (Reference)</span></a></div><div class="nav-group"><div class="nav-group-title">Core Docs</div><a class="nav-link" href="architecture-blueprint.html"><span>Architecture Blueprint (v5)</span></a><a class="nav-link" href="metadata-spec.html"><span>Metadata Specification (v1)</span></a><a class="nav-link" href="database-schema.html"><span>Database Schema (V1–V14)</span></a></div><div class="nav-group"><div class="nav-group-title">Delivery</div><a class="nav-link" href="implementation-plan.html"><span>Implementation Plan (Phases 0–5)</span></a><a class="nav-link" href="branch-protection.html"><span>Branch Protection &amp; CI/CD</span></a></div><div class="nav-group"><div class="nav-group-title">Industrialization</div><a class="nav-link" href="industrialization-assessment.html"><span>Industrialization Assessment (17 Sections)</span></a><a class="nav-link" href="industrialization-plan.html"><span>Industrialization Master Plan (Phases 6–11)</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-link" href="operations-runbook.html"><span>Operations Runbook</span></a></div><div class="nav-group"><div class="nav-group-title">Presentations</div><a class="nav-link" href="presentations/verveops_product_user_deck.html" target="_blank" rel="noopener"><span>Product &amp; End-User Deck</span><span class="nav-ext">↗</span></a><a class="nav-link" href="presentations/verveops_architect_deck.html" target="_blank" rel="noopener"><span>Architects &amp; Engineering Deck</span><span class="nav-ext">↗</span></a><a class="nav-link" href="mockups/verveops_screen_mockups.html" target="_blank" rel="noopener"><span>Interactive Mockups &amp; Tour (23)</span><span class="nav-ext">↗</span></a></div>
+    </nav>
+
+    <main class="content">
+      <article class="prose"><h1 id="reference-app-bank-customer-onboarding-kyc-appbankcustomeronboarding">Reference App: Bank Customer Onboarding &amp; KYC (<code>app:bank_customer_onboarding</code>)</h1><p>This guide walks through a complete, <strong>GitOps-ready VerveOps reference application</strong> stored in <a href="../apps/bank_customer_onboarding/manifest.json"><code>apps/bank_customer_onboarding/</code></a>. It models end-to-end retail, HNI, NRI, and SME bank customer onboarding with <strong>parallel AML/sanctions screening</strong>, <strong>Human-in-the-Loop (HITL) AI risk triage</strong>, <strong>Indian banking SLA calendars (<code>Asia/Kolkata</code>, 2nd &amp; 4th Saturdays off)</strong>, <strong>field-level PII masking</strong>, <strong>strict four-eye Segregation of Duties (SoD)</strong>, and <strong>7-year RBI-aligned archival</strong>.</p><blockquote><p><strong>Portability Guarantee:</strong> The bundle contains <strong>16 verified JSON artifacts</strong>, <strong>zero raw database UUIDs</strong>, <strong>zero plaintext secrets</strong>, and <strong>zero environment-specific URLs</strong>. Every cross-reference uses immutable <code>logical_key</code> identifiers and resolves external endpoints through <code>env_bindings</code> per the <a href="metadata-spec.html">Canonical Metadata Specification (<code>v1</code>)</a>.</p></blockquote><hr /><h2 id="1-bundle-layout-appsbankcustomeronboarding">1. Bundle Layout (<code>apps/bank_customer_onboarding/</code>)</h2><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-text">apps/bank_customer_onboarding/
+├── manifest.json                                # Semver 1.0.0, real SHA-256 checksums, Ed25519 signature slot
+├── dependencies.json                            # 16 external env_bindings aliases (zero secrets)
+├── entities/
+│   └── customer_onboarding.json                 # 17 banking fields, JSONB_RLS, 4 terminal states
+├── processes/
+│   └── customer_onboarding_flow.json            # 14-node Temporal DAG (PARALLEL + AGENTIC + BRANCH + SoD)
+├── screens/
+│   ├── customer_intake.json                     # RM intake form (conditional Aadhaar/CKYC fields)
+│   ├── maker_kyc_review.json                    # Maker view + AI_PROPOSAL_CARD
+│   └── checker_compliance_approval.json         # Checker &amp; Senior EDD approval screen
+├── dashboards/
+│   ├── rm_home.json                             # RM pipeline workbench
+│   ├── maker_home.json                          # KYC Maker SLA &amp; AI review queue
+│   └── checker_home.json                        # Compliance, EDD &amp; sanctions command center
+├── security/
+│   ├── user-types.json                          # 5 roles mapped to IdP group aliases
+│   ├── record-access.json                       # SELF_OWNED, QUEUE_MEMBER, ATTRIBUTE_RULE, TENANT_ALL_READ_ONLY
+│   ├── field-access.json                        # Complete FLS matrix (EDITABLE / READ_ONLY / MASKED / HIDDEN)
+│   └── sod-rules.json                           # HARD_BLOCK four-eye rules on checker &amp; EDD approvals
+├── notifications/
+│   ├── checker_assigned.json                    # Email + MS Teams (maskRestrictedFields: true)
+│   └── sla_breach_escalated.json                # SLA breach alert to Senior Checker &amp; Auditor
+├── archival/
+│   └── customer_onboarding_closed.json          # 180d hot -&gt; arch_*, 2555d (7yr) cold JSONL archive
+└── migrations/
+    └── README.md                                # Additive vs breaking evolution &amp; rename hint example</code></pre></div><hr /><h2 id="2-end-to-end-onboarding-workflow">2. End-to-End Onboarding Workflow</h2><p>The process definition (<code>process:customer_onboarding_flow</code>) runs deterministically on Temporal via VerveOps&#x27; <code>DynamicWorkflow</code> interpreter.</p><div class="mermaid">flowchart TD
+    A[&quot;intake (TRIGGER · MANUAL_FORM)&lt;br/&gt;screen:customer_intake&quot;] --&gt; B[&quot;pan_ckyc_verify (AUTOMATIC)&lt;br/&gt;POST conn:ckyc_registry_api /v1/ckyc/verify&quot;]
+    B --&gt; P[&quot;parallel_screening (PARALLEL)&quot;]
+    P --&gt; AML[&quot;aml_screening (AUTOMATIC)&lt;br/&gt;POST conn:aml_engine_api /v1/aml/score&quot;]
+    P --&gt; SANC[&quot;sanctions_check (AUTOMATIC)&lt;br/&gt;POST conn:sanctions_api /v1/sanctions/screen&quot;]
+    AML --&gt; AI[&quot;ai_kyc_risk_review (AGENTIC)&lt;br/&gt;CONFIDENCE_GATED &gt;= 0.90 · llm:kyc_risk_model&lt;br/&gt;MCP: ckyc_reader, sanctions_lookup&quot;]
+    SANC --&gt; AI
+    AI --&gt; M[&quot;maker_kyc_verify (HUMAN · 16h SLA)&lt;br/&gt;role:kyc_maker · calendar:india_mumbai_bank&quot;]
+    M --&gt; R{&quot;risk_routing (BRANCH)&lt;br/&gt;PEP or HIGH risk or sanctions != CLEAR?&quot;}
+    R -- &quot;Yes (EDD Path)&quot; --&gt; SC[&quot;senior_checker_approve (HUMAN · 24h SLA)&lt;br/&gt;role:senior_checker&lt;br/&gt;SoD HARD_BLOCK != intake, maker_kyc_verify&quot;]
+    R -- &quot;No (Default)&quot; --&gt; CC[&quot;checker_compliance_approve (HUMAN · 8h SLA)&lt;br/&gt;role:compliance_checker&lt;br/&gt;SoD HARD_BLOCK != intake, maker_kyc_verify&quot;]
+    CC -- &quot;APPROVE&quot; --&gt; CBS[&quot;cbs_account_open (AUTOMATIC)&lt;br/&gt;POST conn:core_cbs_api /v2/accounts/open&quot;]
+    SC -- &quot;APPROVE&quot; --&gt; CBS
+    CC -- &quot;REJECT&quot; --&gt; REJ([&quot;END: REJECTED&quot;])
+    SC -- &quot;REJECT&quot; --&gt; REJ
+    CC -- &quot;CANCEL&quot; --&gt; CAN([&quot;END: CANCELLED&quot;])
+    SC -- &quot;CANCEL&quot; --&gt; CAN
+    CBS --&gt; APP([&quot;END: APPROVED&quot;])</div><h3 id="key-orchestration-highlights">Key Orchestration Highlights</h3><ul><li><strong>Parallel Screening (<code>parallel_screening</code>):</strong> Fires <code>aml_screening</code> and <code>sanctions_check</code> concurrently with <code>maxAttempts: 3</code> and <code>backoffCoeff: 2.0</code> retries.</li><li><strong>Bounded Agentic HITL (<code>ai_kyc_risk_review</code>):</strong> Uses <code>CONFIDENCE_GATED</code> mode (<code>confidenceThreshold: 0.90</code>), capped at <code>maxSteps: 8</code>, <code>maxTokens: 12000</code>, <code>maxCostUsd: 0.25</code>, and <code>timeoutSec: 60</code>. Surfaces structured rationale inside <code>AI_PROPOSAL_CARD</code> on both Maker and Checker screens.</li><li><strong>Conditional Risk Routing (<code>risk_routing</code>):</strong> Evaluates <code>pep_flag == true || risk_tier == &#x27;HIGH&#x27; || sanctions_status != &#x27;CLEAR&#x27;</code> to route high-risk, PEP, or potential sanctions matches to <code>ENHANCED_DUE_DILIGENCE</code> (<code>role:senior_checker</code>).</li><li><strong>Four-Eye Enforcement (<code>sod-rules.json</code>):</strong> Both <code>checker_compliance_approve</code> and <code>senior_checker_approve</code> apply <code>HARD_BLOCK</code> Segregation of Duties preventing the user who executed <code>intake</code> or <code>maker_kyc_verify</code> from approving the same case.</li></ul><hr /><h2 id="3-entity-field-schema-entitycustomeronboarding">3. Entity &amp; Field Schema (<code>entity:customer_onboarding</code>)</h2><p>Stored in <code>entity_records</code> using <strong><code>JSONB_RLS</code></strong> storage mode (see <a href="database-schema.html">Database Schema Reference</a>) with <code>terminalStates</code>: <code>[&quot;APPROVED&quot;, &quot;REJECTED&quot;, &quot;CANCELLED&quot;, &quot;CLOSED&quot;]</code>.</p><div class="table-wrap"><table><thead><tr><th>Field (<code>field:customer_onboarding.*</code>)</th><th>Type</th><th>Req</th><th>Indexed</th><th>PII / Mask Pattern</th><th>Constraints / Notes</th></tr></thead><tbody><tr><td><code>full_name</code></td><td><code>STRING</code></td><td>Yes</td><td>Yes</td><td>No</td><td><code>minLength: 2</code>, <code>maxLength: 200</code></td></tr><tr><td><code>customer_segment</code></td><td><code>ENUM</code></td><td>Yes</td><td>Yes</td><td>No</td><td><code>RETAIL</code>, <code>HNI</code>, <code>NRI</code>, <code>SME</code></td></tr><tr><td><code>account_type</code></td><td><code>ENUM</code></td><td>Yes</td><td>Yes</td><td>No</td><td><code>SAVINGS_REGULAR</code>, <code>SAVINGS_SALARY</code>, <code>CURRENT_SME</code>, <code>NRE_SAVINGS</code></td></tr><tr><td><code>date_of_birth</code></td><td><code>DATE</code></td><td>Yes</td><td>No</td><td>Yes (<code>**/**/****</code>)</td><td>Masked for downstream operations</td></tr><tr><td><code>pan_number</code></td><td><code>STRING</code></td><td>Yes</td><td>No</td><td>Yes (<code>XXXX-{{last4}}</code>)</td><td>Regex <code>^[A-Z]{5}[0-9]{4}[A-Z]{1}$</code></td></tr><tr><td><code>aadhaar_ref</code></td><td><code>STRING</code></td><td>No</td><td>No</td><td>Yes (<code>XXXX-XXXX-{{last4}}</code>)</td><td>Vault token ref only; hidden when segment = <code>NRI</code></td></tr><tr><td><code>email</code></td><td><code>STRING</code></td><td>Yes</td><td>No</td><td>Yes (<code>{{first1}}***@***</code>)</td><td>Contact channel</td></tr><tr><td><code>mobile_number</code></td><td><code>STRING</code></td><td>Yes</td><td>No</td><td>Yes (<code>XXXXXX{{last4}}</code>)</td><td>Regex <code>^[0-9]{10}$</code></td></tr><tr><td><code>annual_income</code></td><td><code>MONEY</code></td><td>Yes</td><td>Yes</td><td>No</td><td><code>0</code>–<code>1,000,000,000</code> <code>INR</code></td></tr><tr><td><code>pep_flag</code></td><td><code>BOOLEAN</code></td><td>Yes</td><td>Yes</td><td>No</td><td>Drives EDD routing branch</td></tr><tr><td><code>ckyc_reference</code></td><td><code>STRING</code></td><td>No</td><td>Yes</td><td>No</td><td>Populated by <code>pan_ckyc_verify</code> (<code>maxLength: 32</code>)</td></tr><tr><td><code>aml_risk_score</code></td><td><code>DECIMAL</code></td><td>No</td><td>Yes</td><td>No</td><td><code>0</code>–<code>100</code>, populated by AML/AI</td></tr><tr><td><code>risk_tier</code></td><td><code>ENUM</code></td><td>No</td><td>Yes</td><td>No</td><td><code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code></td></tr><tr><td><code>sanctions_status</code></td><td><code>ENUM</code></td><td>No</td><td>Yes</td><td>No</td><td><code>CLEAR</code>, <code>POTENTIAL_MATCH</code>, <code>CONFIRMED_MATCH</code></td></tr><tr><td><code>cbs_account_number</code></td><td><code>STRING</code></td><td>No</td><td>Yes</td><td>Yes (<code>XXXXXXXX{{last4}}</code>)</td><td>Populated by <code>cbs_account_open</code></td></tr><tr><td><code>kyc_document_bundle</code></td><td><code>ATTACHMENT_REF</code></td><td>Yes</td><td>No</td><td>Yes</td><td>ClamAV-scanned document bundle</td></tr><tr><td><code>compliance_notes</code></td><td><code>TEXT</code></td><td>No</td><td>No</td><td>No</td><td>Internal notes (<code>maxLength: 4000</code>), <code>HIDDEN</code> from RM</td></tr></tbody></table></div><hr /><h2 id="4-security-model-personas-abac-fls-matrix">4. Security Model: Personas, ABAC &amp; FLS Matrix</h2><h3 id="record-level-access-securityrecord-accessjson">Record-Level Access (<code>security/record-access.json</code>)</h3><div class="table-wrap"><table><thead><tr><th>Persona (<code>role:*</code>)</th><th>IdP Group Alias</th><th>Operations</th><th><code>scopeType</code></th><th>Rule / Predicate</th></tr></thead><tbody><tr><td><code>role:rm</code></td><td><code>idp:relationship_managers</code></td><td><code>CREATE</code>, <code>READ</code></td><td><code>SELF_OWNED</code></td><td>Only cases submitted by the RM</td></tr><tr><td><code>role:kyc_maker</code></td><td><code>idp:kyc_makers</code></td><td><code>READ</code>, <code>UPDATE</code></td><td><code>QUEUE_MEMBER</code></td><td>Assigned KYC Maker queue</td></tr><tr><td><code>role:compliance_checker</code></td><td><code>idp:compliance_checkers</code></td><td><code>READ</code>, <code>UPDATE</code></td><td><code>ATTRIBUTE_RULE</code></td><td><code>risk_tier IN [&#x27;LOW&#x27;, &#x27;MEDIUM&#x27;]</code></td></tr><tr><td><code>role:senior_checker</code></td><td><code>idp:senior_compliance</code></td><td><code>READ</code>, <code>UPDATE</code></td><td><code>QUEUE_MEMBER</code></td><td>EDD queue (PEP, <code>HIGH</code>, sanctions hits)</td></tr><tr><td><code>role:auditor</code></td><td><code>idp:bank_auditors</code></td><td><code>READ</code></td><td><code>TENANT_ALL_READ_ONLY</code></td><td>Full tenant audit read access</td></tr></tbody></table></div><h3 id="field-level-security-securityfield-accessjson">Field-Level Security (<code>security/field-access.json</code>)</h3><div class="table-wrap"><table><thead><tr><th>Field</th><th>RM (<code>INTAKE</code>)</th><th>KYC Maker (<code>MAKER_KYC_REVIEW</code>)</th><th>Compliance Checker (<code>CHECKER_COMPLIANCE</code>)</th><th>Senior Checker (<code>ENHANCED_DUE_DILIGENCE</code>)</th><th>Auditor (<code>CHECKER_COMPLIANCE</code>)</th></tr></thead><tbody><tr><td><code>pan_number</code></td><td><code>EDITABLE</code></td><td><code>MASKED</code></td><td><code>MASKED</code></td><td><code>READ_ONLY</code></td><td><code>MASKED</code></td></tr><tr><td><code>aadhaar_ref</code></td><td><code>EDITABLE</code></td><td><code>MASKED</code></td><td><code>MASKED</code></td><td><code>MASKED</code></td><td><code>MASKED</code></td></tr><tr><td><code>email</code> / <code>mobile_number</code></td><td><code>EDITABLE</code></td><td><code>MASKED</code></td><td><code>MASKED</code></td><td><code>READ_ONLY</code></td><td><code>MASKED</code></td></tr><tr><td><code>cbs_account_number</code></td><td><em>(post-approval: <code>MASKED</code>)</em></td><td>—</td><td><code>MASKED</code></td><td><code>MASKED</code></td><td><code>MASKED</code></td></tr><tr><td><code>pep_flag</code></td><td><code>EDITABLE</code></td><td><code>EDITABLE</code></td><td>—</td><td>—</td><td>—</td></tr><tr><td><code>risk_tier</code></td><td>—</td><td><code>EDITABLE</code></td><td><code>READ_ONLY</code></td><td><code>EDITABLE</code></td><td>—</td></tr><tr><td><code>aml_risk_score</code> / <code>sanctions_status</code></td><td><code>HIDDEN</code></td><td><code>READ_ONLY</code></td><td><code>READ_ONLY</code></td><td><em>(inherit)</em></td><td><em>(inherit)</em></td></tr><tr><td><code>compliance_notes</code></td><td><strong><code>HIDDEN</code></strong></td><td><code>EDITABLE</code></td><td><code>EDITABLE</code></td><td><code>EDITABLE</code></td><td><code>READ_ONLY</code></td></tr></tbody></table></div><hr /><h2 id="5-indian-bank-sla-calendar-calendarindiamumbaibank">5. Indian Bank SLA Calendar (<code>calendar:india_mumbai_bank</code>)</h2><p>All human task SLA timers (<code>16h</code> Maker, <code>8h</code> Checker, <code>24h</code> Senior EDD) pause outside business hours, on national/Maharashtra bank holidays, and on <strong>2nd &amp; 4th Saturdays</strong> per RBI norms. Seed the calendar via the Admin Console Static Data API (stored in <code>business_calendars</code> &amp; <code>holiday_entries</code>, Flyway <code>V10</code>):</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;calendarKey&quot;: &quot;calendar:india_mumbai_bank&quot;,
+  &quot;timezone&quot;: &quot;Asia/Kolkata&quot;,
+  &quot;workingDays&quot;: [&quot;MONDAY&quot;, &quot;TUESDAY&quot;, &quot;WEDNESDAY&quot;, &quot;THURSDAY&quot;, &quot;FRIDAY&quot;],
+  &quot;alternateSaturdaysOpen&quot;: [1, 3, 5],
+  &quot;businessHours&quot;: { &quot;start&quot;: &quot;09:30&quot;, &quot;end&quot;: &quot;17:30&quot; },
+  &quot;holidays&quot;: [
+    { &quot;date&quot;: &quot;2026-01-26&quot;, &quot;name&quot;: &quot;Republic Day&quot; },
+    { &quot;date&quot;: &quot;2026-08-15&quot;, &quot;name&quot;: &quot;Independence Day&quot; },
+    { &quot;date&quot;: &quot;2026-10-02&quot;, &quot;name&quot;: &quot;Gandhi Jayanti&quot; },
+    { &quot;date&quot;: &quot;2026-11-08&quot;, &quot;name&quot;: &quot;Diwali (Laxmi Pujan)&quot; }
+  ]
+}</code></pre></div><p>When a task hits <code>warnAtPct</code> (<code>80%</code> / <code>75%</code>) or breaches SLA, VerveOps fires <code>notif:sla_breach_escalated</code> to <code>role:senior_checker</code> and <code>role:auditor</code> over Email + MS Teams with <strong><code>maskRestrictedFields: true</code></strong>.</p><hr /><h2 id="6-environment-bindings-dependenciesjson">6. Environment Bindings (<code>dependencies.json</code>)</h2><p>The bundle declares <strong>16 aliases</strong> resolved per environment via <code>env_bindings</code> (never stored in Git):</p><div class="table-wrap"><table><thead><tr><th>Alias Key</th><th>Type</th><th>Req</th><th><code>DEV</code> (Local / Stubs)</th><th><code>UAT</code></th><th><code>PROD</code></th></tr></thead><tbody><tr><td><code>conn:ckyc_registry_api</code></td><td><code>CONNECTOR_HTTP</code></td><td>Yes</td><td>Mock stub endpoint</td><td>CKYC sandbox mTLS</td><td>CERSAI CKYC prod mTLS</td></tr><tr><td><code>conn:aml_engine_api</code></td><td><code>CONNECTOR_HTTP</code></td><td>Yes</td><td>Mock stub endpoint</td><td>AML engine UAT</td><td>AML engine prod cluster</td></tr><tr><td><code>conn:sanctions_api</code></td><td><code>CONNECTOR_HTTP</code></td><td>Yes</td><td>Mock stub endpoint</td><td>OFAC/UN/UAPA UAT</td><td>Live sanctions gateway</td></tr><tr><td><code>conn:core_cbs_api</code></td><td><code>CONNECTOR_HTTP</code></td><td>Yes</td><td>Mock CBS stub</td><td>CBS pre-prod</td><td>Core Banking System prod</td></tr><tr><td><code>llm:kyc_risk_model</code></td><td><code>LLM_PROFILE</code></td><td>Yes</td><td><code>stub</code> mode</td><td>Approved private LLM</td><td>Private VPC LLM endpoint</td></tr><tr><td><code>mcp:ckyc_reader</code></td><td><code>MCP_SERVER</code></td><td>Yes</td><td>Read-only stub tool</td><td>UAT CKYC MCP server</td><td>Prod CKYC MCP (signed)</td></tr><tr><td><code>mcp:sanctions_lookup</code></td><td><code>MCP_SERVER</code></td><td>Yes</td><td>Read-only stub tool</td><td>UAT Sanctions MCP</td><td>Prod Sanctions MCP</td></tr><tr><td><code>email:default_sender</code></td><td><code>EMAIL_SENDER</code></td><td>Yes</td><td>Mailpit (<code>:1025</code>)</td><td>Corporate SMTP relay</td><td>TLS SMTP / SES prod</td></tr><tr><td><code>teams:kyc_compliance</code></td><td><code>MS_TEAMS_CHANNEL</code></td><td>No</td><td>Teams mock stub</td><td>UAT Compliance channel</td><td>Prod KYC Ops channel</td></tr><tr><td><code>storage:cold_archive</code></td><td><code>OBJECT_STORAGE</code></td><td>No</td><td>MinIO bucket</td><td>WORM archive UAT</td><td>Immutable S3 / WORM vault</td></tr><tr><td><code>calendar:india_mumbai_bank</code></td><td><code>CALENDAR_KEY</code></td><td>Yes</td><td>Seeded IST calendar</td><td>Seeded IST calendar</td><td>RBI-audited IST calendar</td></tr><tr><td><code>idp:relationship_managers</code></td><td><code>IDP_GROUP</code></td><td>Yes</td><td>Keycloak <code>rm-group</code></td><td><code>CN=Bank-RM-UAT,...</code></td><td><code>CN=Bank-RM-PROD,...</code></td></tr><tr><td><code>idp:kyc_makers</code></td><td><code>IDP_GROUP</code></td><td>Yes</td><td>Keycloak <code>maker-group</code></td><td><code>CN=Bank-KYC-Maker-UAT,...</code></td><td><code>CN=Bank-KYC-Maker-PROD,...</code></td></tr><tr><td><code>idp:compliance_checkers</code></td><td><code>IDP_GROUP</code></td><td>Yes</td><td>Keycloak <code>checker-group</code></td><td><code>CN=Bank-Compliance-UAT,...</code></td><td><code>CN=Bank-Compliance-PROD,...</code></td></tr><tr><td><code>idp:senior_compliance</code></td><td><code>IDP_GROUP</code></td><td>Yes</td><td>Keycloak <code>edd-group</code></td><td><code>CN=Bank-EDD-UAT,...</code></td><td><code>CN=Bank-EDD-PROD,...</code></td></tr><tr><td><code>idp:bank_auditors</code></td><td><code>IDP_GROUP</code></td><td>Yes</td><td>Keycloak <code>auditor-group</code></td><td><code>CN=Bank-Audit-UAT,...</code></td><td><code>CN=Bank-Audit-PROD,...</code></td></tr></tbody></table></div><hr /><h2 id="7-archival-7-year-retention-policy">7. Archival &amp; 7-Year Retention Policy</h2><p>Configured in <a href="../apps/bank_customer_onboarding/archival/customer_onboarding_closed.json"><code>archival/customer_onboarding_closed.json</code></a>:</p><ul><li><strong>Eligible States:</strong> Only terminal states (<code>APPROVED</code>, <code>REJECTED</code>, <code>CANCELLED</code>, <code>CLOSED</code>).</li><li><strong>Hot → Warm (<code>arch_*</code>):</strong> Moves cases + <code>workItems</code>, <code>entityRecords</code>, <code>caseComments</code>, <code>attachments</code>, and <code>notificationLogs</code> into <code>arch_*</code> tables after <strong><code>180</code> days</strong> (daily cron <code>0 30 2 * * ?</code>, batch size <code>250</code>, max runtime <code>900s</code>).</li><li><strong>Warm → Cold (<code>JSONL</code>):</strong> Exports immutable archives after <strong><code>2555</code> days (7 years)</strong> to <code>storage:cold_archive</code>.</li><li><strong>Legal Hold:</strong> <code>respectLegalHold: true</code> prevents archival or purge of cases under active FIU/regulatory inquiry.</li></ul><hr /><h2 id="8-local-run-masked-case-360-gitops-promotion">8. Local Run, Masked Case 360° &amp; GitOps Promotion</h2><h3 id="81-start-local-environment">8.1 Start Local Environment</h3><p>Follow the <a href="windows-dev-setup.html">Windows Developer Setup Guide</a> (or Docker Compose on Linux/macOS) to boot PostgreSQL, Valkey, Temporal, Keycloak, Mailpit, and the VerveOps API (<code>http://localhost:8080</code>).</p><h3 id="82-verify-bundle-checksums-schema">8.2 Verify Bundle Checksums &amp; Schema</h3><p>Validate the bundle locally before pushing to a tenant GitOps repository:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">python3 - &lt;&lt;&#x27;PY&#x27;
+import hashlib, json
+from pathlib import Path
+root = Path(&quot;apps/bank_customer_onboarding&quot;)
+manifest = json.loads((root / &quot;manifest.json&quot;).read_text())
+for a in manifest[&quot;artifacts&quot;]:
+    actual = hashlib.sha256((root / a[&quot;path&quot;]).read_bytes()).hexdigest()
+    assert actual == a[&quot;sha256&quot;], f&quot;Checksum mismatch: {a[&#x27;path&#x27;]}&quot;
+print(f&quot;OK: {len(manifest[&#x27;artifacts&#x27;])} artifacts verified for {manifest[&#x27;appKey&#x27;]}@{manifest[&#x27;semver&#x27;]}&quot;)
+PY</code></pre></div><h3 id="83-create-inspect-a-masked-case-360-sample-curl">8.3 Create &amp; Inspect a Masked Case 360° (Sample <code>curl</code>)</h3><p>After importing the bundle into your tenant workspace and authenticating via Keycloak:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash"># 1. Start a new onboarding case as role:rm
+curl -sS -X POST &quot;http://localhost:8080/api/v1/cases&quot; \
+  -H &quot;Authorization: Bearer $RM_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;appKey&quot;: &quot;app:bank_customer_onboarding&quot;,
+    &quot;processKey&quot;: &quot;process:customer_onboarding_flow&quot;,
+    &quot;entityKey&quot;: &quot;entity:customer_onboarding&quot;,
+    &quot;data&quot;: {
+      &quot;full_name&quot;: &quot;Aarav Mehta&quot;,
+      &quot;customer_segment&quot;: &quot;RETAIL&quot;,
+      &quot;account_type&quot;: &quot;SAVINGS_REGULAR&quot;,
+      &quot;date_of_birth&quot;: &quot;1992-05-14&quot;,
+      &quot;pan_number&quot;: &quot;ABCDE1234F&quot;,
+      &quot;aadhaar_ref&quot;: &quot;VAULT-AADHAAR-8841&quot;,
+      &quot;email&quot;: &quot;aarav.mehta@example.in&quot;,
+      &quot;mobile_number&quot;: &quot;9876543210&quot;,
+      &quot;annual_income&quot;: 1850000,
+      &quot;pep_flag&quot;: false,
+      &quot;kyc_document_bundle&quot;: &quot;att:aarav_kyc_pack_v1&quot;
+    }
+  }&#x27; | jq .
+
+# 2. Fetch Case 360° as role:compliance_checker (PII fields return MASKED)
+curl -sS &quot;http://localhost:8080/api/v1/cases/$CASE_ID&quot; \
+  -H &quot;Authorization: Bearer $CHECKER_TOKEN&quot; | jq &#x27;{
+    stage: .currentStage,
+    pan: .data.pan_number,
+    aadhaar: .data.aadhaar_ref,
+    mobile: .data.mobile_number,
+    email: .data.email
+  }&#x27;</code></pre></div><p>Expected masked output for <code>role:compliance_checker</code>:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-json">{
+  &quot;stage&quot;: &quot;CHECKER_COMPLIANCE&quot;,
+  &quot;pan&quot;: &quot;XXXX-234F&quot;,
+  &quot;aadhaar&quot;: &quot;XXXX-XXXX-8841&quot;,
+  &quot;mobile&quot;: &quot;XXXXXX3210&quot;,
+  &quot;email&quot;: &quot;a***@***&quot;
+}</code></pre></div><h3 id="84-promote-through-gitops-servicenow-chg">8.4 Promote Through GitOps &amp; ServiceNow <code>CHG</code></h3><ol><li>Copy <code>apps/bank_customer_onboarding/</code> into the tenant GitOps repository (<code>&lt;org&gt;/&lt;tenant&gt;-verveops-apps</code>).</li><li>Open a Pull Request — <strong><code>validate-app.yml</code></strong> validates JSON schemas, <code>logical_key</code> grammar, breaking schema diffs, SoD graph reachability, and manifest SHA-256 checksums, then signs the <code>.wfp.zip</code> bundle with Ed25519.</li><li>Merge to trigger <strong><code>promote-app.yml</code></strong>: - <strong>DEV → QA → UAT:</strong> Auto-promotes after verifying all 16 <code>dependencies.json</code> aliases exist in target <code>env_bindings</code>. - <strong>UAT → PROD:</strong> Pauses at the GitHub Environment gate until the linked ServiceNow Change Request (<code>CHG#######</code>) reaches <strong><code>APPROVED</code></strong> state.</li></ol><hr /><h2 id="related-docs">Related Docs</h2><ul><li><a href="windows-dev-setup.html">Windows Local Developer Setup Guide</a></li><li><a href="metadata-spec.html">Canonical Metadata Specification (<code>v1</code>)</a></li><li><a href="database-schema.html">Database Schema Reference (<code>V1</code>–<code>V14</code>)</a></li><li><a href="developer-designer-guide.html">Developer &amp; Designer Guide (19 Screenshots)</a></li></ul></article>
+      <div class="pager"><a href="windows-dev-setup.html"><div class="pager-label">← Previous</div><div class="pager-title">Windows Developer Setup</div></a><a class="next" href="architecture-blueprint.html"><div class="pager-label">Next →</div><div class="pager-title">Architecture Blueprint (v5)</div></a></div>
+    </main>
+
+    <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a class="" href="#1-bundle-layout-appsbankcustomeronboarding">1. Bundle Layout (apps/bank_customer_onboarding/)</a><a class="" href="#2-end-to-end-onboarding-workflow">2. End-to-End Onboarding Workflow</a><a class="toc-h3" href="#key-orchestration-highlights">Key Orchestration Highlights</a><a class="" href="#3-entity-field-schema-entitycustomeronboarding">3. Entity &amp; Field Schema (entity:customer_onboarding)</a><a class="" href="#4-security-model-personas-abac-fls-matrix">4. Security Model: Personas, ABAC &amp; FLS Matrix</a><a class="toc-h3" href="#record-level-access-securityrecord-accessjson">Record-Level Access (security/record-access.json)</a><a class="toc-h3" href="#field-level-security-securityfield-accessjson">Field-Level Security (security/field-access.json)</a><a class="" href="#5-indian-bank-sla-calendar-calendarindiamumbaibank">5. Indian Bank SLA Calendar (calendar:india_mumbai_bank)</a><a class="" href="#6-environment-bindings-dependenciesjson">6. Environment Bindings (dependencies.json)</a><a class="" href="#7-archival-7-year-retention-policy">7. Archival &amp; 7-Year Retention Policy</a><a class="" href="#8-local-run-masked-case-360-gitops-promotion">8. Local Run, Masked Case 360° &amp; GitOps Promotion</a><a class="toc-h3" href="#81-start-local-environment">8.1 Start Local Environment</a><a class="toc-h3" href="#82-verify-bundle-checksums-schema">8.2 Verify Bundle Checksums &amp; Schema</a><a class="toc-h3" href="#83-create-inspect-a-masked-case-360-sample-curl">8.3 Create &amp; Inspect a Masked Case 360° (Sample curl)</a><a class="toc-h3" href="#84-promote-through-gitops-servicenow-chg">8.4 Promote Through GitOps &amp; ServiceNow CHG</a><a class="" href="#related-docs">Related Docs</a></aside>
+  </div>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <input id="search-input" class="search-input" type="search" placeholder="Search architecture, metadata, archival, policies, roadmap..." />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  const els = Array.from(document.querySelectorAll('.mermaid'));
+  els.forEach((el) => { el.dataset.src = el.textContent; });
+  window.__renderMermaid = async (theme) => {
+    mermaid.initialize({ startOnLoad: false, theme: theme === 'dark' ? 'dark' : 'default', securityLevel: 'loose' });
+    for (const el of els) {
+      el.removeAttribute('data-processed');
+      el.textContent = el.dataset.src;
+    }
+    await mermaid.run({ nodes: els });
+  };
+  window.mermaid = mermaid;
+  window.__renderMermaid(document.documentElement.getAttribute('data-theme') || 'light');
+</script>
+</body>
+</html>

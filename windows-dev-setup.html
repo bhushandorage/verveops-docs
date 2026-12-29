@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows Developer Setup · VerveOps Docs</title>
+  <meta name="description" content="VerveOps — Multi-tenant metadata-driven case & agentic workflow platform documentation." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-base="./">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Toggle Menu">Menu</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">V</span>
+        <span>VerveOps</span>
+      </a>
+      <span class="version-pill">Docs v5</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="search-open" class="icon-btn search-trigger" type="button" aria-label="Search docs">
+        <span class="search-label">Search docs...</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">Dark</button>
+      <a class="icon-btn" href="https://github.com/bhushandorage/verveops-docs" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <div class="layout ">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div class="nav-group"><div class="nav-group-title">Home</div><a class="nav-link" href="index.html"><span>Overview</span></a></div><div class="nav-group"><div class="nav-group-title">Guides</div><a class="nav-link" href="developer-designer-guide.html"><span>Developer &amp; Designer Guide</span></a><a class="nav-link active" href="windows-dev-setup.html"><span>Windows Developer Setup</span></a><a class="nav-link" href="bank-customer-onboarding-app.html"><span>Bank Onboarding App (Reference)</span></a></div><div class="nav-group"><div class="nav-group-title">Core Docs</div><a class="nav-link" href="architecture-blueprint.html"><span>Architecture Blueprint (v5)</span></a><a class="nav-link" href="metadata-spec.html"><span>Metadata Specification (v1)</span></a><a class="nav-link" href="database-schema.html"><span>Database Schema (V1–V14)</span></a></div><div class="nav-group"><div class="nav-group-title">Delivery</div><a class="nav-link" href="implementation-plan.html"><span>Implementation Plan (Phases 0–5)</span></a><a class="nav-link" href="branch-protection.html"><span>Branch Protection &amp; CI/CD</span></a></div><div class="nav-group"><div class="nav-group-title">Industrialization</div><a class="nav-link" href="industrialization-assessment.html"><span>Industrialization Assessment (17 Sections)</span></a><a class="nav-link" href="industrialization-plan.html"><span>Industrialization Master Plan (Phases 6–11)</span></a></div><div class="nav-group"><div class="nav-group-title">Operations</div><a class="nav-link" href="operations-runbook.html"><span>Operations Runbook</span></a></div><div class="nav-group"><div class="nav-group-title">Presentations</div><a class="nav-link" href="presentations/verveops_product_user_deck.html" target="_blank" rel="noopener"><span>Product &amp; End-User Deck</span><span class="nav-ext">↗</span></a><a class="nav-link" href="presentations/verveops_architect_deck.html" target="_blank" rel="noopener"><span>Architects &amp; Engineering Deck</span><span class="nav-ext">↗</span></a><a class="nav-link" href="mockups/verveops_screen_mockups.html" target="_blank" rel="noopener"><span>Interactive Mockups &amp; Tour (23)</span><span class="nav-ext">↗</span></a></div>
+    </nav>
+
+    <main class="content">
+      <article class="prose"><h1 id="verveops-windows-local-developer-setup-contribution-guide">VerveOps — Windows Local Developer Setup &amp; Contribution Guide</h1><p>Everything a developer on <strong>Windows 11 / Windows 10</strong> needs to clone VerveOps, boot the full local platform (<code>PostgreSQL 17</code>, <code>Valkey 8</code>, <code>Temporal</code>, <code>Keycloak 26</code>, <code>Mailpit</code>, <code>MinIO</code>, <code>Spring Boot 4.2</code>, and all <code>5</code> Vite Module Federation MFEs), run tests, troubleshoot Windows-specific issues, and contribute core features via PRs.</p><div class="alert alert-tip"><div class="alert-title">TIP</div><strong>Recommended Setup: WSL 2 (<code>Ubuntu 24.04</code>) + Docker Desktop</strong><br />Running the toolchain inside <strong>WSL 2</strong> avoids Windows <code>CRLF</code> script bugs, makes shell scripts (<code>init-roles.sh</code>, <code>smoke-e2e.sh</code>, <code>pre-push</code>) work out of the box, speeds up <code>pnpm</code>/Maven I/O dramatically, and matches our Linux CI runners. A <strong>native PowerShell</strong> option is also included below where applicable.</div><hr /><h2 id="1-locked-toolchain-versions">1. Locked Toolchain Versions</h2><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Required Version</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Git</strong></td><td><code>2.45+</code></td><td>Version control + PR workflow hooks</td></tr><tr><td><strong>Docker Desktop</strong></td><td>Latest (WSL 2 engine enabled)</td><td>Postgres 17, Valkey 8, Temporal, Keycloak 26, Mailpit, MinIO &amp; Testcontainers</td></tr><tr><td><strong>Java (JDK)</strong></td><td><strong><code>25</code></strong> <em>(Temurin / OpenJDK 25)</em></td><td>12-module Maven backend (<code>maven.compiler.release=25</code>)</td></tr><tr><td><strong>Maven</strong></td><td><strong><code>3.9.x+</code></strong></td><td>Multi-module build &amp; <code>mvn verify</code></td></tr><tr><td><strong>Node.js</strong></td><td><strong><code>22 LTS</code></strong></td><td>Frontend workspace &amp; Vite 8</td></tr><tr><td><strong>pnpm</strong></td><td><strong><code>12.21.0</code></strong> <em>(via Corepack)</em></td><td>Monorepo workspace (<code>--frozen-lockfile</code>)</td></tr><tr><td><strong>Playwright Chromium</strong></td><td>Managed by <code>@playwright/test 1.66.1</code></td><td>Standalone &amp; full-stack E2E tests</td></tr><tr><td><strong>IDE</strong></td><td>VS Code <em>(Remote - WSL)</em> or IntelliJ IDEA 2025+</td><td>Java 25 + TypeScript <code>7.1.2</code></td></tr></tbody></table></div><hr /><h2 id="2-step-by-step-setup-option-a-wsl-2-recommended">2. Step-by-Step Setup (Option A — WSL 2 Recommended)</h2><h3 id="21-install-wsl-2-ubuntu-2404-docker-desktop-powershell-as-administrator">2.1 Install WSL 2, Ubuntu 24.04 &amp; Docker Desktop <em>(PowerShell as Administrator)</em></h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-powershell">wsl --install -d Ubuntu-24.04
+# Reboot if prompted, then finish Ubuntu user creation.
+
+# Install Docker Desktop &amp; VS Code via winget
+winget install -e --id Docker.DockerDesktop
+winget install -e --id Microsoft.VisualStudioCode</code></pre></div><p>In <strong>Docker Desktop → Settings</strong>:</p><ol><li><strong>General:</strong> Check <strong>Use the WSL 2 based engine</strong>.</li><li><strong>Resources → WSL Integration:</strong> Enable integration for <strong><code>Ubuntu-24.04</code></strong>.</li><li><strong>Resources → Advanced:</strong> Allocate at least <strong>8 GB RAM</strong> (12 GB recommended for full-stack Compose + Temporal + Keycloak) and <strong>4 CPUs</strong>.</li></ol><p><em>(Optional)</em> Cap WSL 2 memory cleanly by creating <code>C:\Users\&lt;YourUser&gt;\.wslconfig</code>:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-ini">[wsl2]
+memory=10GB
+processors=4
+swap=4GB</code></pre></div><p>Apply with <code>wsl --shutdown</code> from PowerShell.</p><h3 id="22-install-java-25-maven-node-22-pnpm-git-tools-inside-ubuntu-wsl-2">2.2 Install Java 25, Maven, Node 22, pnpm &amp; Git Tools <em>(Inside Ubuntu WSL 2)</em></h3><div class="alert alert-important"><div class="alert-title">IMPORTANT</div>Clone the repo inside the <strong>WSL Linux filesystem</strong> (<code>~/src/verveops</code>), <strong>NOT</strong> under <code>/mnt/c/...</code>. Building Maven/Node projects on <code>/mnt/c/</code> is 5–10× slower and breaks file-permission bits on scripts.</div><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">sudo apt-get update &amp;&amp; sudo apt-get install -y \
+  curl git jq unzip ca-certificates \
+  openjdk-25-jdk-headless maven
+
+# Set JAVA_HOME to JDK 25 permanently
+echo &#x27;export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64&#x27; &gt;&gt; ~/.bashrc
+echo &#x27;export PATH=&quot;$JAVA_HOME/bin:$PATH&quot;&#x27; &gt;&gt; ~/.bashrc
+source ~/.bashrc
+
+# Install Node 22 via nvm + pnpm 12.21.0 via Corepack
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+source ~/.nvm/nvm.sh
+nvm install 22
+nvm use 22
+corepack enable
+corepack prepare pnpm@12.21.0 --activate
+
+# Verify every locked version
+java -version          # openjdk version &quot;25...&quot;
+mvn -version           # Apache Maven 3.9+, Java version: 25
+node -v                # v22.x
+pnpm -v                # 12.21.0
+docker compose version # Docker Compose v2+/v5+</code></pre></div><h3 id="23-clone-repo-configure-line-endings-install-pr-guard-hook">2.3 Clone Repo, Configure Line Endings &amp; Install PR Guard Hook</h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">mkdir -p ~/src &amp;&amp; cd ~/src
+git clone https://github.com/bhushandorage/verveops.git
+cd verveops
+
+# Ensure LF line endings for shell scripts, SQL, and code
+git config core.autocrlf input
+git config core.eol lf
+
+# Install local pre-push hook (prevents accidental direct pushes to main)
+bash infra/scripts/install-git-hooks.sh
+
+# Create your local gitignored .env from the template
+cp .env.example .env</code></pre></div><hr /><h2 id="3-native-windows-setup-option-b-powershell-without-wsl-2">3. Native Windows Setup (Option B — PowerShell Without WSL 2)</h2><p>If corporate policy restricts WSL 2, install native tools via <code>winget</code>:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-powershell">winget install -e --id Git.Git
+winget install -e --id EclipseAdoptium.Temurin.25.JDK
+winget install -e --id Apache.Maven
+winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id Docker.DockerDesktop
+
+# Prevent Git from converting *.sh files to CRLF (CRITICAL for Docker scripts!)
+git config --global core.autocrlf input
+
+# Enable Corepack &amp; pin pnpm (run PowerShell as Admin once if needed)
+corepack enable
+corepack prepare pnpm@12.21.0 --activate
+
+# Verify JAVA_HOME points to Temurin 25
+[Environment]::SetEnvironmentVariable(&quot;JAVA_HOME&quot;, &quot;C:\Program Files\Eclipse Adoptium\jdk-25.x.x-hotspot&quot;, &quot;User&quot;)
+# Restart terminal, then check:
+java -version
+mvn -version
+node -v
+pnpm -v
+
+# Clone &amp; configure .env
+git clone https://github.com/bhushandorage/verveops.git
+cd verveops
+Copy-Item .env.example .env</code></pre></div><div class="alert alert-warning"><div class="alert-title">WARNING</div><strong>PowerShell Execution Policy:</strong> If <code>pnpm</code> fails with <em>&quot;running scripts is disabled on this system&quot;</em>, run:<br />```powershell<br />Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned<br />```</div><hr /><h2 id="4-booting-the-local-environment">4. Booting the Local Environment</h2><h3 id="41-mode-1-infrastructure-in-docker-fast-live-reload-locally-daily-development">4.1 Mode 1 — Infrastructure in Docker + Fast Live Reload Locally <em>(Daily Development)</em></h3><p>Start PostgreSQL 17, Valkey 8, Temporal (+ UI), Keycloak 26, Mailpit, and MinIO:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">docker compose -f infra/docker-compose.yml up -d
+docker compose -f infra/docker-compose.yml ps</code></pre></div><p>Verify Postgres is accepting connections:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">docker compose -f infra/docker-compose.yml exec postgres \
+  psql -U verveops_migrator -d verveops -c &quot;SELECT 1;&quot;</code></pre></div><p>Run <strong><code>platform-api</code></strong> with live <code>local</code> profile (uses <code>X-Tenant-Id</code> dev headers; Flyway applies <code>V1</code>–<code>V14</code> automatically):</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">cd backend
+mvn -pl platform-api -am spring-boot:run -Dspring-boot.run.profiles=local</code></pre></div><p><em>(Optional)</em> Start background Temporal workers in separate terminals:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash"># Terminal 2: Automatic task worker (auto-tq)
+mvn -pl worker-auto spring-boot:run
+
+# Terminal 3: AI Agentic HITL worker (agentic-tq)
+mvn -pl worker-agentic spring-boot:run</code></pre></div><p>Start all <strong>5 Micro-Frontends</strong> with Hot Module Reload:</p><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">cd frontend
+pnpm install --frozen-lockfile
+pnpm dev</code></pre></div><h3 id="42-mode-2-full-containerized-stack-mirrors-ci-e2e-fullstackyml">4.2 Mode 2 — Full Containerized Stack (Mirrors CI <code>e2e-fullstack.yml</code>)</h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">docker compose -f infra/docker-compose.yml -f infra/docker-compose.e2e.yml up -d --build \
+  postgres valkey keycloak temporal platform-api \
+  mfe-studio mfe-workspace mfe-alm mfe-admin shell
+
+# Seed local E2E tenants (idempotent)
+docker compose -f infra/docker-compose.yml -f infra/docker-compose.e2e.yml exec -T postgres \
+  psql -v ON_ERROR_STOP=1 -U verveops_migrator -d verveops &lt;&lt;&#x27;SQL&#x27;
+INSERT INTO tenants (id, tenant_key, display_name)
+VALUES
+  (&#x27;11111111-aaaa-1111-aaaa-111111111111&#x27;, &#x27;tenant:dev-acme&#x27;, &#x27;Acme Bank Dev&#x27;),
+  (&#x27;22222222-bbbb-2222-bbbb-222222222222&#x27;, &#x27;tenant:dev-apex&#x27;, &#x27;Apex Corp Dev&#x27;)
+ON CONFLICT (id) DO NOTHING;
+SQL
+
+# Run smoke suite
+bash infra/runbooks/smoke-e2e.sh</code></pre></div><h3 id="43-local-service-port-map">4.3 Local Service Port Map</h3><div class="table-wrap"><table><thead><tr><th>Service</th><th>URL</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Host Shell (<code>shell</code>)</strong></td><td><code>http://localhost:5173</code></td><td>Entry portal — loads all 4 federated remotes</td></tr><tr><td><strong>Studio (<code>mfe-studio</code>)</strong></td><td><code>http://localhost:5174</code></td><td>Designers &amp; BAs (<code>remoteEntry.js</code>)</td></tr><tr><td><strong>Workspace (<code>mfe-workspace</code>)</strong></td><td><code>http://localhost:5175</code></td><td>End users, Case 360° &amp; Verve AI Assistant</td></tr><tr><td><strong>ALM (<code>mfe-alm</code>)</strong></td><td><code>http://localhost:5176</code></td><td>GitOps PRs, <code>env_bindings</code>, SNOW CHG</td></tr><tr><td><strong>Admin (<code>mfe-admin</code>)</strong></td><td><code>http://localhost:5177</code></td><td>DB-RBAC, FX/holidays, 4-eye, DLQ, FinOps</td></tr><tr><td><strong><code>platform-api</code></strong></td><td><code>http://localhost:8080</code></td><td>REST API (<code>/api/v1/**</code>)</td></tr><tr><td><strong>Management / Metrics</strong></td><td><code>http://localhost:9091/actuator/health/readiness</code></td><td><code>/actuator/prometheus</code> (internal port)</td></tr><tr><td><strong>PostgreSQL 17</strong></td><td><code>localhost:5432</code></td><td>DB <code>verveops</code> (<code>verveops_app</code> enforces RLS!)</td></tr><tr><td><strong>Valkey 8</strong></td><td><code>localhost:6379</code></td><td>Optional L2 cache (<code>VERVEOPS_CACHE_MODE=valkey</code>)</td></tr><tr><td><strong>Temporal gRPC / UI</strong></td><td><code>:7233</code> / <code>http://localhost:8088</code></td><td>Workflow histories &amp; task queues</td></tr><tr><td><strong>Keycloak 26</strong></td><td><code>http://localhost:8180</code></td><td>Pre-seeded <code>verveops</code> realm (OIDC PKCE <code>S256</code>)</td></tr><tr><td><strong>Mailpit Inbox</strong></td><td><code>http://localhost:8025</code></td><td>Captures all local SMTP emails</td></tr><tr><td><strong>MinIO Console</strong></td><td><code>http://localhost:9001</code></td><td>Attachments, <code>.wfp.zip</code> bundles &amp; cold archive</td></tr></tbody></table></div><hr /><h2 id="5-building-running-tests-locally">5. Building &amp; Running Tests Locally</h2><h3 id="backend-java-25-maven-12-module-reactor">Backend (Java 25 + Maven 12-Module Reactor)</h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">cd backend
+# Fast compile + unit tests (skip Testcontainers ITs)
+mvn -B test
+
+# Full verification (unit + Testcontainers PostgreSQL 17 RLS ITs + contract + chaos tests)
+mvn -B verify
+
+# Single module / single test class
+mvn -B -pl integration-hub -Dtest=Phase13ConcreteAdaptersTest test
+mvn -B -pl platform-api -Dit.test=Phase11AnalyticsAndAiCopilotIT verify</code></pre></div><h3 id="frontend-node-22-pnpm-typescript-712-playwright">Frontend (Node 22 + pnpm + TypeScript 7.1.2 + Playwright)</h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">cd frontend
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm build
+
+# Install Chromium once &amp; run standalone MFE E2E (5 tests)
+pnpm exec playwright install chromium
+pnpm test:e2e
+
+# Run live full-stack E2E against Mode 2 Compose stack (3 tests)
+pnpm exec playwright test -c playwright.fullstack.config.ts</code></pre></div><h3 id="load-test-k6">Load Test (<code>k6</code>)</h3><div class="code-wrap"><button type="button" class="copy-btn">Copy</button><pre><code class="language-bash">docker run --rm --network host \
+  -v &quot;$PWD/infra/loadtest:/scripts:ro&quot; \
+  -e PROFILE=smoke -e BASE_URL=http://127.0.0.1:8080 -e MGMT_URL=http://127.0.0.1:9091 \
+  grafana/k6:0.54.0 run /scripts/verveops-k6.js</code></pre></div><hr /><h2 id="6-windows-specific-troubleshooting-cheat-sheet">6. Windows-Specific Troubleshooting Cheat Sheet</h2><div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Root Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>init-roles.sh: /bin/sh^M: bad interpreter</code></td><td>Git checked out <code>.sh</code> files with Windows <code>CRLF</code> endings</td><td>Run <code>git config core.autocrlf input</code>, convert with <code>sed -i &#x27;s/\r$//&#x27; infra/postgres/init-roles.sh infra/runbooks/smoke-e2e.sh</code>, recreate volume: <code>docker compose down -v &amp;&amp; docker compose up -d</code>.</td></tr><tr><td><code>mvn: release version 25 not supported</code></td><td><code>JAVA_HOME</code> points to JDK 17/21 instead of 25</td><td>Update <code>JAVA_HOME</code> to Temurin/OpenJDK <strong>25</strong>, verify <code>mvn -version</code> prints <code>Java version: 25</code>, and reload terminal.</td></tr><tr><td><code>pnpm: running scripts is disabled</code></td><td>Windows PowerShell default execution policy</td><td>Run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> in PowerShell.</td></tr><tr><td><code>Bind for 0.0.0.0:5432 failed: port is already allocated</code></td><td>Local Windows PostgreSQL service occupying <code>5432</code></td><td>Stop Windows <code>postgresql-x64-*</code> service OR set <code>POSTGRES_PORT=5433</code> in <code>.env</code> (same for <code>VALKEY_PORT</code>).</td></tr><tr><td><code>CORS error</code> or <code>Remote Offline</code> loading MFEs</td><td>Mixing <code>http://127.0.0.1:5173</code> and <code>http://localhost:5174</code> or missing Nginx header</td><td>Always open <code>http://localhost:5173</code> consistently. In Docker mode, confirm <code>frontend/nginx.conf</code> has <code>Access-Control-Allow-Origin &quot;*&quot;</code> on both <code>/remoteEntry.js</code> and <code>/assets/</code>.</td></tr><tr><td><code>password authentication failed for user &quot;verveops_app&quot;</code></td><td>Reused stale Postgres volume after changing <code>.env</code></td><td>Wipe local DB volume cleanly (<code>docker compose -f infra/docker-compose.yml down -v</code>) and restart so <code>init-roles.sh</code> re-runs.</td></tr><tr><td><code>relation &quot;tenants&quot; does not exist</code> in Docker <code>platform-api</code></td><td>Running old image without <code>/migrations</code> mount</td><td>Ensure you include <code>-f infra/docker-compose.e2e.yml</code> which mounts <code>../infra/migrations:/migrations:ro</code> and sets <code>SPRING_FLYWAY_LOCATIONS=filesystem:/migrations</code>.</td></tr><tr><td><code>Testcontainers: Could not find a valid Docker environment</code></td><td>WSL 2 integration disabled or Docker Desktop stopped</td><td>Start Docker Desktop → Settings → Resources → WSL Integration → enable <code>Ubuntu-24.04</code>. Inside WSL, confirm <code>docker ps</code> works.</td></tr><tr><td><code>ECONNREFUSED ::1:8080</code> from Node/Playwright</td><td>Windows/WSL resolved <code>localhost</code> to IPv6 <code>::1</code> while service listens on IPv4</td><td>Pass <code>http://127.0.0.1:8080</code> for backend scripts or disable conflicting IPv6 proxies.</td></tr><tr><td><code>HTTP 429</code> from Maven Central</td><td>Shared corporate NAT / rate limiting</td><td>Keep <code>~/.m2/repository</code> cached (avoid wiping it); push your PR branch and let GitHub Actions <code>Backend CI</code> run full <code>mvn -B verify</code>.</td></tr></tbody></table></div><hr /><h2 id="7-ide-setup-tips">7. IDE Setup Tips</h2><ul><li><strong>VS Code (with WSL 2):</strong> Run <code>code .</code> from inside Ubuntu WSL (<code>~/src/verveops</code>). Recommended extensions:</li><li><em>Extension Pack for Java</em> (set <code>java.jdt.ls.java.home</code> to JDK 25)</li><li><em>Spring Boot Extension Pack</em></li><li><em>ESLint / TypeScript</em> (workspace uses TypeScript <code>7.1.2</code>)</li><li><em>Playwright Test for VS Code</em></li><li><strong>IntelliJ IDEA:</strong> Open the WSL repo via <code>\\wsl$\Ubuntu-24.04\home\&lt;user&gt;\src\verveops\backend\pom.xml</code>, set Project SDK to <strong>JDK 25</strong>, enable <strong>annotation processing</strong>, and import <code>backend/checkstyle.xml</code>.</li></ul><hr /><h2 id="8-contributing-a-core-feature-pr-workflow">8. Contributing a Core Feature (PR Workflow)</h2><p>Direct pushes to <code>main</code> are blocked by our local <code>.git/hooks/pre-push</code> hook. Follow this workflow for every change:</p><ol><li><strong>Sync <code>main</code> &amp; branch:</strong> ``<code>bash git checkout main &amp;&amp; git pull --ff-only origin main git checkout -b feat/&lt;short-description&gt; </code>``</li><li><strong>Respect Core Architecture Invariants:</strong> - <strong>Multi-Tenant RLS:</strong> Every new DB table must include <code>tenant_id</code>, enable RLS, define <code>CREATE POLICY</code>, and be added via the next sequential Flyway file (<code>infra/migrations/V15__*.sql</code>). Never grant <code>BYPASSRLS</code> to <code>verveops_app</code>. - <strong>Policy Parity:</strong> Route reads/writes/MCP tools/exports through <code>PolicyEngine</code> (ABAC + FLS + SoD). - <strong>Audit Integrity:</strong> Record mutations through <code>AuditService</code> with deterministic <code>idempotency_key</code>. - <strong>Zero Secrets / Raw UUIDs in Metadata:</strong> Always use <code>logical_key</code> and <code>vault://</code> / <code>kms://</code> / <code>env:</code> secret references. - <strong>Temporal Determinism:</strong> Never perform I/O or wall-clock lookups inside <code>DynamicWorkflow</code> (execute inside Activities using <code>BusinessClock</code>).</li><li><strong>Add Tests:</strong> Unit tests + Testcontainers PostgreSQL 17 IT (including a negative Tenant A → Tenant B RLS test!) or Playwright spec for UI changes.</li><li><strong>Open a Pull Request:</strong> Push your branch, fill out <code>.github/pull_request_template.md</code>, and wait for all relevant checks to turn green: - <code>Backend CI</code> (<code>backend-verify</code> + <code>docker-smoke</code>) - <code>Frontend CI</code> (<code>pnpm install --frozen-lockfile</code>, <code>typecheck</code>, <code>build</code>) - <code>Playwright E2E</code> (<code>e2e-chromium</code>) - <code>Full-Stack E2E Smoke</code> (when touching Docker, migrations, Nginx, or <code>smoke-e2e.sh</code>) - <code>Supply Chain Security</code> (Trivy + CycloneDX SBOM)</li></ol><p><em>Next:</em> Build a real banking app with the <a href="bank-customer-onboarding-app.html">Bank Customer Onboarding Reference App</a> or explore the <a href="database-schema.html">Database Schema Reference (<code>V1</code>–<code>V14</code>)</a>.</p></article>
+      <div class="pager"><a href="developer-designer-guide.html"><div class="pager-label">← Previous</div><div class="pager-title">Developer &amp; Designer Guide</div></a><a class="next" href="bank-customer-onboarding-app.html"><div class="pager-label">Next →</div><div class="pager-title">Bank Onboarding App (Reference)</div></a></div>
+    </main>
+
+    <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a class="" href="#1-locked-toolchain-versions">1. Locked Toolchain Versions</a><a class="" href="#2-step-by-step-setup-option-a-wsl-2-recommended">2. Step-by-Step Setup (Option A — WSL 2 Recommended)</a><a class="toc-h3" href="#21-install-wsl-2-ubuntu-2404-docker-desktop-powershell-as-administrator">2.1 Install WSL 2, Ubuntu 24.04 &amp; Docker Desktop *(PowerShell as Administrator)*</a><a class="toc-h3" href="#22-install-java-25-maven-node-22-pnpm-git-tools-inside-ubuntu-wsl-2">2.2 Install Java 25, Maven, Node 22, pnpm &amp; Git Tools *(Inside Ubuntu WSL 2)*</a><a class="toc-h3" href="#23-clone-repo-configure-line-endings-install-pr-guard-hook">2.3 Clone Repo, Configure Line Endings &amp; Install PR Guard Hook</a><a class="" href="#3-native-windows-setup-option-b-powershell-without-wsl-2">3. Native Windows Setup (Option B — PowerShell Without WSL 2)</a><a class="" href="#4-booting-the-local-environment">4. Booting the Local Environment</a><a class="toc-h3" href="#41-mode-1-infrastructure-in-docker-fast-live-reload-locally-daily-development">4.1 Mode 1 — Infrastructure in Docker + Fast Live Reload Locally *(Daily Development)*</a><a class="toc-h3" href="#42-mode-2-full-containerized-stack-mirrors-ci-e2e-fullstackyml">4.2 Mode 2 — Full Containerized Stack (Mirrors CI e2e-fullstack.yml)</a><a class="toc-h3" href="#43-local-service-port-map">4.3 Local Service Port Map</a><a class="" href="#5-building-running-tests-locally">5. Building &amp; Running Tests Locally</a><a class="toc-h3" href="#backend-java-25-maven-12-module-reactor">Backend (Java 25 + Maven 12-Module Reactor)</a><a class="toc-h3" href="#frontend-node-22-pnpm-typescript-712-playwright">Frontend (Node 22 + pnpm + TypeScript 7.1.2 + Playwright)</a><a class="toc-h3" href="#load-test-k6">Load Test (k6)</a><a class="" href="#6-windows-specific-troubleshooting-cheat-sheet">6. Windows-Specific Troubleshooting Cheat Sheet</a><a class="" href="#7-ide-setup-tips">7. IDE Setup Tips</a><a class="" href="#8-contributing-a-core-feature-pr-workflow">8. Contributing a Core Feature (PR Workflow)</a></aside>
+  </div>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <input id="search-input" class="search-input" type="search" placeholder="Search architecture, metadata, archival, policies, roadmap..." />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+  
+</body>
+</html>
