@@ -1374,6 +1374,30 @@
     "snippet": "Branch Protection & CI/CD"
   },
   {
+    "title": "1. Completed Remediation Matrix",
+    "section": "Security & Hardening Audit",
+    "url": "security-and-hardening.html#1-completed-remediation-matrix",
+    "snippet": "Security & Hardening Audit"
+  },
+  {
+    "title": "2. Production Fail-Closed Configuration Reference (application-prod.yml)",
+    "section": "Security & Hardening Audit",
+    "url": "security-and-hardening.html#2-production-fail-closed-configuration-reference-application-prodyml",
+    "snippet": "All production deployments (spring.profiles.active=prod) now require the following runtime settings and fail c"
+  },
+  {
+    "title": "3. Verified CI Evidence (on main @ c5e8b9d)",
+    "section": "Security & Hardening Audit",
+    "url": "security-and-hardening.html#3-verified-ci-evidence-on-main-c5e8b9d",
+    "snippet": "Security & Hardening Audit"
+  },
+  {
+    "title": "4. Remaining External-Infrastructure Sign-Off Items",
+    "section": "Security & Hardening Audit",
+    "url": "security-and-hardening.html#4-remaining-external-infrastructure-sign-off-items",
+    "snippet": "Code-level findings from the audit are closed; full production sign-off still requires connecting and testing "
+  },
+  {
     "title": "1. Service Level Objectives (SLOs)",
     "section": "Operations Runbook",
     "url": "operations-runbook.html#1-service-level-objectives-slos",
