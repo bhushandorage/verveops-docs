@@ -6,6 +6,138 @@
     "snippet": "Overview, status, quick links, presentations, and locked tech stack."
   },
   {
+    "title": "Two Hats, One Studio",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#two-hats-one-studio",
+    "snippet": "You don't need to pick \"no-code\" or \"pro-code.\" VerveOps lets both teams collaborate on the exact same canonic"
+  },
+  {
+    "title": "Your 8-Step Journey at a Glance",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#your-8-step-journey-at-a-glance",
+    "snippet": "flowchart LR"
+  },
+  {
+    "title": "Step 1 \u2014 Create Your App & Model Data",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-1-create-your-app-model-data",
+    "snippet": "Open Studio (mfe-studio) \u2192 Apps tab \u2192 click New App, then switch to Data Modeler."
+  },
+  {
+    "title": "Step 2 \u2014 Design the Visual Process & AI Flow",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-2-design-the-visual-process-ai-flow",
+    "snippet": "Switch to Process & AI Flow in Studio. This is your drag-and-drop DAG canvas powered by @xyflow/react and exec"
+  },
+  {
+    "title": "How to Add Each Core Step Type",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#how-to-add-each-core-step-type",
+    "snippet": "- Drag TRIGGER onto the canvas and set id: \"intake\"."
+  },
+  {
+    "title": "Step 3 \u2014 Build Screens & Associate Them with Steps",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-3-build-screens-associate-them-with-steps",
+    "snippet": "A workflow step tells VerveOps who acts and when. A Screen tells VerveOps what they see. Switch to Screen Buil"
+  },
+  {
+    "title": "Build Once, Bind Per Step",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#build-once-bind-per-step",
+    "snippet": "1. Click New Screen \u2192 pick owning entity entity:loan_app."
+  },
+  {
+    "title": "Step 4 \u2014 Lock Down Access Control (Screens, Fields, Records & Steps)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-4-lock-down-access-control-screens-fields-records-steps",
+    "snippet": "In VerveOps, hiding a button in React is never considered security. Every REST call, dashboard query, CSV expo"
+  },
+  {
+    "title": "Configure the 4 Security Sub-Tabs",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#configure-the-4-security-sub-tabs",
+    "snippet": "1. App User Types (security/user-types.json):"
+  },
+  {
+    "title": "What Each Persona Sees on screen:checker_review",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#what-each-persona-sees-on-screencheckerreview",
+    "snippet": "Developer & Designer Guide"
+  },
+  {
+    "title": "Step 5 \u2014 Configure Alerts & Smart Archival",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-5-configure-alerts-smart-archival",
+    "snippet": "Both live cleanly in Studio\u2014no cron scripts or SMTP passwords in Git!"
+  },
+  {
+    "title": "Part A \u2014 Notifications (Notifications tab)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#part-a-notifications-notifications-tab",
+    "snippet": "1. Click New Rule \u2192 logicalKey: \"notif:checker_assigned\"."
+  },
+  {
+    "title": "Part B \u2014 Archival Policies (Archival Policies tab)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#part-b-archival-policies-archival-policies-tab",
+    "snippet": "Keep hot tables blazing fast while keeping 100% compliance history searchable in arch_ mirror tables (plus opt"
+  },
+  {
+    "title": "Step 6 \u2014 Design Role-Tailored Landing Dashboards",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-6-design-role-tailored-landing-dashboards",
+    "snippet": "Switch to Dashboards in Studio to build the home screen each user sees after logging in via Keycloak."
+  },
+  {
+    "title": "Step 7 \u2014 Bundle, Review & Publish (DEV \u2192 QA \u2192 UAT \u2192 PROD)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-7-bundle-review-publish-dev-qa-uat-prod",
+    "snippet": "Now switch from Studio (Publish PR) to Release & Governance (mfe-alm). VerveOps ships apps using GitOps (one G"
+  },
+  {
+    "title": "Step-by-Step Release Checklist",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-by-step-release-checklist",
+    "snippet": "1. Dry-Run Diff & Risk Score (mfe-alm \u2192 Dry-Run Diff & Risk):"
+  },
+  {
+    "title": "Step 8 \u2014 Developer Companion: Extending VerveOps with Code",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-8-developer-companion-extending-verveops-with-code",
+    "snippet": "When metadata alone isn't enough (custom calculations, bespoke enterprise protocols, or new AI tools), develop"
+  },
+  {
+    "title": "8.1 Run the Platform Locally",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#81-run-the-platform-locally",
+    "snippet": "Developer & Designer Guide"
+  },
+  {
+    "title": "8.2 Add a Custom AUTOMATIC Task Handler (worker-auto)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#82-add-a-custom-automatic-task-handler-worker-auto",
+    "snippet": "Open backend/worker-auto/src/main/java/com/verveops/worker/auto/AutoTaskActivitiesImpl.java and register a new"
+  },
+  {
+    "title": "8.3 Expose a Safe MCP Tool to AI Agents (worker-agentic)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#83-expose-a-safe-mcp-tool-to-ai-agents-worker-agentic",
+    "snippet": "Register tools inside McpToolGateway (backend/worker-agentic/):"
+  },
+  {
+    "title": "8.4 Quick Troubleshooting Cheat Sheet",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#84-quick-troubleshooting-cheat-sheet",
+    "snippet": "Developer & Designer Guide"
+  },
+  {
+    "title": "Pre-Launch Checklist (Copy & Tick Off!)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#pre-launch-checklist-copy-tick-off",
+    "snippet": "- [ ] Every entity, field, process, screen, role, and rule uses clean logical_key names (zero raw UUIDs)."
+  },
+  {
     "title": "1. High-Level Platform Architecture",
     "section": "Architecture Blueprint (v5)",
     "url": "architecture-blueprint.html#1-high-level-platform-architecture",
