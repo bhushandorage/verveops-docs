@@ -828,9 +828,9 @@
     "snippet": "Goal: Lock down enterprise authentication, authoritative DB-RBAC, cryptographic key durability, dual control, "
   },
   {
-    "title": "Phase 8 \u2014 Static Data, Calendars, SLA/Escalations, Scheduler & Live MFEs (P1 \u00b7 Weeks 5\u20137)",
+    "title": "Phase 8 \u2014 Static Data, Calendars, SLA/Escalations, Scheduler & Live MFEs (P1 \u00b7 Weeks 5\u20137) \u2014 \u2705 Completed (Backend CI 52457773136, **55/55 tests** + docker-smoke; Frontend CI 52457773101)",
     "section": "Industrialization Master Plan (Phases 6\u201311)",
-    "url": "industrialization-plan.html#phase-8-static-data-calendars-slaescalations-scheduler-live-mfes-p1-weeks-57",
+    "url": "industrialization-plan.html#phase-8-static-data-calendars-slaescalations-scheduler-live-mfes-p1-weeks-57-completed-backend-ci-52457773136-5555-tests-docker-smoke-frontend-ci-52457773101",
     "snippet": "Goal: Complete the enterprise business core and connect all frontend portals to live authenticated APIs \u2014 unlo"
   },
   {
