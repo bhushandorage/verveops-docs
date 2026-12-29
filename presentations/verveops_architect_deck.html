@@ -6,11 +6,93 @@
   <title>VerveOps — Reference Architecture &amp; Technical Blueprint</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    :root {
+      --background: #f8f9fa;
+      --content: #f1f3f4;
+      --card: #ffffff;
+      --border: #dadce0;
+      --foreground: #202124;
+      --muted-foreground: #5f6368;
+      --code-foreground: #1967d2;
+      --primary: #1a73e8;
+      --primary-foreground: #ffffff;
+      --accent: #e8f0fe;
+      --success: #1e8e3e;
+      --warning: #b06000;
+      --error: #d93025;
+      --chart-1: #1a73e8;
+      --chart-2: #1e8e3e;
+      --chart-3: #e37400;
+      --chart-4: #9334e6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #131314;
+        --content: #1e1f20;
+        --card: #202124;
+        --border: #3c4043;
+        --foreground: #e8eaed;
+        --muted-foreground: #9aa0a6;
+        --code-foreground: #8ab4f8;
+        --primary: #8ab4f8;
+        --primary-foreground: #041e49;
+        --accent: #004a77;
+        --success: #81c995;
+        --warning: #fdd663;
+        --error: #f28b82;
+        --chart-1: #8ab4f8;
+        --chart-2: #81c995;
+        --chart-3: #fdd663;
+        --chart-4: #c58af9;
+      }
+    }
+    html[data-theme="light"] {
+      --background: #f8f9fa;
+      --content: #f1f3f4;
+      --card: #ffffff;
+      --border: #dadce0;
+      --foreground: #202124;
+      --muted-foreground: #5f6368;
+      --code-foreground: #1967d2;
+      --primary: #1a73e8;
+      --primary-foreground: #ffffff;
+      --accent: #e8f0fe;
+      --success: #1e8e3e;
+      --warning: #b06000;
+      --error: #d93025;
+      --chart-1: #1a73e8;
+      --chart-2: #1e8e3e;
+      --chart-3: #e37400;
+      --chart-4: #9334e6;
+    }
+    html[data-theme="dark"] {
+      --background: #131314;
+      --content: #1e1f20;
+      --card: #202124;
+      --border: #3c4043;
+      --foreground: #e8eaed;
+      --muted-foreground: #9aa0a6;
+      --code-foreground: #8ab4f8;
+      --primary: #8ab4f8;
+      --primary-foreground: #041e49;
+      --accent: #004a77;
+      --success: #81c995;
+      --warning: #fdd663;
+      --error: #f28b82;
+      --chart-1: #8ab4f8;
+      --chart-2: #81c995;
+      --chart-3: #fdd663;
+      --chart-4: #c58af9;
+    }
     html, body {
       height: 100%;
       margin: 0;
       padding: 0;
       overflow: hidden;
+      font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .slide svg text {
+      font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     .deck-shell {
       display: flex;
