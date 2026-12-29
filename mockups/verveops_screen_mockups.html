@@ -132,7 +132,7 @@
 
   <div class="flex min-h-[calc(100vh-3.5rem)] relative">
     <aside id="sidebar" class="fixed lg:sticky top-14 z-20 h-[calc(100vh-3.5rem)] w-72 shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] overflow-y-auto p-3 space-y-3 -translate-x-full lg:translate-x-0 transition-transform duration-150">
-      <input id="screen-search" type="search" placeholder="Filter 19 screens (AI, FLS, archival...)" class="field-input" />
+      <input id="screen-search" type="search" placeholder="Filter 23 screens (tour, AI, FLS, admin...)" class="field-input" />
       <div id="nav-groups" class="space-y-4"></div>
     </aside>
 
@@ -150,42 +150,100 @@
           <p id="meta-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+          <button id="open-tour-btn" type="button" class="btn-sec px-2.5 py-1">📸 Build Tour (19)</button>
           <span id="live-audit-chip" class="text-xs font-mono px-2.5 py-1 rounded-full badge-mut"></span>
         </div>
       </div>
 
+      <div id="build-guide-panel"></div>
       <div id="screen-stage" class="min-w-0"></div>
     </main>
+  </div>
+
+  <div id="shot-lightbox" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="max-w-6xl w-full rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)]">
+        <div class="min-w-0">
+          <div id="lb-title" class="text-sm font-bold truncate"></div>
+          <div id="lb-caption" class="text-xs text-[var(--muted-foreground)] truncate"></div>
+        </div>
+        <button id="lb-close" type="button" class="btn-sec px-3 py-1">Close</button>
+      </div>
+      <div class="p-3 bg-[var(--background)] max-h-[82vh] overflow-auto flex items-center justify-center">
+        <img id="lb-img" src="" alt="" class="max-w-full rounded-lg border border-[var(--border)]" />
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--primary)] text-xs font-medium text-[var(--foreground)] shadow-lg max-w-sm"></div>
 
   <script>
     const SCREENS = [
-      { id: 'login', mfe: 'shell', group: 'Host Shell', num: 1, title: 'Login & Tenant Switcher', route: '/login', desc: 'Keycloak OIDC + PKCE sign-in, tenant selector, environment picker, and role-aware bootstrap.' },
-      { id: 'studio-apps', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 2, title: 'Studio Apps Catalog', route: '/studio/apps', desc: 'Create apps, filter published vs draft releases, and jump directly into Studio designers.' },
-      { id: 'data-modeler', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 3, title: 'Data Modeler', route: '/studio/apps/loan/data', desc: 'Switch entities, add/remove fields, toggle Required/Indexed/PII flags, and edit terminal states.' },
-      { id: 'process-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 4, title: 'Visual Process & AI Flow Builder', route: '/studio/apps/loan/process', desc: 'Edit node properties, SLA timers, AI HITL modes, token/cost budgets, and validate the DAG.' },
-      { id: 'screen-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 5, title: 'Screen / Form Builder', route: '/studio/apps/loan/screens', desc: 'Add palette components, edit bindings & visibility expressions, reorder, or remove blocks.' },
-      { id: 'access-matrix', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 6, title: 'Access & User Types Matrix', route: '/studio/apps/loan/security', desc: 'Cycle Field FLS permissions (synced live to Case 360°), edit ABAC scopes, and toggle SoD mode.' },
-      { id: 'notification-rules', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 7, title: 'Notification Rules Designer', route: '/studio/apps/loan/notifications', desc: 'Edit Email & MS Teams Adaptive Card templates with real-time PII-masked variable preview.' },
-      { id: 'archival-policies', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 8, title: 'Archival Policies Designer', route: '/studio/apps/loan/archival', desc: 'Tune terminal states, retention days, child arch_* scopes, and run live archival dry-run sweeps.' },
-      { id: 'dashboard-designer', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 9, title: 'Landing Dashboard Designer', route: '/studio/apps/loan/dashboards', desc: 'Customize widgets per App User Type — reflected directly on Workspace Home.' },
-      { id: 'publish-pr', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 10, title: 'Publish Draft & Open GitHub PR', route: '/studio/apps/loan/publish', desc: 'Run live validation across your Studio edits and open a tracked Release PR in ALM.' },
-      { id: 'workspace-home', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 11, title: 'Role-Based Landing Dashboard', route: '/workspace/home', desc: 'Live KPIs derived from prototype cases, priority queue, and role-customized dashboard widgets.' },
-      { id: 'inbox', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 12, title: 'Queue & Inbox Workbench', route: '/workspace/inbox', desc: 'Create cases, search/filter queues, claim/release tasks, and open hot or archived cases.' },
-      { id: 'case-360', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 13, title: 'Dynamic Case 360° View', route: '/workspace/cases/:id', desc: 'Edit FLS-enforced fields, resolve AI proposals, post comments, toggle Legal Hold, test SoD & close.' },
-      { id: 'archived-case', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 14, title: 'Archived Case (Read-Only)', route: '/workspace/archived/:id', desc: 'Inspect immutable arch_* records via original_release_id and restore back to active tables.' },
-      { id: 'audit-explorer', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 15, title: 'Tenant Audit Explorer', route: '/workspace/audit', desc: 'Live event stream recorded from your actions, category filters, JSON drawer & CSV/JSON download.' },
-      { id: 'alm-repos', mfe: 'mfe-alm', group: 'ALM & Governance', num: 16, title: 'GitOps Repos & Release PRs', route: '/alm/repos', desc: 'Track tenant GitOps repo sync, open PRs (incl. ones you publish), and package signed .wfp.zip.' },
-      { id: 'alm-diff', mfe: 'mfe-alm', group: 'ALM & Governance', num: 17, title: 'Dry-Run Diff & Risk Viewer', route: '/alm/diff', desc: 'Live structural diff computed from your Data Modeler, FLS Matrix & Archival Policy changes.' },
-      { id: 'alm-bindings', mfe: 'mfe-alm', group: 'ALM & Governance', num: 18, title: 'Environment Bindings Editor', route: '/alm/bindings', desc: 'Edit and add DEV/QA/UAT/PROD logical alias bindings (zero raw secrets stored).' },
-      { id: 'alm-changes', mfe: 'mfe-alm', group: 'ALM & Governance', num: 19, title: 'ServiceNow CHG & Rollback Tracker', route: '/alm/changes', desc: 'Create & CAB-approve CHGs, simulate smoke-test failure auto-rollback, and one-click rollback.' }
+      { id: 'build-tour', mfe: 'guide', group: 'App-Building Guide', num: 1, title: 'Live App-Building Tour (19 Shots)', route: '/guide/build-tour', desc: 'Step-by-step visual walkthrough captured from the real running VerveOps MFEs — click any screenshot to zoom.' },
+      { id: 'login', mfe: 'shell', group: 'Host Shell', num: 2, title: 'Login & Tenant Switcher', route: '/login', desc: 'Keycloak OIDC + PKCE sign-in, tenant selector, environment picker, and role-aware bootstrap.' },
+      { id: 'studio-apps', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 3, title: 'Studio Apps Catalog', route: '/studio/apps', desc: 'Create apps, filter published vs draft releases, and jump directly into Studio designers.' },
+      { id: 'prompt-to-app', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 4, title: 'Prompt-to-App AI Draft Builder', route: '/studio/prompt-to-app', desc: 'Generate validated DRAFT-only metadata JSON with PII masking, SoD, terminal archival & alias keys enforced.' },
+      { id: 'data-modeler', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 5, title: 'Data Modeler', route: '/studio/apps/loan/data', desc: 'Switch entities, add/remove fields, toggle Required/Indexed/PII flags, and edit terminal states.' },
+      { id: 'process-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 6, title: 'Visual Process & AI Flow Builder', route: '/studio/apps/loan/process', desc: 'Edit node properties, SLA timers, AI HITL modes, token/cost budgets, and validate the DAG.' },
+      { id: 'screen-builder', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 7, title: 'Screen / Form Builder', route: '/studio/apps/loan/screens', desc: 'Add palette components, edit bindings & visibility expressions, reorder, or remove blocks.' },
+      { id: 'access-matrix', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 8, title: 'Access & User Types Matrix', route: '/studio/apps/loan/security', desc: 'Cycle Field FLS permissions (synced live to Case 360°), edit ABAC scopes, and toggle SoD mode.' },
+      { id: 'notification-rules', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 9, title: 'Notification Rules Designer', route: '/studio/apps/loan/notifications', desc: 'Edit Email & MS Teams Adaptive Card templates with real-time PII-masked variable preview.' },
+      { id: 'archival-policies', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 10, title: 'Archival Policies Designer', route: '/studio/apps/loan/archival', desc: 'Tune terminal states, retention days, child arch_* scopes, and run live archival dry-run sweeps.' },
+      { id: 'dashboard-designer', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 11, title: 'Landing Dashboard Designer', route: '/studio/apps/loan/dashboards', desc: 'Customize widgets per App User Type — reflected directly on Workspace Home.' },
+      { id: 'publish-pr', mfe: 'mfe-studio', group: 'Studio (Designers & Admins)', num: 12, title: 'Publish Draft & Open GitHub PR', route: '/studio/apps/loan/publish', desc: 'Run live validation across your Studio edits and open a tracked Release PR in ALM.' },
+      { id: 'workspace-home', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 13, title: 'Role-Based Landing Dashboard', route: '/workspace/home', desc: 'Live KPIs derived from prototype cases, priority queue, and role-customized dashboard widgets.' },
+      { id: 'inbox', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 14, title: 'Queue & Inbox Workbench', route: '/workspace/inbox', desc: 'Create cases, search/filter queues, claim/release tasks, and open hot or archived cases.' },
+      { id: 'case-360', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 15, title: 'Dynamic Case 360° View', route: '/workspace/cases/:id', desc: 'Edit FLS-enforced fields, resolve AI proposals, post comments, toggle Legal Hold, test SoD & close.' },
+      { id: 'ai-assistant', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 16, title: 'Verve AI Assistant (Cmd+K)', route: '/workspace/assistant', desc: 'Natural-language case search & governed actions with SQL-injection guardrails and Confirmation Cards.' },
+      { id: 'archived-case', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 17, title: 'Archived Case (Read-Only)', route: '/workspace/archived/:id', desc: 'Inspect immutable arch_* records via original_release_id and restore back to active tables.' },
+      { id: 'audit-explorer', mfe: 'mfe-workspace', group: 'Workspace (End Users)', num: 18, title: 'Tenant Audit Explorer', route: '/workspace/audit', desc: 'Live event stream recorded from your actions, category filters, JSON drawer & CSV/JSON download.' },
+      { id: 'alm-repos', mfe: 'mfe-alm', group: 'ALM & Governance', num: 19, title: 'GitOps Repos & Release PRs', route: '/alm/repos', desc: 'Track tenant GitOps repo sync, open PRs (incl. ones you publish), and package signed .wfp.zip.' },
+      { id: 'alm-diff', mfe: 'mfe-alm', group: 'ALM & Governance', num: 20, title: 'Dry-Run Diff & Risk Viewer', route: '/alm/diff', desc: 'Live structural diff computed from your Data Modeler, FLS Matrix & Archival Policy changes.' },
+      { id: 'alm-bindings', mfe: 'mfe-alm', group: 'ALM & Governance', num: 21, title: 'Environment Bindings Editor', route: '/alm/bindings', desc: 'Edit and add DEV/QA/UAT/PROD logical alias bindings (zero raw secrets stored).' },
+      { id: 'alm-changes', mfe: 'mfe-alm', group: 'ALM & Governance', num: 22, title: 'ServiceNow CHG & Rollback Tracker', route: '/alm/changes', desc: 'Create & CAB-approve CHGs, simulate smoke-test failure auto-rollback, and one-click rollback.' },
+      { id: 'admin-console', mfe: 'mfe-admin', group: 'Admin Console (mfe-admin)', num: 23, title: 'Admin Console (4-Eye, DLQ & FinOps)', route: '/admin', desc: 'Shared 4-Eye / 6-Eye approval queue, Integrations & DLQ replay, Tenant Lifecycle & Analytics/FinOps.' }
     ];
+
+    const LIVE_SCREENSHOTS = [
+      { id: 's01', step: '0', group: 'Shell', screenId: 'login', img: '../images/screenshots/01-shell-login.png', title: 'Sign In & Select Tenant / Environment', steps: ['Open http://localhost:5173 (shell host).', 'Choose Organization/Tenant and target Environment (DEV/QA/UAT/PROD).', 'Click Open Studio (or Enter Workspace / Open ALM / Open Admin).'] },
+      { id: 's02', step: '1A', group: 'Studio', screenId: 'studio-apps', img: '../images/screenshots/02-studio-apps.png', title: 'Create App Manually (Apps Tab)', steps: ['Open Studio → Apps tab.', 'Enter display name (e.g. Expense Reimbursement).', 'Click + Create App to mint app:<slug> at v0.1.0 DRAFT.'] },
+      { id: 's03', step: '1B', group: 'Studio', screenId: 'prompt-to-app', img: '../images/screenshots/03-studio-prompt-to-app.png', title: 'Fast-Start with Prompt-to-App AI', steps: ['Open Studio → Prompt-to-App AI tab.', 'Enter slug sme_loan_origination and describe entities, AI, SoD & archival.', 'Click Generate Validated Draft to inspect DRAFT-only JSON (alias keys, PII masking, 90d archival).'] },
+      { id: 's04', step: '1C', group: 'Studio', screenId: 'data-modeler', img: '../images/screenshots/04-studio-data-modeler.png', title: 'Model Entity Fields (Data Modeler)', steps: ['Open Data Modeler for entity:loan_app (JSONB_RLS).', 'Type gst_number and click + Add Field.', 'Mark lookup fields Indexed and sensitive fields PII Masked.'] },
+      { id: 's05', step: '2', group: 'Studio', screenId: 'process-builder', img: '../images/screenshots/05-studio-process-flow.png', title: 'Design Process & AI Flow (@xyflow/react)', steps: ['Inspect the Temporal DAG (TRIGGER → AUTO → AGENTIC → MAKER → CHECKER → END).', 'Click the ai node to open Node Inspector (agentic-tq).', 'Pick CONFIDENCE_GATED and tune Confidence Threshold to 85%.'] },
+      { id: 's06', step: '3', group: 'Studio', screenId: 'screen-builder', img: '../images/screenshots/06-studio-screen-builder.png', title: 'Build Screens & Conditional Visibility', steps: ['Inspect screen:checker_review with requested_amount, masked PAN & AI Proposal Card.', 'Verify conditional visibility (business_sector visible when amount > 50000).', 'Bind screenKey to each HUMAN / TRIGGER node.'] },
+      { id: 's07', step: '4', group: 'Studio', screenId: 'access-matrix', img: '../images/screenshots/07-studio-access-fls.png', title: 'Configure FLS Access Matrix', steps: ['Open Access & FLS tab.', 'Click any cell to cycle HIDDEN → MASKED → READ_ONLY → EDITABLE.', 'Confirm tax_pan_number is MASKED for Maker/Auditor and internal_risk_note is HIDDEN for Requestor.'] },
+      { id: 's08', step: '5A', group: 'Studio', screenId: 'notification-rules', img: '../images/screenshots/08-studio-notifications.png', title: 'Configure Masked Email & MS Teams Alerts', steps: ['Toggle between Email (Mailpit) and MS Teams Card.', 'Edit template text with {{tax_pan_number}} placeholder.', 'Keep "Mask PII before external delivery" checked and inspect live preview.'] },
+      { id: 's09', step: '5B', group: 'Studio', screenId: 'archival-policies', img: '../images/screenshots/09-studio-archival.png', title: 'Configure Smart arch_* Archival', steps: ['Select terminal states only (APPROVED, REJECTED, CLOSED).', 'Set retention slider to 90 days closed.', 'Keep all child scopes checked under 5 Safety Preconditions Active.'] },
+      { id: 's10', step: '6', group: 'Studio', screenId: 'dashboard-designer', img: '../images/screenshots/10-studio-dashboards.png', title: 'Design Role-Tailored Dashboards', steps: ['Review KPI · Pending Approvals, KPI · SLA Breaches, Bar · Queue Volume, Card · AI Review Queue.', 'Bind widgets to role:checker dashboard (ABAC/RLS enforced server-side).'] },
+      { id: 's11', step: '7A', group: 'Studio', screenId: 'publish-pr', img: '../images/screenshots/11-studio-publish-pr.png', title: 'Pre-Flight & Open Release PR', steps: ['Confirm both checks show PASS (zero UUIDs/secrets & terminal archival states).', 'Click Commit & Open GitHub PR → opens Release PR #143.', 'Click View in mfe-alm → to promote.'] },
+      { id: 's12', step: '7B', group: 'ALM', screenId: 'alm-repos', img: '../images/screenshots/12-alm-gitops-prs.png', title: 'GitOps Repos & Signed Bundles', steps: ['Verify tenant repo github.com/tenant-acme/verveops-apps.', 'Confirm Ed25519 signature badge on the .wfp.zip bundle.'] },
+      { id: 's13', step: '7C', group: 'ALM', screenId: 'alm-bindings', img: '../images/screenshots/13-alm-env-bindings.png', title: 'Map Environment Aliases (env_bindings)', steps: ['Verify DEV / QA / UAT / PROD logical aliases (conn:, llm:, mcp:, email:, teams:).', 'Confirm zero plaintext secrets are committed.'] },
+      { id: 's14', step: '7D', group: 'ALM', screenId: 'alm-changes', img: '../images/screenshots/14-alm-snow-chg.png', title: 'ServiceNow CHG Gate & Rollback', steps: ['Check DEV/QA/UAT (v1.2.0) vs PROD (v1.1.0 CHG gated).', 'Click Approve CAB for CHG0010042, then Promote to PROD.', 'Use Rollback in Deployment History anytime.'] },
+      { id: 's15', step: '8A', group: 'Workspace', screenId: 'case-360', img: '../images/screenshots/15-workspace-case360.png', title: 'Case 360° & AI Proposal HITL', steps: ['Verify READ_ONLY Requested Amount, MASKED Tax PAN (XXXX-234F), and EDITABLE Risk Note.', 'Accept/Override/Reject the 92% confidence AI Proposal Card.', 'Test Enable Legal Hold or Approve & Close.'] },
+      { id: 's16', step: '8B', group: 'Workspace', screenId: 'ai-assistant', img: '../images/screenshots/16-workspace-ai-assistant.png', title: 'Verve AI Assistant Confirmation Card', steps: ['Click Open Assistant (Cmd+K).', 'Test SQL guard (SELECT * FROM cases → blocked).', 'Ask "Approve CASE-9A41" → verify mandatory Confirmation Card before mutation.'] },
+      { id: 's17', step: '9A', group: 'Admin', screenId: 'admin-console', img: '../images/screenshots/17-admin-approvals.png', title: 'Admin 4-Eye / 6-Eye Approval Queue', steps: ['Open Admin Console (mfe-admin) → 4-Eye Approvals.', 'Review FX_RATE_UPDATE (4-Eye) & ROLE_GRANT (6-Eye).', 'Approver != requester is enforced server-side.'] },
+      { id: 's18', step: '9B', group: 'Admin', screenId: 'admin-console', img: '../images/screenshots/18-admin-integrations.png', title: 'Integrations & DLQ Replay', steps: ['Switch to Integrations & DLQ tab.', 'Inspect conn:core_cbs_webhook status & circuit breaker state.', 'Replay poisoned messages safely from integration_dlq.'] },
+      { id: 's19', step: '9C', group: 'Admin', screenId: 'admin-console', img: '../images/screenshots/19-admin-analytics.png', title: 'Analytics & FinOps (Privacy-Safe)', steps: ['Switch to Analytics & FinOps tab.', 'Review DAU (Cohort ≥ 5 unsuppressed), FinOps metering & whale-tenant alerts.'] }
+    ];
+
+    const GUIDE_FOR_SCREEN = Object.fromEntries(LIVE_SCREENSHOTS.map(s => [s.screenId, s]));
 
     function initialState() {
       return {
         screenId: 'process-builder',
+        tourFilter: 'All',
+        promptSlug: 'sme_loan_origination',
+        promptText: 'Build an SME loan origination workflow with AI risk scoring, Maker-Checker 4-eye approval, masked PAN, and 90-day archival.',
+        promptDraft: null,
+        assistantQuery: 'Approve CASE-9A41',
+        assistantState: null,
+        adminTab: 'approvals',
+        dlqReplayed: false,
+        adminApprovals: [
+          { id: 'apr-101', actionType: 'FX_RATE_UPDATE', targetKey: 'USD/INR MID 2026-12-29', requestedBy: 'treasury.ops', requiredApprovers: 1, status: 'PENDING_APPROVAL' },
+          { id: 'apr-102', actionType: 'ROLE_GRANT', targetKey: 'alice -> role:checker (Mumbai)', requestedBy: 'sec.admin', requiredApprovers: 2, status: 'PENDING_APPROVAL' },
+          { id: 'apr-103', actionType: 'HOLIDAY_UPDATE', targetKey: 'calendar:india_mumbai_bank', requestedBy: 'hr.ops', requiredApprovers: 1, status: 'APPROVED' }
+        ],
         tenant: 'Acme FinServ (tenant:acme-in)',
         persona: 'maker',
         envTab: 'UAT',
@@ -495,6 +553,36 @@
       document.getElementById('persona-select').value = state.persona;
       document.getElementById('env-pill').textContent = state.envTab;
       renderNav(document.getElementById('screen-search').value);
+      const guideEl = document.getElementById('build-guide-panel');
+      const guide = screen.id !== 'build-tour' ? GUIDE_FOR_SCREEN[screen.id] : null;
+      if (guideEl) {
+        guideEl.innerHTML = guide ? `
+          <details class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+            <summary class="cursor-pointer list-none px-4 py-2.5 flex items-center justify-between gap-2 text-xs hover:bg-[var(--primary-container)]/30">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-full font-mono font-semibold badge-pri">Step ${esc(guide.step)}</span>
+                <span class="font-semibold truncate">Actual App Screenshot &amp; Walkthrough: ${esc(guide.title)}</span>
+              </div>
+              <span class="text-[var(--primary)] font-semibold shrink-0">Expand ▾</span>
+            </summary>
+            <div class="p-4 border-t border-[var(--border)] grid md:grid-cols-12 gap-4 items-start bg-[var(--content)]">
+              <div class="md:col-span-7">
+                <img src="${esc(guide.img)}" alt="${esc(guide.title)}" data-lightbox-img="${esc(guide.img)}" data-lightbox-title="Step ${esc(guide.step)} · ${esc(guide.title)}" data-lightbox-cap="${esc(guide.steps.join(' → '))}" class="w-full rounded-xl border border-[var(--border)] cursor-zoom-in shadow-sm" />
+                <div class="text-[11px] text-[var(--muted-foreground)] mt-1.5">Click screenshot to zoom fullscreen · Captured from live built VerveOps MFE</div>
+              </div>
+              <div class="md:col-span-5 space-y-2.5 text-xs">
+                <div class="font-bold text-sm">How to do this in the real app</div>
+                <ol class="list-decimal list-inside space-y-1.5 text-[var(--foreground)]">
+                  ${guide.steps.map(st => `<li>${esc(st)}</li>`).join('')}
+                </ol>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button type="button" data-goto="build-tour" class="btn-sec py-1">View all 19 screenshots</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        ` : '';
+      }
       document.getElementById('screen-stage').innerHTML = (RENDERERS[screen.id] || (() => ''))();
       wireStage();
     }
@@ -1277,12 +1365,244 @@
             </div>
           </div>
         `;
+      },
+
+      // Live App-Building Tour (19 real MFE screenshots)
+      'build-tour': () => {
+        const groups = ['All', 'Shell', 'Studio', 'ALM', 'Workspace', 'Admin'];
+        const list = state.tourFilter === 'All' ? LIVE_SCREENSHOTS : LIVE_SCREENSHOTS.filter(s => s.group === state.tourFilter);
+        return `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                ${groups.map(g => `<button type="button" data-tour-filter="${g}" class="${state.tourFilter === g ? 'btn-pri' : 'btn-sec'} py-1 px-3">${g}</button>`).join('')}
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] font-mono">${list.length} / ${LIVE_SCREENSHOTS.length} live screenshots · Click any image to zoom</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${list.map(s => `
+                <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col">
+                  <div class="bg-[var(--content)] border-b border-[var(--border)] p-2">
+                    <img src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy" data-lightbox-img="${esc(s.img)}" data-lightbox-title="Step ${esc(s.step)} · ${esc(s.title)}" data-lightbox-cap="${esc(s.steps.join(' → '))}" class="w-full rounded-lg border border-[var(--border)] cursor-zoom-in" />
+                  </div>
+                  <div class="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="px-2 py-0.5 rounded-full font-mono font-semibold badge-pri shrink-0">Step ${esc(s.step)}</span>
+                          <span class="font-bold text-sm truncate">${esc(s.title)}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded badge-mut font-mono shrink-0">${esc(s.group)}</span>
+                      </div>
+                      <ol class="list-decimal list-inside space-y-1 text-[var(--muted-foreground)]">
+                        ${s.steps.map(st => `<li>${esc(st)}</li>`).join('')}
+                      </ol>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                      <button type="button" data-goto="${esc(s.screenId)}" class="btn-sec py-1">Try Interactive Mockup →</button>
+                      <button type="button" data-lightbox-img="${esc(s.img)}" data-lightbox-title="Step ${esc(s.step)} · ${esc(s.title)}" data-lightbox-cap="${esc(s.steps.join(' → '))}" class="text-[var(--primary)] font-semibold">Zoom ↗</button>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      // Prompt-to-App AI Draft Builder
+      'prompt-to-app': () => `
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Prompt-to-App Draft Builder</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Generates validated <span class="font-mono">DRAFT</span>-only metadata via <span class="font-mono">POST /api/v1/ai/prompt-to-app</span> (PII masking, SoD &amp; archival enforced).</p>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full badge-warn">DRAFT Sandbox Only</span>
+          </div>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold text-[var(--muted-foreground)]">App Slug</span>
+            <input id="p2a-slug" class="field-input font-mono" value="${esc(state.promptSlug)}" placeholder="e.g. vendor_kyc_v2" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="font-semibold text-[var(--muted-foreground)]">Describe Your Workflow</span>
+            <textarea id="p2a-text" rows="3" class="field-input">${esc(state.promptText)}</textarea>
+          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="p2a-gen-btn" type="button" class="btn-pri">Generate Validated Draft</button>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-full badge-ok">Zero Raw UUIDs / Secrets</span>
+          </div>
+          ${state.promptDraft ? `<pre class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono overflow-x-auto">${esc(state.promptDraft)}</pre>` : ''}
+        </div>
+      `,
+
+      // Verve AI Assistant (Cmd+K)
+      'ai-assistant': () => {
+        const res = state.assistantState;
+        return `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">Verve AI Assistant (Natural-Language Search &amp; Actions)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Try <span class="font-mono">SELECT * FROM cases</span> (blocked!) or <span class="font-mono">Approve CASE-9A41</span> (triggers mandatory Confirmation Card).</p>
+              </div>
+              <span class="text-xs font-mono px-2.5 py-1 rounded-full badge-pri">SQL Guard + Dual-Attribution</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="ai-q-input" class="field-input" value="${esc(state.assistantQuery)}" placeholder="Find open SME loan cases or Approve CASE-9A41" />
+              <button id="ai-q-btn" type="button" class="btn-pri shrink-0">Ask Verve</button>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" data-ai-preset="SELECT * FROM cases" class="btn-sec py-1">Test SQL Guardrail</button>
+              <button type="button" data-ai-preset="Approve CASE-9A41" class="btn-sec py-1">Try Approval Action</button>
+            </div>
+            ${res && res.kind === 'blocked' ? `
+              <div class="p-3 rounded-xl badge-err text-xs font-mono">${esc(res.msg)}</div>
+            ` : ''}
+            ${res && res.kind === 'confirm' ? `
+              <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--primary)] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                  <div class="font-bold">Mandatory Confirmation Card</div>
+                  <div class="text-[var(--muted-foreground)]">${esc(res.msg)}</div>
+                </div>
+                <div class="flex gap-2">
+                  <button id="ai-cancel-btn" type="button" class="btn-sec py-1">Cancel</button>
+                  <button id="ai-confirm-btn" type="button" class="btn-pri py-1">Confirm Action</button>
+                </div>
+              </div>
+            ` : ''}
+            ${res && res.kind === 'done' ? `
+              <div class="p-3 rounded-xl badge-ok text-xs font-mono">${esc(res.msg)}</div>
+            ` : ''}
+          </div>
+        `;
+      },
+
+      // Admin Console (mfe-admin)
+      'admin-console': () => {
+        const tabs = [
+          { id: 'approvals', label: '4-Eye Approvals' },
+          { id: 'integrations', label: 'Integrations & DLQ' },
+          { id: 'analytics', label: 'Analytics & FinOps' }
+        ];
+        return `
+          <div class="space-y-4">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Pending 4-Eye</div><div class="text-2xl font-bold mt-1">${state.adminApprovals.filter(a => a.status === 'PENDING_APPROVAL').length}</div><span class="badge-warn px-2 py-0.5 rounded-full font-mono">Zero self-approve</span></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Active Connectors</div><div class="text-2xl font-bold mt-1">3</div><span class="badge-pri px-2 py-0.5 rounded-full font-mono">HMAC + CB Guard</span></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Daily Active Users</div><div class="text-2xl font-bold mt-1">142</div><span class="badge-ok px-2 py-0.5 rounded-full font-mono">Cohort ≥ 5</span></div>
+              <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4"><div class="text-[var(--muted-foreground)]">Holiday Calendar</div><div class="text-2xl font-bold mt-1">Asia/Kolkata</div><span class="badge-mut px-2 py-0.5 rounded-full font-mono">2nd/4th Sat Closed</span></div>
+            </div>
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="flex border-b border-[var(--border)] px-3">
+                ${tabs.map(t => `<button type="button" data-admin-tab="${t.id}" class="tab-btn px-4 py-2.5 text-xs ${state.adminTab === t.id ? 'active' : 'text-[var(--muted-foreground)]'}">${t.label}</button>`).join('')}
+              </div>
+              <div class="p-4 space-y-3 text-xs">
+                ${state.adminTab === 'approvals' ? `
+                  <div class="font-bold text-sm">Shared 4-Eye / 6-Eye Approval Queue</div>
+                  ${state.adminApprovals.map(a => `
+                    <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-2 font-semibold"><span class="font-mono">${esc(a.actionType)}</span><span class="badge-warn px-2 py-0.5 rounded-full">${a.requiredApprovers === 2 ? '6-Eye' : '4-Eye'}</span><span class="${a.status === 'APPROVED' ? 'badge-ok' : 'badge-mut'} px-2 py-0.5 rounded-full">${esc(a.status)}</span></div>
+                        <div class="text-[var(--muted-foreground)] mt-0.5">${esc(a.targetKey)} · requested by <span class="font-mono">${esc(a.requestedBy)}</span></div>
+                      </div>
+                      ${a.status === 'PENDING_APPROVAL' ? `<button type="button" data-approve-id="${a.id}" class="btn-pri py-1">Approve</button>` : '<span class="badge-ok px-2.5 py-1 rounded-full font-mono">Verified ✓</span>'}
+                    </div>
+                  `).join('')}
+                ` : ''}
+                ${state.adminTab === 'integrations' ? `
+                  <div class="font-bold text-sm">Enterprise Connectors &amp; DLQ Replay</div>
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                    <div><div class="font-mono font-semibold">conn:core_cbs_webhook</div><div class="text-[var(--muted-foreground)]">HMAC-SHA256 · ±5m anti-replay · CircuitBreaker: CLOSED</div></div>
+                    <span class="badge-ok px-2.5 py-0.5 rounded-full font-mono">HEALTHY</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                    <div><div class="font-mono font-semibold">DLQ · conn:core_cbs_webhook (msg-8812)</div><div class="text-[var(--muted-foreground)]">${state.dlqReplayed ? 'Replayed idempotently — 0 lost messages' : 'HTTP 503 upstream timeout (retryable)'}</div></div>
+                    <button id="dlq-replay-btn" type="button" class="${state.dlqReplayed ? 'btn-sec' : 'btn-pri'} py-1" ${state.dlqReplayed ? 'disabled' : ''}>${state.dlqReplayed ? 'Replayed ✓' : 'Replay Message'}</button>
+                  </div>
+                ` : ''}
+                ${state.adminTab === 'analytics' ? `
+                  <div class="font-bold text-sm">Privacy-Safe Usage &amp; FinOps Rollups</div>
+                  <div class="grid sm:grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Daily Active Users</div><div class="text-lg font-bold mt-1">142</div><div class="text-[var(--muted-foreground)] mt-0.5">Cohort ≥ 5 (unsuppressed)</div></div>
+                    <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Monthly LLM Cost</div><div class="text-lg font-bold mt-1">\$184.20</div><div class="text-[var(--muted-foreground)] mt-0.5">tenant:acme-in (under cap)</div></div>
+                    <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Small-Cohort Cell</div><div class="text-lg font-bold mt-1">&lt;5</div><div class="text-[var(--muted-foreground)] mt-0.5">Suppressed for privacy</div></div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
       }
     };
+
+    function openLightbox(src, title, cap) {
+      const lb = document.getElementById('shot-lightbox');
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-title').textContent = title || '';
+      document.getElementById('lb-caption').textContent = cap || '';
+      lb.classList.remove('hidden');
+    }
 
     function wireStage() {
       const byId = id => document.getElementById(id);
       document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => { state.screenId = el.dataset.goto; render(); }));
+      document.querySelectorAll('[data-lightbox-img]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.lightboxImg, el.dataset.lightboxTitle, el.dataset.lightboxCap)));
+      document.querySelectorAll('[data-tour-filter]').forEach(el => el.addEventListener('click', () => { state.tourFilter = el.dataset.tourFilter; render(); }));
+      if (byId('p2a-slug')) byId('p2a-slug').addEventListener('input', e => state.promptSlug = e.target.value);
+      if (byId('p2a-text')) byId('p2a-text').addEventListener('input', e => state.promptText = e.target.value);
+      if (byId('p2a-gen-btn')) byId('p2a-gen-btn').addEventListener('click', () => {
+        const slug = (state.promptSlug || 'generated_app').trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_');
+        state.promptDraft = JSON.stringify({
+          mode: 'MOCKUP_PREVIEW',
+          status: 'DRAFT',
+          appKey: `app:${slug}`,
+          entityKey: `entity:${slug}_case`,
+          processKey: `proc:${slug}_flow`,
+          secretBinding: 'alias:llm_default_model',
+          defaultPiiMasking: true,
+          makerCheckerSoD: true,
+          archivalPolicy: { eligibleStates: ['APPROVED', 'REJECTED', 'CLOSED'], afterDays: 90 }
+        }, null, 2);
+        logAudit('DESIGN', 'PROMPT_TO_APP_DRAFT', `${state.persona}@acme.local`, { appKey: `app:${slug}` });
+        showToast(`Generated validated DRAFT for app:${slug}`);
+        render();
+      });
+      if (byId('ai-q-input')) byId('ai-q-input').addEventListener('input', e => state.assistantQuery = e.target.value);
+      document.querySelectorAll('[data-ai-preset]').forEach(el => el.addEventListener('click', () => { state.assistantQuery = el.dataset.aiPreset; state.assistantState = null; render(); }));
+      if (byId('ai-q-btn')) byId('ai-q-btn').addEventListener('click', () => {
+        const q = (state.assistantQuery || '').trim();
+        if (/\b(select|drop|delete|insert|update)\b/i.test(q) && /\b(from|table|into|where)\b/i.test(q)) {
+          state.assistantState = { kind: 'blocked', msg: 'Blocked: arbitrary SQL is forbidden. Ask in natural language — RLS search is enforced server-side.' };
+          logAudit('SECURITY', 'AI_SQL_GUARD_BLOCKED', `${state.persona}@acme.local`, { query: q });
+        } else {
+          state.assistantState = { kind: 'confirm', msg: `Proposed action for "${q}". Live server enforces DB-RBAC, SoD & dual-attribution audit.` };
+        }
+        render();
+      });
+      if (byId('ai-cancel-btn')) byId('ai-cancel-btn').addEventListener('click', () => { state.assistantState = null; render(); });
+      if (byId('ai-confirm-btn')) byId('ai-confirm-btn').addEventListener('click', () => {
+        state.assistantState = { kind: 'done', msg: `Action recorded with assistantAssisted=true · actor=${state.persona}@acme.local` };
+        logAudit('AGENT', 'AI_CONFIRMATION_EXECUTED', `${state.persona}@acme.local`, { assistantAssisted: true, query: state.assistantQuery });
+        showToast('Confirmed action logged with dual attribution');
+        render();
+      });
+      document.querySelectorAll('[data-admin-tab]').forEach(el => el.addEventListener('click', () => { state.adminTab = el.dataset.adminTab; render(); }));
+      document.querySelectorAll('[data-approve-id]').forEach(el => el.addEventListener('click', () => {
+        const item = state.adminApprovals.find(a => a.id === el.dataset.approveId);
+        if (item) {
+          item.status = 'APPROVED';
+          logAudit('SECURITY', 'DUAL_CONTROL_APPROVED', `${state.persona}@acme.local`, { id: item.id, action: item.actionType });
+          showToast(`Approved ${item.actionType} (server enforces approver != requester)`);
+          render();
+        }
+      }));
+      if (byId('dlq-replay-btn')) byId('dlq-replay-btn').addEventListener('click', () => {
+        state.dlqReplayed = true;
+        logAudit('INTEGRATION', 'DLQ_REPLAYED', `${state.persona}@acme.local`, { connector: 'conn:core_cbs_webhook' });
+        showToast('DLQ message replayed idempotently');
+        render();
+      });
       document.querySelectorAll('[data-pick-persona]').forEach(el => el.addEventListener('click', () => { state.persona = el.dataset.pickPersona; render(); showToast(`Signed in persona: ${state.persona}`); }));
       if (byId('login-tenant')) byId('login-tenant').addEventListener('change', e => state.tenant = e.target.value);
       if (byId('login-env')) byId('login-env').addEventListener('change', e => { state.envTab = e.target.value; render(); });
@@ -1607,6 +1927,10 @@
     document.getElementById('reset-demo').addEventListener('click', () => { state = initialState(); state.initialFlsSnapshot = JSON.stringify(state.flsMatrix); render(); showToast('Prototype state reset!'); });
     document.getElementById('prev-screen').addEventListener('click', () => { const i = SCREENS.findIndex(s => s.id === state.screenId); if (i > 0) { state.screenId = SCREENS[i - 1].id; render(); } });
     document.getElementById('next-screen').addEventListener('click', () => { const i = SCREENS.findIndex(s => s.id === state.screenId); if (i < SCREENS.length - 1) { state.screenId = SCREENS[i + 1].id; render(); } });
+    document.getElementById('open-tour-btn').addEventListener('click', () => { state.screenId = 'build-tour'; render(); });
+    document.getElementById('lb-close').addEventListener('click', () => document.getElementById('shot-lightbox').classList.add('hidden'));
+    document.getElementById('shot-lightbox').addEventListener('click', (e) => { if (e.target.id === 'shot-lightbox') e.currentTarget.classList.add('hidden'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('shot-lightbox').classList.add('hidden'); });
 
 
     (function initTheme(){

@@ -12,28 +12,52 @@
     "snippet": "You don't need to pick \"no-code\" or \"pro-code.\" VerveOps lets both teams collaborate on the exact same canonic"
   },
   {
-    "title": "Your 8-Step Journey at a Glance",
+    "title": "Your End-to-End Journey at a Glance",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#your-8-step-journey-at-a-glance",
+    "url": "developer-designer-guide.html#your-end-to-end-journey-at-a-glance",
     "snippet": "flowchart LR"
+  },
+  {
+    "title": "Step 0 \u2014 Sign In & Choose Your Tenant, Environment, and Persona",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-0-sign-in-choose-your-tenant-environment-and-persona",
+    "snippet": "Open http://localhost:5173 (shell host app)."
   },
   {
     "title": "Step 1 \u2014 Create Your App & Model Data",
     "section": "Developer & Designer Guide",
     "url": "developer-designer-guide.html#step-1-create-your-app-model-data",
-    "snippet": "Open Studio (mfe-studio) \u2192 Apps tab \u2192 click New App, then switch to Data Modeler."
+    "snippet": "Inside Studio (mfe-studio), you can either create your app manually in Apps or fast-start a validated draft wi"
+  },
+  {
+    "title": "Option 1A \u2014 Create Manually (Apps tab)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#option-1a-create-manually-apps-tab",
+    "snippet": "1. Click the Apps tab in mfe-studio."
+  },
+  {
+    "title": "Option 1B \u2014 Fast-Start with Prompt-to-App AI (Recommended!)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#option-1b-fast-start-with-prompt-to-app-ai-recommended",
+    "snippet": "1. Switch to the Prompt-to-App AI tab."
+  },
+  {
+    "title": "Step 1C \u2014 Add Entity Fields (Data Modeler tab)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-1c-add-entity-fields-data-modeler-tab",
+    "snippet": "1. Switch to Data Modeler. You will see entity:loan_app with JSONB_RLS storage and terminal states APPROVED, R"
   },
   {
     "title": "Step 2 \u2014 Design the Visual Process & AI Flow",
     "section": "Developer & Designer Guide",
     "url": "developer-designer-guide.html#step-2-design-the-visual-process-ai-flow",
-    "snippet": "Switch to Process & AI Flow in Studio. This is your drag-and-drop DAG canvas powered by @xyflow/react and exec"
+    "snippet": "Switch to Process & AI Flow in Studio. This is your live interactive DAG canvas powered by @xyflow/react and e"
   },
   {
-    "title": "How to Add Each Core Step Type",
+    "title": "How to Configure Each Node in the Flow",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#how-to-add-each-core-step-type",
-    "snippet": "- Drag TRIGGER onto the canvas and set id: \"intake\"."
+    "url": "developer-designer-guide.html#how-to-configure-each-node-in-the-flow",
+    "snippet": "1. TRIGGER \u00b7 Case Intake (id: \"intake\"): Pick MANUAL_FORM (or API/webhook) and bind screenKey: \"screen:loan_in"
   },
   {
     "title": "Step 3 \u2014 Build Screens & Associate Them with Steps",
@@ -42,93 +66,141 @@
     "snippet": "A workflow step tells VerveOps who acts and when. A Screen tells VerveOps what they see. Switch to Screen Buil"
   },
   {
-    "title": "Build Once, Bind Per Step",
+    "title": "Build Once, Render Everywhere",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#build-once-bind-per-step",
-    "snippet": "1. Click New Screen \u2192 pick owning entity entity:loan_app."
+    "url": "developer-designer-guide.html#build-once-render-everywhere",
+    "snippet": "1. Review the screen layout (screen:checker_review) combining field cards (field:loan_app.requested_amount, fi"
   },
   {
-    "title": "Step 4 \u2014 Lock Down Access Control (Screens, Fields, Records & Steps)",
+    "title": "Step 4 \u2014 Lock Down Access Control & FLS Matrix",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#step-4-lock-down-access-control-screens-fields-records-steps",
+    "url": "developer-designer-guide.html#step-4-lock-down-access-control-fls-matrix",
     "snippet": "In VerveOps, hiding a button in React is never considered security. Every REST call, dashboard query, CSV expo"
   },
   {
-    "title": "Configure the 4 Security Sub-Tabs",
+    "title": "Step 5 \u2014 Configure Masked Alerts & Smart arch_* Archival",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#configure-the-4-security-sub-tabs",
-    "snippet": "1. App User Types (security/user-types.json):"
-  },
-  {
-    "title": "What Each Persona Sees on screen:checker_review",
-    "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#what-each-persona-sees-on-screencheckerreview",
-    "snippet": "Developer & Designer Guide"
-  },
-  {
-    "title": "Step 5 \u2014 Configure Alerts & Smart Archival",
-    "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#step-5-configure-alerts-smart-archival",
+    "url": "developer-designer-guide.html#step-5-configure-masked-alerts-smart-arch-archival",
     "snippet": "Both live cleanly in Studio\u2014no cron scripts or SMTP passwords in Git!"
   },
   {
     "title": "Part A \u2014 Notifications (Notifications tab)",
     "section": "Developer & Designer Guide",
     "url": "developer-designer-guide.html#part-a-notifications-notifications-tab",
-    "snippet": "1. Click New Rule \u2192 logicalKey: \"notif:checker_assigned\"."
+    "snippet": "1. Switch to Notifications."
   },
   {
     "title": "Part B \u2014 Archival Policies (Archival Policies tab)",
     "section": "Developer & Designer Guide",
     "url": "developer-designer-guide.html#part-b-archival-policies-archival-policies-tab",
-    "snippet": "Keep hot tables blazing fast while keeping 100% compliance history searchable in arch_ mirror tables (plus opt"
+    "snippet": "1. Switch to Archival Policies."
   },
   {
     "title": "Step 6 \u2014 Design Role-Tailored Landing Dashboards",
     "section": "Developer & Designer Guide",
     "url": "developer-designer-guide.html#step-6-design-role-tailored-landing-dashboards",
-    "snippet": "Switch to Dashboards in Studio to build the home screen each user sees after logging in via Keycloak."
+    "snippet": "Switch to Dashboards in Studio to configure the home screen each persona sees after logging in."
   },
   {
-    "title": "Step 7 \u2014 Bundle, Review & Publish (DEV \u2192 QA \u2192 UAT \u2192 PROD)",
+    "title": "Step 7 \u2014 Bundle, Review & Promote (Publish PR \u2192 mfe-alm)",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#step-7-bundle-review-publish-dev-qa-uat-prod",
-    "snippet": "Now switch from Studio (Publish PR) to Release & Governance (mfe-alm). VerveOps ships apps using GitOps (one G"
+    "url": "developer-designer-guide.html#step-7-bundle-review-promote-publish-pr-mfe-alm",
+    "snippet": "Now move from Studio to Release & Governance (mfe-alm). VerveOps ships apps using GitOps (1 GitHub repo/tenant"
   },
   {
-    "title": "Step-by-Step Release Checklist",
+    "title": "7.1 Run Pre-Flight & Open a Release PR (mfe-studio \u2192 Publish PR)",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#step-by-step-release-checklist",
-    "snippet": "1. Dry-Run Diff & Risk Score (mfe-alm \u2192 Dry-Run Diff & Risk):"
+    "url": "developer-designer-guide.html#71-run-pre-flight-open-a-release-pr-mfe-studio-publish-pr",
+    "snippet": "1. Switch to Publish PR in Studio."
   },
   {
-    "title": "Step 8 \u2014 Developer Companion: Extending VerveOps with Code",
+    "title": "7.2 Inspect GitOps Repos, PRs & Signed Bundles (mfe-alm \u2192 GitOps Repos & PRs)",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#step-8-developer-companion-extending-verveops-with-code",
+    "url": "developer-designer-guide.html#72-inspect-gitops-repos-prs-signed-bundles-mfe-alm-gitops-repos-prs",
+    "snippet": "Confirm the tenant repository (github.com/tenant-acme/verveops-apps), the Ed25519 bundle signing badge, and op"
+  },
+  {
+    "title": "7.3 Verify Environment Aliases (mfe-alm \u2192 env_bindings)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#73-verify-environment-aliases-mfe-alm-envbindings",
+    "snippet": "Ensure every logical alias (conn:credit_bureau_api, llm:credit_model, mcp:doc_verifier, email:default_sender, "
+  },
+  {
+    "title": "7.4 ServiceNow CHG Approval & One-Click Rollback (mfe-alm \u2192 ServiceNow CHG & Rollback)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#74-servicenow-chg-approval-one-click-rollback-mfe-alm-servicenow-chg-rollback",
+    "snippet": "1. Review active release versions across DEV / QA / UAT (v1.2.0) and PROD (v1.1.0 CHG gated)."
+  },
+  {
+    "title": "Step 8 \u2014 Run & Test Your App in mfe-workspace (incl. Verve AI Assistant)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-8-run-test-your-app-in-mfe-workspace-incl-verve-ai-assistant",
+    "snippet": "Switch to Workspace (End Users) to experience your newly published app exactly as Makers, Checkers, and Reques"
+  },
+  {
+    "title": "8.1 Dynamic Case 360\u00b0 & AI Proposal HITL Review",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#81-dynamic-case-360-ai-proposal-hitl-review",
+    "snippet": "1. Open the Case 360\u00b0 (CASE-9A38) tab."
+  },
+  {
+    "title": "8.2 Natural-Language Search & Actions (Verve AI Assistant)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#82-natural-language-search-actions-verve-ai-assistant",
+    "snippet": "1. Click Open Assistant (or press Cmd+K)."
+  },
+  {
+    "title": "Step 9 \u2014 Day-2 Governance & Operations in mfe-admin",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-9-day-2-governance-operations-in-mfe-admin",
+    "snippet": "Switch to Admin Console (mfe-admin) for tenant-wide security, static reference data, integrations, lifecycle, "
+  },
+  {
+    "title": "9.1 Dual-Control 4-Eye / 6-Eye Approval Queue (4-Eye Approvals)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#91-dual-control-4-eye-6-eye-approval-queue-4-eye-approvals",
+    "snippet": "Review sensitive requests (FX_RATE_UPDATE 4-Eye, ROLE_GRANT 6-Eye, HOLIDAY_UPDATE 4-Eye). The backend enforces"
+  },
+  {
+    "title": "9.2 Upstream/Downstream Connectors & DLQ Replay (Integrations & DLQ)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#92-upstreamdownstream-connectors-dlq-replay-integrations-dlq",
+    "snippet": "Monitor registered webhooks/MQ/file connectors (e.g., conn:core_cbs_webhook with HMAC-SHA256 + anti-replay + c"
+  },
+  {
+    "title": "9.3 User Analytics & FinOps (Analytics & FinOps)",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#93-user-analytics-finops-analytics-finops",
+    "snippet": "Track Daily Active Users (with small-cohort suppression < 5 \u2192 \"<5\" for privacy), app adoption, LLM token/cost "
+  },
+  {
+    "title": "Step 10 \u2014 Developer Companion: Extending VerveOps with Code",
+    "section": "Developer & Designer Guide",
+    "url": "developer-designer-guide.html#step-10-developer-companion-extending-verveops-with-code",
     "snippet": "When metadata alone isn't enough (custom calculations, bespoke enterprise protocols, or new AI tools), develop"
   },
   {
-    "title": "8.1 Run the Platform Locally",
+    "title": "10.1 Run the Platform Locally",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#81-run-the-platform-locally",
+    "url": "developer-designer-guide.html#101-run-the-platform-locally",
     "snippet": "Developer & Designer Guide"
   },
   {
-    "title": "8.2 Add a Custom AUTOMATIC Task Handler (worker-auto)",
+    "title": "10.2 Add a Custom AUTOMATIC Task Handler (worker-auto)",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#82-add-a-custom-automatic-task-handler-worker-auto",
+    "url": "developer-designer-guide.html#102-add-a-custom-automatic-task-handler-worker-auto",
     "snippet": "Open backend/worker-auto/src/main/java/com/verveops/worker/auto/AutoTaskActivitiesImpl.java and register a new"
   },
   {
-    "title": "8.3 Expose a Safe MCP Tool to AI Agents (worker-agentic)",
+    "title": "10.3 Expose a Safe MCP Tool to AI Agents (worker-agentic)",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#83-expose-a-safe-mcp-tool-to-ai-agents-worker-agentic",
+    "url": "developer-designer-guide.html#103-expose-a-safe-mcp-tool-to-ai-agents-worker-agentic",
     "snippet": "Register tools inside McpToolGateway (backend/worker-agentic/):"
   },
   {
-    "title": "8.4 Quick Troubleshooting Cheat Sheet",
+    "title": "10.4 Quick Troubleshooting Cheat Sheet",
     "section": "Developer & Designer Guide",
-    "url": "developer-designer-guide.html#84-quick-troubleshooting-cheat-sheet",
+    "url": "developer-designer-guide.html#104-quick-troubleshooting-cheat-sheet",
     "snippet": "Developer & Designer Guide"
   },
   {
@@ -418,6 +490,36 @@
     "section": "Implementation Plan (Phases 0\u20135)",
     "url": "implementation-plan.html#phase-progress-tracker",
     "snippet": "Implementation Plan (Phases 0\u20135)"
+  },
+  {
+    "title": "Post-GA Wave \u2014 Phases 12\u201315 (Qualification, Live Wiring & v0.2.0)",
+    "section": "Implementation Plan (Phases 0\u20135)",
+    "url": "implementation-plan.html#post-ga-wave-phases-1215-qualification-live-wiring-v020",
+    "snippet": "Completed Since v0.1.0-ga-baseline (main @ 7172d25):"
+  },
+  {
+    "title": "Phase 12 \u2014 Full-Stack E2E Smoke CI (P1) \u2014 \u23f3 Planned",
+    "section": "Implementation Plan (Phases 0\u20135)",
+    "url": "implementation-plan.html#phase-12-full-stack-e2e-smoke-ci-p1-planned",
+    "snippet": "Goal: Automate end-to-end verification of the entire containerized stack in GitHub Actions so frontend, backen"
+  },
+  {
+    "title": "Phase 13 \u2014 Real Connector & Live AI Provider Wiring (P1) \u2014 \u23f3 Planned",
+    "section": "Implementation Plan (Phases 0\u20135)",
+    "url": "implementation-plan.html#phase-13-real-connector-live-ai-provider-wiring-p1-planned",
+    "snippet": "Goal: Swap mock/offline stubs for opt-in, env-configured live adapters behind existing SPIs and @ConditionalOn"
+  },
+  {
+    "title": "Phase 14 \u2014 Performance, Load & Chaos Verification (P1) \u2014 \u23f3 Planned",
+    "section": "Implementation Plan (Phases 0\u20135)",
+    "url": "implementation-plan.html#phase-14-performance-load-chaos-verification-p1-planned",
+    "snippet": "Goal: Quantify multi-tenant isolation, latency SLOs, autoscaling guardrails, and failure-recovery resilience u"
+  },
+  {
+    "title": "Phase 15 \u2014 Release v0.2.0 & Docs Portal Sync (P2) \u2014 \u23f3 Planned",
+    "section": "Implementation Plan (Phases 0\u20135)",
+    "url": "implementation-plan.html#phase-15-release-v020-docs-portal-sync-p2-planned",
+    "snippet": "Goal: Ship a verified v0.2.0 release tag and bring the public documentation portal and HTML decks fully in syn"
   },
   {
     "title": "1. Readiness Scorecard (Codebase-Verified)",
@@ -856,6 +958,12 @@
     "section": "Industrialization Master Plan (Phases 6\u201311)",
     "url": "industrialization-plan.html#4-completion-status-release-baseline",
     "snippet": "All 6 industrialization phases (Phases 6\u201311, V10\u2013V14) are complete and CI-green, tagged as v0.1.0-ga-baseline "
+  },
+  {
+    "title": "5. Post-GA Qualification & Release Wave (Phases 12\u201315)",
+    "section": "Industrialization Master Plan (Phases 6\u201311)",
+    "url": "industrialization-plan.html#5-post-ga-qualification-release-wave-phases-1215",
+    "snippet": "Continuing directly from main (7172d25), the remaining staging qualification, live wiring, resilience testing,"
   },
   {
     "title": "1. Platform Repository (bhushandorage/verveops)",
