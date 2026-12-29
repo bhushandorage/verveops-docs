@@ -995,7 +995,7 @@ deployment_history (
       </section>
 
       <!-- SLIDE 14: PHASED ROADMAP -->
-      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="Phases 1 through 4 are complete and verified green in CI (Backend 52345268640, 52349615174, 52351706649 — 29/29 tests; Frontend 52433458015 — all Vite 8 Module Federation MFEs with Google Material Design 3). Next up is Phase 5: enterprise scale, live ServiceNow/Teams, cold S3 archival, KMS, and Playwright E2E.">
+      <section class="slide hero-grid" data-title="Delivery Roadmap & Next Step" data-notes="All 5 phases are complete and verified green in CI (Backend 52434879054 — 40/40 tests passing including Phase5HardeningIT on PG 17; Frontend 52433458015 — all Vite 8 Module Federation MFEs with Google Material Design 3). Ready for staging qualification (k6, live SNOW/Teams cutover, Playwright E2E).">
         <div class="slide-inner">
           <div class="rounded-3xl p-6 md:p-8 bg-[var(--card)] border border-[var(--border)] space-y-6">
             <div class="space-y-1">
@@ -1024,16 +1024,16 @@ deployment_history (
                 <div class="md:col-span-7 text-[var(--muted-foreground)]">Google M3 <code class="font-mono text-[var(--code-foreground)]">@verveops/design-system</code> &amp; <code class="font-mono text-[var(--code-foreground)]">renderer</code> · Vite 8 Module Federation: <code class="font-mono text-[var(--code-foreground)]">shell</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-studio</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-workspace</code> + <code class="font-mono text-[var(--code-foreground)]">mfe-alm</code></div>
                 <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52433458015)</div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-primary">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-3 rounded-xl border tint-success">
                 <div class="md:col-span-3 font-bold text-sm">Phase 5 · Hardening</div>
-                <div class="md:col-span-7 text-[var(--muted-foreground)]">Live ServiceNow &amp; MS Teams Graph · Temporal Fairness / Namespaces · SQL Views / Enterprise Schema · Tier-2 S3 Parquet cold archive (<code class="font-mono text-[var(--code-foreground)]">arch_*</code> + <code class="font-mono text-[var(--code-foreground)]">audit_events</code>) · KMS · Playwright E2E</div>
-                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--primary)]">NEXT UP</div>
+                <div class="md:col-span-7 text-[var(--muted-foreground)]">Flyway V9 · Live SNOW/Teams adapters · Temporal fairness/namespaces · SQL Views/DDL · Cold JSONL archive · AES-256-GCM DEKs &amp; hash verifier · Dockerfile, Prom/Grafana, k6 &amp; runbook</div>
+                <div class="md:col-span-2 md:text-right font-mono font-bold text-[var(--success)]">DONE ✓ (CI 52434879054)</div>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)] text-xs">
-              <div class="font-mono text-[var(--muted-foreground)]">Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong> · Blueprint: <strong class="text-[var(--foreground)]">docs/architecture-blueprint.md</strong></div>
-              <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Next: Phase 5 — Enterprise Scale</span>
+              <div class="font-mono text-[var(--muted-foreground)]">Docs: <strong class="text-[var(--foreground)]">bhushandorage.github.io/verveops-docs</strong> · Runbook: <strong class="text-[var(--foreground)]">docs/operations-runbook.md</strong></div>
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--success)] text-white font-semibold">All 5 Phases Complete ✓ (40/40 Backend · MFE Green)</span>
             </div>
           </div>
         </div>

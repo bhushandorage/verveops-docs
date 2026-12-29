@@ -306,6 +306,72 @@
     "snippet": "Branch Protection & CI/CD"
   },
   {
+    "title": "1. Service Level Objectives (SLOs)",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#1-service-level-objectives-slos",
+    "snippet": "Operations Runbook"
+  },
+  {
+    "title": "2. Production Stack Launch",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#2-production-stack-launch",
+    "snippet": "Operations Runbook"
+  },
+  {
+    "title": "3. Incident Playbooks",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#3-incident-playbooks",
+    "snippet": "1. Freeze write access for the affected tenant_id (keep read-only forensic access)."
+  },
+  {
+    "title": "3.1 Audit Hash-Chain Integrity Alert (verveops_audit_integrity_failures_total > 0)",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#31-audit-hash-chain-integrity-alert-verveopsauditintegrityfailurestotal-0",
+    "snippet": "1. Freeze write access for the affected tenant_id (keep read-only forensic access)."
+  },
+  {
+    "title": "3.2 Noisy-Neighbor Temporal Backlog Spike",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#32-noisy-neighbor-temporal-backlog-spike",
+    "snippet": "1. Inspect Temporal Task Queue Backlog by task_queue and tenant_id."
+  },
+  {
+    "title": "3.3 Live ServiceNow / MS Teams Webhook Outage",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#33-live-servicenow-ms-teams-webhook-outage",
+    "snippet": "1. Check outbound TLS connectivity and OAuth bearer token expiry (VERVEOPS_SNOW_BEARER_TOKEN)."
+  },
+  {
+    "title": "4. Disaster Recovery (Backup & Restore)",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#4-disaster-recovery-backup-restore",
+    "snippet": "- PostgreSQL 17: Continuous WAL archiving (PITR target RPO <= 5 min, RTO <= 30 min). Verify weekly restore dri"
+  },
+  {
+    "title": "5. Cold Archive Rehydration (arch_* \u2190 S3/GCS Object Lock)",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#5-cold-archive-rehydration-arch-s3gcs-object-lock",
+    "snippet": "1. Locate the export manifest in cold_archive_exports by (tenant_id, source_table, partition_month)."
+  },
+  {
+    "title": "6. GDPR Crypto-Shredding (Right to Erasure)",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#6-gdpr-crypto-shredding-right-to-erasure",
+    "snippet": "1. Confirm no active legal_hold exists on the tenant's cases (cases / arch_cases)."
+  },
+  {
+    "title": "7. Live ServiceNow & MS Teams Cutover Checklist",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#7-live-servicenow-ms-teams-cutover-checklist",
+    "snippet": "- [ ] Provision HTTPS-only ServiceNow Table API OAuth app (least-privilege change_request read/create/patch)."
+  },
+  {
+    "title": "8. Staging Verification Notes",
+    "section": "Operations Runbook",
+    "url": "operations-runbook.html#8-staging-verification-notes",
+    "snippet": "- Load Test: Execute infra/loadtest/verveops-k6.js against a live staging stack before GA sign-off."
+  },
+  {
     "title": "Product & End-User Deck",
     "section": "Presentations",
     "url": "presentations/verveops_product_user_deck.html",
